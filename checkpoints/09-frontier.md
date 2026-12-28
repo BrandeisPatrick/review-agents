@@ -15,8 +15,8 @@ The same direction, about half as large.
 
 ## Test
 1. A new search for competing work.
-2. **First look:** one ten-job chat and one padded job on each candidate named above. Does the same code run it, is the chat shortened at least three times, are under 95% of items followed?
-3. **Full runs** on the models the owner picks: 30 jobs once alone, twice with ten jobs open, once padded; five nights.
+2. **First look:** one ten-job chat and one padded job on each candidate named above. Does the same code run it, is the chat shortened at least three times, are under 95% of items followed? The owner sees only these three answers, not the gap. A model with a "no" is not offered for full runs.
+3. **Full runs** on the models the owner picks: 30 jobs once alone, twice with ten jobs open, once padded; five nights. They also show told in time, at once and right call. The one-at-a-time runs are not included (about $26 more for Sonnet or Sol, $10 for Gemini, once).
 
 ## Pass rule
 **Before buying:** work out the odds for a rise *half* as large as in checkpoint 4, with the noise measured there. At 80% or more the runs are a **test**. Below that they only **describe**, and the paper calls them that.

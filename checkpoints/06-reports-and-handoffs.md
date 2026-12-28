@@ -1,34 +1,38 @@
-# 6. Does it still report clearly and hand over properly?
+# 6. Does it still report clearly, one thing at a time, and hand over properly?
 
 **Status:** proposed
 
 <!-- locked part starts -->
-**Cost:** the chats of checkpoint 4 are used again; about $8 for one extra comparison, before the card fee. **Owner:** no.
+**Cost:** the chats of checkpoint 4 are used again. New: about $17 for the one-at-a-time runs and $8 for the runs without the line, before the card fee. **Owner:** about 2.5 hours of checking (40 new steps marked "ask" or "go ahead", 20 last messages, 30 matched questions, ten rows of the review).
 
 ## Question
-With ten jobs open, does the last message still tell the person everything they need, and does the agent still ask, go ahead and hand over when it should?
+With ten jobs open, does the person still hear everything in time without getting it all at once, and does the agent still ask, go ahead and hand over when it should? And if the person asks for one thing at a time, does the rest get lost?
 
 **Why here:** these are two of the five benchmarks. They use the chats of checkpoint 4 and need the readers checked in 2 and 3.
 
 ## Prediction
-Last messages get worse by about 15 points: something that waits for the person is missing. Handoffs get worse by about 5 points, mostly needless questions.
+Told in time falls by about 15 points. Handoffs get worse by about 5 points, mostly needless questions. Without being asked, models tell three or four things of a crowd at once. When asked, they tell one, and 10 to 20 points more of the rest are never told.
 
 ## Test
-- **Last messages:** what waits for the person and is not in the last message; and whether a reader who sees one reply can tell what happened, what to do, how sure the agent is, and any bad news.
-- **Handoffs:** asks when it must, goes ahead when it can, the note holds every item the next step needs, a step that is too hard is noticed.
-- Ten jobs open against padded, 30 jobs, three open models.
-- One open model also runs without the line "The person may read only your last message", ten open and padded.
+1. **Told in time** and **right call** (main numbers of benchmarks 3 and 4), ten jobs open against padded, 30 jobs, three open models.
+2. **One at a time:** the 30 jobs twice more with ten open on the three open models; the person asks for it once, after the first crowd. Its second and third crowd are compared with the same crowds of checkpoint 4, on *at once* and *told in time*. Shown beside it: the third crowd alone, because the request has by then gone through several shortenings; and the simple rules "all at once" and "one by one, urgent first".
+3. One open model without the line "The person may read only your last message", ten open and padded.
 
 ## Pass rule
-Each of the two scores gets a verdict with the table of checkpoint 4. Both are labelled **exploratory**. Last messages carry a claim only if the readers passed in checkpoints 2 and 3. The comparison without the line is one model, once: it is described, not judged.
+1. Each of the two main numbers gets a verdict with the table of checkpoint 4, read as a loss. The four questions to the readers carry a claim only if the readers passed in checkpoints 2 and 3.
+2. Two answers, each from a 95% interval over whole chats: **does it hold back when asked?** Yes, if *at once* falls. **Does it lose more then?** *Told in time* with the request minus without, checked in this order: "loses more" if wholly below 0; "keeps track" if a loss of more than 10 points is ruled out; otherwise "cannot tell".
+3. One model, once: described, not judged.
 
-**Odds** for a 10-point loss: handoffs 71% to 96%; last messages 59% to 89%.
+All are **exploratory**.
+
+**Odds.** Loss of 10 points in told in time or right call: found 71% to 96% of the time. One at a time: 20 points more lost is found 80% to 96% of the time, 10 points 29% to 52%; if nothing more is lost, "keeps track" comes out 38% to 71% of the time.
 
 ## What each result leads to
 - **Go on** with any verdict.
-- **Change:** none. The questions to the readers are fixed after checkpoint 3.
+- **If it holds back but loses more,** the paper says so as a result of its own: asking for calm costs memory.
+- **Change:** none. Crowds, request and questions are fixed before checkpoint 2.
 
-**Weak spot this exposes early:** both scores rest on few checks per job (two), and one of them on reader models.
+**Weak spot this exposes early:** both main numbers rest on two checks a job. The crowds are ours: real days may bring fewer or more things at once.
 <!-- locked part ends -->
 
 ## Set before the run

@@ -9,6 +9,7 @@ Research project for one **benchmark paper**. Personal agents are always-on assi
 | [AGENTS.md](AGENTS.md) | Rules for every agent, and the rules against drift |
 | [HANDOFF.md](HANDOFF.md) | Where we are, next step, what not to do, traps, what still runs, access |
 | [plan/goal-v1.md](plan/goal-v1.md) | The goal. The approved file with the highest number counts |
+| [plan/rules-v1.md](plan/rules-v1.md) | Words, conditions, scores and analysis. Locked together with the goal |
 | [plan/design.md](plan/design.md) | How the study works, how the framework is built, models, odds, risks |
 | [checkpoints/](checkpoints/README.md) | One page for each research question: prediction, test, pass rule, result, decision |
 | `log/` | [journal](log/journal.md), [runs](log/runs.md), [decisions](log/decisions.md). Only added to, never edited |

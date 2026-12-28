@@ -16,7 +16,7 @@ At least one claim must be made weaker.
 ## Test
 - A fresh agent works out every number again from the logs.
 - Each claim in the text is linked to one number.
-- One outside test runs in our framework with the core unchanged. This shows that the framework is general, not that our effect holds there.
+- One outside test ([AssistantEval](https://github.com/ORO-AI/assistanteval)) runs in our framework with the core unchanged. This shows that the framework is general, not that our effect holds there.
 - A new search for competing work. Two independent reviewers.
 
 ## Pass rule

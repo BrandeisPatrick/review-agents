@@ -1,7 +1,7 @@
 # Rules for every agent that works here
 
 ## Before you do anything
-1. Read [HANDOFF.md](HANDOFF.md), the goal in `plan/`, [plan/design.md](plan/design.md), the page of the current checkpoint and the last ten entries of [log/journal.md](log/journal.md).
+1. Read [HANDOFF.md](HANDOFF.md), the goal and the [rules of scoring](plan/rules-v1.md) in `plan/`, [plan/design.md](plan/design.md), the page of the current checkpoint and the last ten entries of [log/journal.md](log/journal.md).
 2. **If no goal file has the status "approved", nothing may be launched.** Do only what the next section lists.
 3. Run `python3 work/check_drift.py`. If it reports drift, stop and tell the owner.
 4. Check that no other agent is working on this: look at the newest commits and journal lines. If the last one is from the past few hours and not yours, ask the owner first. One agent leads at a time, its helpers report to it, and only it talks to the owner.
@@ -12,7 +12,7 @@
 |---|---|---|
 | Read, search the web, free calculations | Yes | Yes |
 | Edit design and notes, add to the log | Yes | Yes, if it touches nothing under "Drift". Each design change gets a line in decisions |
-| Edit the goal and checkpoint pages | Yes while "proposed", with a line in decisions | **No.** Only the sections below the locked part |
+| Edit the goal, the rules of scoring and checkpoint pages | Yes while "proposed", with a line in decisions | **No.** Only the sections below the locked part |
 | Write framework code and free tests | Ask first | Yes |
 | Model or judge calls, benchmark runs, new data | **No** | Only the approved stage, up to its cap |
 
@@ -22,10 +22,10 @@
 1. **Only the owner changes** the question, a pass rule, the data that counts, or the budget.
 2. If the work needs such a change: stop and ask. After a yes, write a new version (`goal-v2.md`, `04-forgetting-v2.md`) and keep the old one unchanged. Add the owner's decision to `log/decisions.md`.
 3. Results seen before a change of goal are only hints. They never count for the new goal.
-4. **All checkpoint pages are locked together when the owner approves the goal:** set each status to "locked" with the date and push. So no later rule can be fitted to an earlier result. After that only the sections below the locked part are filled in. Before the first run of a checkpoint, push its "Set before the run" section and the code that will give the verdict.
+4. **The rules of scoring and all checkpoint pages are locked together when the owner approves the goal:** set each status to "locked" with the date and push. So no later rule can be fitted to an earlier result. After that only the sections below the locked part are filled in. Before the first run of a checkpoint, push its "Set before the run" section and the code that will give the verdict, and copy the section into the journal. Once filled in it may only grow.
    If a locked rule proves wrong, it still gives the official verdict until the owner approves a new version.
-5. **A fresh agent judges drift** at every checkpoint. It sees only the goal, the locked page and the result, and answers: is this the question that was asked, was this the rule, does the decision follow? It also checks that `work/check_drift.py` itself was not changed.
-6. `work/check_drift.py` runs after every push and flags edits to locked pages and to old log lines. It flags; it cannot prevent.
+5. **A fresh agent judges drift** at every checkpoint. It sees only the goal, the rules, the locked page and the result, and answers: is this the question that was asked, was this the rule, does the decision follow? It also checks that `work/check_drift.py` itself was not changed.
+6. `work/check_drift.py` runs after every push and flags edits to locked pages, to sections already filled in and to old log lines. It flags; it cannot prevent.
 7. New ideas go into the journal as "later", not into the study.
 
 ## After every checkpoint
@@ -44,7 +44,7 @@
 - Search for new close work at checkpoints 1, 4, 9 and 10. The field moves monthly.
 
 ## Independent reviewers
-At the plan, the first results (checkpoint 3), the main claims (after checkpoint 5) and the final text (checkpoint 10), start two reviewers with no earlier context. Give them only the goal and the work, not your opinion and not each other's comments. They name the paper type, compare with strong papers of that type and the venue's rules, and mark what is critical. Fix what is valid, note why the rest was rejected, and review again after a large fix.
+At the plan, the first results (checkpoint 3), the main claims (after checkpoint 5, or after 4 if 5 is skipped) and the final text (checkpoint 10), start two reviewers with no earlier context. Give them only the goal and the work, not your opinion and not each other's comments. They name the paper type, compare with strong papers of that type and the venue's rules, and mark what is critical. Fix what is valid, note why the rest was rejected, and review again after a large fix.
 
 ## This repository is public
 Never commit: hidden job cards, answers or test values; keys, tokens or passwords; private data; reviewers' reports (the log says only what was changed); drafts of the paper. Keys are never asked for in chat: name the variable, and the owner adds it in the environment settings.

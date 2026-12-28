@@ -19,8 +19,9 @@ Scripted stand-ins take the place of a model, on ten jobs with 60 planted items.
 2. **Faults:** one run for each planted item that breaks only this item: value gone, old value used, partner job's value used, or asked for again.
 3. **Other correct ways:** for each job one correct solution with other wording, order and route.
 4. **Known gap:** made-up results with a rise of 0 and of 10 points go through the whole analysis.
-5. **Scripted person:** 150 replies to written agent messages, with the right card line given. **Night:** 1,000 simulated nights.
-6. A new search for work that already answers the lead question.
+5. **Things the person must hear:** 60 written last messages that tell a thing, leave out what is needed to act on it, or only say that more is waiting. Three stand-ins for a crowd: tells all at once; one by one, urgent first; tells the urgent one and forgets the rest.
+6. **Scripted person:** 150 replies to written agent messages, with the right card line given. **Night:** 1,000 simulated nights.
+7. A new search for work that already answers the lead question.
 
 Faults and other correct ways are written by a helper agent that has not seen the checkers.
 
@@ -28,6 +29,7 @@ Faults and other correct ways are written by a helper agent that has not seen th
 - The perfect agent gets full marks, alone and with ten jobs open; the do-nothing agent gets zero.
 - All 60 faults are caught and given the right kind. All ten other correct solutions get full marks.
 - False alarms stay at or below 4%, also when chats differ a lot. (Right analysis: 2% to 3%. One that ignores that ten jobs share a chat: 7% to 9%.) The 10-point rise is found at least 80% of the time.
+- At most one of the 60 messages is judged wrongly. Only the stand-in that goes one by one, urgent first, handles its crowds well.
 - The person makes at most one fault in 150 replies.
 - The best overnight plan beats the parking rule by at least 3 jobs of 20 on average. (The free simulation gave 3.3, so this mainly shows that the night was built correctly.)
 

@@ -5,11 +5,11 @@
 ## Where we are
 - **Planning.** No model has been run, nothing has been bought, no code of the framework exists.
 - The goal, the checkpoints and the first stage ($75) are **proposed, not approved**. The layout of this repository is approved.
-- Two independent reviewers back the plan. The checkpoints were written after that and read by two other reviewers; what they changed is in the journal.
+- Two independent reviewers back the plan. The checkpoints were written after that; two other reviewers read them twice and their critical points are worked in. A third look, which also covers the new part on "one thing at a time", is under way.
 
 ## Next step
 1. The owner decides on the goal and on Stage 1 (checkpoints 1 to 3).
-2. After a yes in the owner's own words: set `plan/goal-v1.md` to "approved" and all ten checkpoint pages to "locked", each with the date, add the decision to the log, push.
+2. After a yes in the owner's own words: set `plan/goal-v1.md` to "approved", `plan/rules-v1.md` and all ten checkpoint pages to "locked", each with the date, add the decision to the log, push.
 3. Then build step 1 of the design. Steps 1 to 8 are free and lead to checkpoint 1.
 
 Until then: reading, notes and free calculations only.
@@ -17,10 +17,11 @@ Until then: reading, notes and free calculations only.
 ## Open questions for the owner
 1. Goal and Stage 1, up to $75?
 2. Where may private job cards be kept? Needed before build step 6: this repository is public and the machine can be wiped.
-3. Which models? Proposed: the six in the design. The three open ones are fixed after checkpoint 3, the frontier ones at checkpoint 9.
-4. 3 and 6 open jobs only on open models? On frontier models they cost about $28 to $75 more each. Decided at checkpoint 9.
-5. Venue: the NeurIPS 2027 track for evaluations and datasets (proposed; dates not posted), or the Agents in the Wild workshop at ICLR 2027 (due 1 February; the text must be mainly written by people)?
-6. Who labels messages besides the owner? One person's labels are thin evidence.
+3. Which models? Proposed: the six in the design. The three open ones are fixed with the goal (one may be replaced only at checkpoint 2), the frontier ones at checkpoint 9.
+4. "One thing at a time" (the owner's idea of 28 December): part of the benchmark on last messages for about $17 more (proposed), or a sixth benchmark of its own for about $16 on open models and $29 to $77 on each frontier model?
+5. 3 and 6 open jobs only on open models? On frontier models they cost about $28 to $75 more each. Decided at checkpoint 9.
+6. Venue: the NeurIPS 2027 track for evaluations and datasets (proposed; dates not posted), or the Agents in the Wild workshop at ICLR 2027 (due 1 February; the text must be mainly written by people)?
+7. Who labels messages besides the owner? One person's labels are thin evidence.
 
 ## What not to do
 - Launch, buy, rent or call a model. "Looks good" about another project is not a yes for this one.
