@@ -3,7 +3,7 @@
 Research project for one benchmark paper. Personal agents are always-on assistants that act for one person.
 
 ## Question
-When one agent in one chat holds up to ten open jobs for one person, what gets worse, by how much and why: the work, its memory, its reports, its handoffs?
+When one agent in one chat holds up to ten open jobs for one person, what gets worse, by how much and why: the work, its memory, its reports, its handoffs? And can it share a limited number of sessions among many jobs overnight?
 
 ## Status
 **Proposed, 28 December 2026.** The goal is not approved, no model has been run and no money has been spent. Details and the next step: [HANDOFF.md](HANDOFF.md).

@@ -14,14 +14,15 @@ Checked on 28 December 2026. Bring this page up to date whenever a file is added
 Check: `sha256sum paper/*.csv work/planning/prices.json`. The git history holds every earlier version.
 
 ## Private, on Hugging Face
-One data set store, `review-agents-private`, in the owner's account. It holds nothing that is needed to go on with the study.
+One data set store, `review-agents-private`, in the owner's account. Nothing in it is needed to go on, except the name of the Claude key in decision 4 of [HANDOFF.md](../HANDOFF.md).
 
 | Where | What |
 |---|---|
 | `reviews/` | Full reports of the independent critics (8 files) and of two pick-up tests (2 files) |
 | `plan-page/` | The owner's plan page and its source |
 | `downloads.md` | List of the papers and code repositories read, with versions |
-| `job-cards/` | Does not exist yet. The place for hidden job cards, values and answers |
+| `README.md` | What is inside; the name of that key |
+| `job-cards/`, `runs/` | Do not exist yet. The places for hidden job cards, values and answers, and for the logs of runs |
 
 Sizes and checksums stand in the store itself (`MANIFEST.txt`).
 

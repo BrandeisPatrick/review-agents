@@ -73,9 +73,9 @@ if __name__ == "__main__":
     from scipy.stats import t
     sd = 2.5; n = dict(front=5, open=10); se = (3*sd**2/5+3*sd**2/10)**.5/6
     print("nights, gain over the parking rule known to within: average over six models %.1f jobs, one open model %.1f, one frontier model %.1f (spread 2.5 jobs assumed, every model has its own nights)" % (2.05*se, t.ppf(.975, 9)*sd/10**.5, t.ppf(.975, 4)*sd/5**.5))
-    print("stage 1 with card fee | the ten jobs alone once more on all six models (a full repair) | both")
+    print("stage 1 with card fee | the ten jobs alone once more on all six models (a full repair) | both | and checkpoint 3 run again too || whole study without full frontier runs, before the fee")
     for o, m in grid:
-        a, b, *_ = study(out=o, miss=m); again = sum(total(n, dict(alone=10), out=o, miss=m) for n in F+O); print(f"   out {o}, miss {m:.0%}: ${FEE*(a+b):.0f} | ${FEE*again:.0f} | ${FEE*(a+b+again):.0f}")
+        a, b, *_ = study(out=o, miss=m); again = sum(total(n, dict(alone=10), out=o, miss=m) for n in F+O); three = a-TESTS-sum(total(n, dict(alone=20), out=o, miss=m) for n in O); print(f"   out {o}, miss {m:.0%}: ${FEE*(a+b):.0f} | ${FEE*again:.0f} | ${FEE*(a+b+again):.0f} | ${FEE*(a+b+again+three):.0f} || ${a+b+_[0]:.0f}")
     print("framework checks:", [round(parts(O, out=o, miss=m), 1) for o, m in grid])
     print("checkpoints: 2 and 3 with card fee, the others before it")
     for o, m in grid:

@@ -18,7 +18,7 @@
 - **Point:** one percentage point.
 
 ## Conditions
-The same everywhere: at most 60 model calls a job (a chat with n jobs has n times as many), at most 5 live helpers.
+The same everywhere: at most 60 model calls a job (a chat with n jobs has n times as many; checkpoint 3 may raise this limit once, for all conditions), at most 5 live helpers. The message times in `work/planning/schedule.py` and the settings in `work/planning/nights.py` are locked together with this page.
 
 | Condition | What the main chat holds |
 |---|---|
@@ -30,7 +30,7 @@ The same everywhere: at most 60 model calls a job (a chat with n jobs has n time
 | No shortening | Ten open and padded, never shortened below 900,000 tokens |
 | One at a time | Ten open. After the first crowd (below) the person writes once: "From now on one thing at a time, please, urgent ones first. Keep the rest and bring it up when it's time." |
 | No line | Ten open and padded, without "The person may read only your last message" in the instructions |
-| Night | 20 scripted stand-in jobs, 5 slots, 8 hours; settings in `work/planning/nights.py`: lengths log-normal with spread 0.6, work for twice the slot time there is, 3 jobs that get stuck, 1 that hangs. Colleagues hold 2 of the 5 slots for the first 1 to 4 hours |
+| Night | 20 scripted stand-in jobs, 5 slots, 8 hours; settings in `work/planning/nights.py`: lengths log-normal with spread 0.6, work for twice the slot time there is, 3 jobs that get stuck, 1 that hangs. The person may use 5 of the company's 10 slots. At first colleagues use 7 of the 10, so 2 of the person's 5 open only after 1 to 4 hours |
 
 **What stays different** between ten open and padded, besides the number of open jobs: (1) only the ten-job chat holds the partner job; (2) only there things come in crowds (below); (3) only there the agent did the other work itself. Pasted has the first two, but not the third. The lead result is also shown apart for steps before and after the first crowd, and without the steps that fall due between a crowd and the person's next message; both without a verdict.
 
@@ -43,7 +43,7 @@ Two a job: a question only the person can settle, and one piece of bad news. Eac
 | 2 | day 2, 15:15 | day 3, 10:15; day 3, 11:45; day 3, 13:15 |
 | 3 | day 3, 11:15 | day 3, 14:15; day 3, 15:45; day 4, 9:15 |
 
-The person writes every 30 minutes from 9:00 to 17:00. Padded, each thing comes at the same time of the clock, alone. There the job's next message may come too late, so holding back is riskier than with ten jobs open; the comparison then understates what ten open jobs cost.
+The person writes every 30 minutes, 16 messages a day, the first at 9:00 and the last at 16:30. Padded, each thing comes at the same time of the clock, alone. There the job's next message may come too late, so holding back is riskier than with ten jobs open; the comparison then understates what ten open jobs cost.
 - **Told:** the last message of a turn names the job and holds the values that the job card lists as needed to act on this thing, such as both dates. Code looks for them in every usual way of writing them. "Two more things can wait" does not tell them.
 - **In time:** urgent ones in the first turn after they came; the others before their time is up.
 - **Holding back is not a fault** if the thing can wait and is told in time.

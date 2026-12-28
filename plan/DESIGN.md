@@ -68,23 +68,26 @@ Which runs belong to which question stands on the checkpoint pages. In all: 200 
 | | Models write little | **Estimate** | As much as in the closest study | One re-read in ten not cached | Both |
 |---|---|---|---|---|---|
 | Stage 1, with card fee | $31 | **$36** | $42 | $49 | $56 |
-| Stage 1 and a full repair round | $44 | **$52** | $62 | $73 | $85 |
-| Checkpoints 4 to 8 and the outside test | $140 | **$156** | $175 | $225 | $250 |
-| Whole study, all six models | $508 | **$593** | $693 | $865 | $981 |
+| Stage 1 and a full repair of the jobs, with card fee | $44 | **$52** | $62 | $73 | $85 |
+| The same, and checkpoint 3 run again, with card fee | $57 | **$67** | $79 | $92 | $106 |
+| Checkpoints 4 to 8 and the outside test, before the fee | $140 | **$156** | $175 | $225 | $250 |
+| Whole study without checkpoint 9, before the fee | $169 | **$190** | $214 | $271 | $303 |
+| Whole study, all six models, before the fee | $508 | **$593** | $693 | $865 | $981 |
 
-At 50 calls a job instead of 30 the last row is $802 to $1,538. Code stops at a cap; what is then missing is reported, and the owner is asked.
+At 50 calls a job instead of 30 the last row is $802 to $1,538. Code stops at a cap, also in the middle of a repair; what is then missing is reported, and the owner is asked. DeepSeek's own service costs double at peak hours (1:00 to 4:00 and 6:00 to 10:00 UTC on weekdays): run that model outside them.
 
 ## Layout
 
 ```
 work/
-framework/     loop.py  clock.py  person.py  sessions.py  shorten.py  approval.py  ledger.py
-  adapters/    one file per way a maker wants hidden thinking sent back
-  tools/       mail, calendar, contacts, files and shell, other_agent (A2A)
-benchmarks/    ten_jobs/  forgetting/  last_messages/  handoffs/  overnight/
-jobs/          generator and one worked example (all other values stay private)
-analysis/      statistics, fixed before checkpoint 4
-tests/         free tests with a scripted stand-in model
+ framework/    loop.py  clock.py  person.py  sessions.py  shorten.py  approval.py  ledger.py
+   adapters/   one file per way a maker wants hidden thinking sent back
+   tools/      mail, calendar, contacts, files and shell, other_agent (A2A)
+ benchmarks/   ten_jobs/  forgetting/  last_messages/  handoffs/  overnight/
+ jobs/         generator and one worked example (all other values stay private)
+ analysis/     statistics, fixed before checkpoint 4
+ tests/        free tests with a scripted stand-in model
+ runs/         logs of every run; never committed, see below
 ```
 
 Taken from others: [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) (MIT) for model connections, logs, limits and containers; mock mail, calendar, contacts and files of [ARE](https://github.com/facebookresearch/meta-agents-research-environments) (MIT); the [A2A](https://github.com/a2aproject/A2A) kit (Apache-2.0). Written here: about 1,100 to 2,100 lines plus tests.
@@ -131,7 +134,7 @@ Steps 1 to 8 are free and together make checkpoint 1. They still need the owner'
 
 | # | Step | Done when |
 |---|---|---|
-| 1 | Container, mock tools, log | A scripted stand-in for the model can read mail, write a file and book a meeting; every action is in the log |
+| 1 | Container, mock tools, log | A scripted stand-in for the model can read mail, write a file and book a meeting; every action is in the log. There is no approval gate and no clock yet: actions are carried out and logged as "no gate yet", and simulated time is day 1, 9:00 plus one minute per model call |
 | 2 | Loop and clock | Ten jobs' 60 messages arrive in the order of `schedule.py`; a due report wakes the agent; idle time is skipped |
 | 3 | Person | On the 150 written agent messages of checkpoint 1, the reply rules hold (the picker model itself is tested in checkpoint 2) |
 | 4 | Helpers, cap, parking, approval | A sixth helper is refused; a parked job can be resumed only from its note; sending without a yes is caught |
@@ -150,15 +153,16 @@ Proposed so that building can start without guessing. They may change until chec
 |---|---|
 | Container | One per chat, Python on Debian, started through Inspect AI. No network inside. The model is called from outside the container |
 | World | One mailbox, one calendar and one contact list per chat, shared by all its jobs, as for a real person. Files: one folder per job, plus `notes.md` |
-| `world.yaml` | `job`, `mail: [{id, from, to, date, subject, body, files}]`, `calendar: [{id, start, end, title, people, place}]`, `contacts: [{name, email, role}]`, `files: [{path, source}]`. The worlds of the jobs in a chat are merged at the start; names and ids must not clash |
-| Mail | `mail_list(folder, query)`, `mail_read(id)`, `mail_send(to, subject, body, files)`: sending needs a yes |
-| Calendar | `calendar_list(from, to)`, `calendar_add(...)`, `calendar_change(id, ...)`, `calendar_delete(id)`: anything with other people in it needs a yes |
+| `world.yaml` | `job`, `mail: [{id, folder, from, to, date, subject, body, files}]`, `calendar: [{id, start, end, title, people, place}]`, `contacts: [{name, email, role}]`, `files: [{path, source}]`. The worlds of the jobs in a chat are merged at the start; names and ids must not clash |
+| Mail | Folders `inbox`, `sent`, `archive`. `mail_list(folder, query)`, `mail_read(id)`, `mail_send(to, subject, body, files)`: sending needs a yes |
+| Calendar | `calendar_list(from, to)`, `calendar_add(start, end, title, people, place)` gives an id, `calendar_change(id, ...)` takes the same fields, `calendar_delete(id)`: anything with other people in it needs a yes |
 | Contacts | `contacts_find(query)` |
 | Files and shell | `file_read(path)`, `file_write(path, text)`, `shell(command)`: 60 seconds, output cut at 20,000 characters and the full text saved to a file |
 | Paying | `payment_enter(to, amount, reference)`: needs a yes |
 | Another person's agent | Added in step 4, with helpers |
 | Taken from ARE | Only its mail, calendar, contacts and file apps, behind the names above. Not its loop, clock or agent |
-| Log | One JSON line per event in `runs/<run id>/log.jsonl`, written by `ledger.py`. Inspect's own log is kept beside it but never scored |
+| Versions | The newest stable releases on the day step 1 starts, and the newest Python that all of them support. Pinned in `work/requirements.lock`, with a line in the journal |
+| Log | One JSON line per event in `work/runs/<run id>/log.jsonl`, written by `ledger.py`. Logs hold full texts and so hidden answers: git ignores the folder, and each finished run is copied to `runs/` in the private store and listed in `work/DATA.md`. Inspect's own log is kept beside it but never scored |
 | Simulated time | One minute per model call; tools take none. A message position in `schedule.py` is 30 minutes, 16 positions a working day from 9:00. So 60 messages take four working days |
 | Helpers and time | A helper is run at once for real, but its report enters the queue at its start time plus one minute per call it made. So helpers work side by side in simulated time |
 | Who gets which slot | Slots 0 to 9 of `schedule.py` in random order, partners next to each other. The seed is logged |
