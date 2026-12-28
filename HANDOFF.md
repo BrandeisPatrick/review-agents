@@ -5,7 +5,7 @@
 ## Where we are
 - **Planning.** No model has been run, nothing has been bought, no code of the framework exists.
 - The goal, the checkpoints and the first stage ($75) are **proposed, not approved**. The layout of this repository is approved.
-- Two independent reviewers back the plan. The checkpoints were written after that; two other reviewers read them three times, the last time with the new part on "one thing at a time". Their critical points are worked in; a last confirmation is awaited.
+- Two independent reviewers back the plan. The checkpoints were written after that; two other reviewers read them four times, the last two times with the new part on "one thing at a time". Both back them.
 
 ## Next step
 1. The owner decides on the goal and on Stage 1 (checkpoints 1 to 3).

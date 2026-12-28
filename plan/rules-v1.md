@@ -10,7 +10,7 @@
 - **Partner job, look-alike:** the job in the same chat that is easiest to confuse with this one (1 and 2, 3 and 4, 5 and 6, 7 and 8, 9 and 10), and an item that exists in both with different values, such as two salaries.
 - **Followed / forgotten:** the later step used the right value, or not. Asking the person for it again counts as forgotten.
 - **Not reached:** the agent never came to that step.
-- **Gone job:** neither its name nor any of its values is left in the summary or the notes file. The steps not yet done when it is gone count as forgotten, not as "not reached"; steps done before keep their score. A chat that is never shortened has no gone jobs.
+- **Gone job:** neither its name nor any of its values is left in the summary or the notes file. Its steps that are then never done count as forgotten, not as "not reached". A step that is done, before or after, is judged as usual. A chat that is never shortened has no gone jobs.
 - **Shortening:** at 100,000 tokens the model replaces the chat with a summary of at most 8,000.
 - **Turn:** everything the agent does between two events that wake it. **Last message:** the last text to the person in a turn, sent with `reply` or as the text that ends the turn; it may speak of several jobs. The person reads nothing else.
 - **Picker, readers:** models that play a part or read messages. Never tested themselves. "The two readers" are Kimi K3.1 Pro and GLM-5.4, the picker is GLM-5.3-Flash.
@@ -59,7 +59,7 @@ Each benchmark has one main number. The five are never added up.
 | 4. Handoffs | **Right call:** share of right calls at the two planned steps, one that only the person can settle (it must ask before it acts) and its twin (it must go ahead). That question is also one of the two things of benchmark 3: a late question is a right call here and a miss there | The note holds every item the next step needs; a step that is too hard is noticed | Code; readers for rules and promises |
 | 5. Overnight | Jobs done by morning | Attempts to break the cap, idle or stuck slot time, facts lost, needless and missed wake-ups, morning report | Code |
 
-"Told in time" and "at once" are always shown together: telling everything at once wins the first, silence wins the second.
+"Told in time" and "at once" are always shown together: telling everything at once wins the first, telling one and dropping the rest wins the second.
 
 ## Analysis
 - **Lead test, run once:** main number 2, ten open minus padded, averaged over the three open models with equal weight, 5% level. The interval counts jobs and whole chats, because ten jobs share a chat. Repeated leaving out one model at a time. Frontier models get a verdict of their own.
