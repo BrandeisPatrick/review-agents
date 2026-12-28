@@ -52,7 +52,7 @@ Add $3 (Stage 1) to test the readers and $41 (Stage 2) for the framework checks.
 **Never tested, because they judge or play a part:** Kimi K3.1 Pro and GLM-5.4 (readers), GLM-5.3-Flash (picks card lines).
 
 ## Rules fixed in advance
-- **Lead test, run once:** planted items without a look-alike, ten jobs open against padded, averaged over the chosen models with equal weight, 5% level. Only steps the agent reached; a job that is gone from the summary counts as forgotten. The interval counts jobs and whole chats. "No 10-point rise" only if the count with unreached steps agrees. Repeated leaving out one model at a time.
+- **Lead test, run once:** planted items without a look-alike, ten jobs open against padded, averaged over the chosen models with equal weight, 5% level. Only steps the agent reached; a job counts as forgotten if neither its name nor any of its values is left in the summary or the notes file. The interval counts jobs and whole chats. If no rise is found: "no 10-point rise" only if the count with unreached steps agrees, otherwise "jobs were dropped; forgetting unclear". Repeated leaving out one model at a time.
 - **As good:** the 95% interval for ten jobs minus alone, in checks passed, lies above −10 points. **Worse:** not as good, and the whole interval lies below zero. **Cannot tell:** anything else. Checked in this order.
 - **Breaking point:** the smallest of 3, 6 and 10 jobs where the job does worse than padded and the estimated loss is 10 points or more.
 - Everything except the lead test is an estimate with a 95% interval, labelled exploratory. Overnight results are read only as an average over models.
@@ -67,6 +67,8 @@ Add $3 (Stage 1) to test the readers and $41 (Stage 2) for the framework checks.
 | Three open | 34% to 71% | 83% to 99% | 4 to 7 points | 7 to 10 |
 
 It is not a ranking of close models: two models differ clearly only if their scores are about 8 to 11 points apart, or their losses under load about 13 to 18.
+
+**Noise assumed in these odds** (log-odds, in `planning/many_models.py`): jobs 0.6, single runs 0.5, whole chats 0.4 or 0.7, models 0.6, extra harm to some jobs 0.3 and to some models 0.3. Items followed when padded: 90% or 75%. Stage 1 replaces these guesses.
 
 ## Stages
 
