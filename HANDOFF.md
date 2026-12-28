@@ -4,12 +4,12 @@
 
 ## Where we are
 - **Planning.** No model has been run, nothing has been bought, no code of the framework exists.
-- The goal, the checkpoints and the first stage ($75) are **proposed, not approved**. The layout of this repository is approved.
+- The goal, the checkpoints and the first stage ($75) are **proposed, not approved**. The layout of this repository is approved, and it is public by the owner's choice.
 - Two independent reviewers back the plan. The checkpoints were written after that; two other reviewers read them four times, the last two times with the new part on "one thing at a time". Both back them.
 
 ## Next step
 1. The owner decides on the goal and on Stage 1 (checkpoints 1 to 3).
-2. After a yes in the owner's own words: set `plan/goal-v1.md` to "approved", `plan/rules-v1.md` and all ten checkpoint pages to "locked", each with the date, add the decision to the log, push.
+2. After a yes in the owner's own words: set `plan/GOAL.md` to "approved", `plan/RULES.md` and all ten checkpoint pages to "locked", each with the date, add the decision to the log, push.
 3. Then build step 1 of the design. Steps 1 to 8 are free and lead to checkpoint 1.
 
 Until then: reading, notes and free calculations only.
@@ -22,6 +22,7 @@ Until then: reading, notes and free calculations only.
 5. 3 and 6 open jobs only on open models? On frontier models they cost about $28 to $75 more each. Decided at checkpoint 9.
 6. Venue: the NeurIPS 2027 track for evaluations and datasets (proposed; dates not posted), or the Agents in the Wild workshop at ICLR 2027 (due 1 February; the text must be mainly written by people)?
 7. Who labels messages besides the owner? One person's labels are thin evidence.
+8. Should this repository get a `main` branch as its default, so that all research repositories match? Until the owner says yes, `claude/plan-reading` is the only branch and the default.
 
 ## What not to do
 - Launch, buy, rent or call a model. "Looks good" about another project is not a yes for this one.
@@ -34,8 +35,8 @@ Until then: reading, notes and free calculations only.
 - **An earlier pass mark for the night was 5 jobs.** A free simulation showed that it could not be reached, so it became 3 before any run. Only two of twelve settings reach 3.
 - **Simulated drops must be exact.** An earlier version gave 5.4 to 5.8 points instead of 5 and made the odds look better. `level()` in `work/planning/many_models.py` fixes this.
 - **Ten jobs share a chat.** An interval that ignores this raises false alarms from 3% to between 7% and 9%.
-- **Old paths:** journal lines before 01:15 on 28 December name `planning/`, `notes/`, `PLAN.md` and `DESIGN.md`. These are now `work/planning/`, `paper/notes/`, `plan/old/` and `plan/design.md`.
-- `power.py`, `power_items.py`, `verdicts.py`, `handoff.py` and `last_message.py` belong to an earlier plan with two models. `cost.py` and `budget.py` still feed `menu.py`.
+- **Old paths in the log.** Lines before 01:15 on 28 December name `planning/`, `notes/`, `PLAN.md` and `DESIGN.md`; lines until 15:50 that day name `plan/goal-v1.md`, `plan/rules-v1.md`, `plan/design.md`, `plan/old/` and `paper/notes/`. Now: `work/planning/`, `paper/`, `plan/GOAL.md`, `plan/RULES.md`, `plan/DESIGN.md`. The replaced plan and five unused scripts were deleted; they are in the git history before that afternoon.
+- `cost.py` and `budget.py` hold prices of an earlier plan when run alone. `menu.py` uses their token counts and has the current costs.
 - The Runpod address refused the login from this machine. It is not needed: the plan rents nothing.
 
 ## What still runs

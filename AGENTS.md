@@ -1,8 +1,10 @@
 # Rules for every agent that works here
 
+**The way of working** is the owner's research skill, [.claude/skills/research/SKILL.md](.claude/skills/research/SKILL.md), copied unchanged. This file adds what is special here. The skill says repositories are private unless the owner says otherwise: the owner chose **public** for this one.
+
 ## Before you do anything
-1. Read [HANDOFF.md](HANDOFF.md), the goal and the [rules of scoring](plan/rules-v1.md) in `plan/`, [plan/design.md](plan/design.md), the page of the current checkpoint and the last ten entries of [log/journal.md](log/journal.md).
-2. **If no goal file has the status "approved", nothing may be launched.** Do only what the next section lists.
+1. Read [HANDOFF.md](HANDOFF.md), the goal and the [rules of scoring](plan/RULES.md) in `plan/`, [plan/DESIGN.md](plan/DESIGN.md), the page of the current checkpoint and the last ten entries of [log/journal.md](log/journal.md).
+2. **If [plan/GOAL.md](plan/GOAL.md) does not have the status "approved", nothing may be launched.** Do only what the next section lists.
 3. Run `python3 work/check_drift.py`. If it reports drift, stop and tell the owner.
 4. Check that no other agent is working on this: look at the newest commits and journal lines. If the last one is from the past few hours and not yours, ask the owner first. One agent leads at a time, its helpers report to it, and only it talks to the owner.
 
@@ -20,7 +22,7 @@
 
 ## Drift
 1. **Only the owner changes** the question, a pass rule, the data that counts, or the budget.
-2. If the work needs such a change: stop and ask. After a yes, write a new version (`goal-v2.md`, `04-forgetting-v2.md`) and keep the old one unchanged. Add the owner's decision to `log/decisions.md`.
+2. If the work needs such a change: stop and ask. After a yes, keep the old version as `plan/GOAL-v1.md` and write the new one into `plan/GOAL.md`; the same for `RULES.md`; a checkpoint gets a new file, `04-forgetting-v2.md`. Add the owner's decision to `log/decisions.md`. After a no, go back to the old version. Steps and tools may change without asking, with the reason in decisions.
 3. Results seen before a change of goal are only hints. They never count for the new goal.
 4. **The rules of scoring and all checkpoint pages are locked together when the owner approves the goal:** set each status to "locked" with the date and push. So no later rule can be fitted to an earlier result. After that only the sections below the locked part are filled in. Before the first run of a checkpoint, push its "Set before the run" section and the code that will give the verdict, and copy the section into the journal. Once filled in it may only grow.
    If a locked rule proves wrong, it still gives the official verdict until the owner approves a new version.
@@ -31,7 +33,7 @@
 ## After every checkpoint
 1. Fill in result, decision and next step on its page. Report failures and "unclear" as they are.
 2. Have a fresh agent judge drift (above).
-3. Bring HANDOFF.md up to date, add to the logs, push.
+3. Bring HANDOFF.md and the status in README.md up to date, add to the logs, push.
 4. **A fresh agent takes over from this repository alone.** What is not written here is lost. If it has to guess, the handoff has failed: fix the files first.
 
 ## Rules of the study

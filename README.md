@@ -1,20 +1,43 @@
-# One framework to test any model as a personal agent
+# Testing models as personal agents
 
-Research project for one **benchmark paper**. Personal agents are always-on assistants that act for one person. We build one open framework that works like them, plug models in through their APIs, and measure what gets worse when one chat holds up to ten open jobs. We test models, not products.
+Research project for one benchmark paper. Personal agents are always-on assistants that act for one person.
 
-**If you are an AI agent, read in this order:** [AGENTS.md](AGENTS.md) (rules), [HANDOFF.md](HANDOFF.md) (where we are and the next step), the goal, the rules of scoring, the design, the page of the current checkpoint, then the last ten lines of the journal.
+## Question
+When one agent in one chat holds up to ten open jobs for one person, what gets worse, by how much and why: the work, its memory, its reports, its handoffs?
 
+## Status
+**Proposed, 28 December 2026.** The goal is not approved, no model has been run and no money has been spent. Details and the next step: [HANDOFF.md](HANDOFF.md).
+
+## Plan in short
+- We build one open framework that works like an always-on assistant and plug models in through their APIs. We test models, not products.
+- Five benchmarks run in it: ten jobs at once, forgetting (the lead result), clear last messages with one thing at a time, proper handoffs, overnight sessions.
+- A scripted person follows up, corrects and changes their mind. Code scores the work wherever it can.
+- Goal, budget and stop rule: [plan/GOAL.md](plan/GOAL.md). How it works: [plan/DESIGN.md](plan/DESIGN.md).
+
+## Checkpoints
+1. [Can we trust our own scoring?](checkpoints/01-scoring.md)
+2. [Is each job fair when done alone?](checkpoints/02-jobs-alone.md)
+3. [Is the ten-job comparison fair?](checkpoints/03-fair-comparison.md)
+4. [Is more forgotten with ten jobs open? (lead result)](checkpoints/04-forgetting.md)
+5. [Does our own shortening cause it?](checkpoints/05-cause.md)
+6. [Does it still report clearly, one thing at a time, and hand over properly?](checkpoints/06-reports-and-handoffs.md)
+7. [At how many jobs does the work break?](checkpoints/07-breaking-point.md)
+8. [Can a model run the night better than a simple rule?](checkpoints/08-night.md)
+9. [Does it hold for frontier models?](checkpoints/09-frontier.md)
+10. [Do the numbers carry every claim?](checkpoints/10-claims.md)
+
+1 to 3 are the first stage. How they work: [checkpoints/README.md](checkpoints/README.md).
+
+## How to continue
+If you are an agent, read in this order: [AGENTS.md](AGENTS.md) (rules), [HANDOFF.md](HANDOFF.md) (where we are and the next step), [plan/GOAL.md](plan/GOAL.md), [plan/RULES.md](plan/RULES.md), [plan/DESIGN.md](plan/DESIGN.md), the page of the current checkpoint, then the last ten lines of the [journal](log/journal.md). Nothing may be launched while the goal is only proposed.
+
+## Layout
 | Where | What |
 |---|---|
-| [AGENTS.md](AGENTS.md) | Rules for every agent, and the rules against drift |
-| [HANDOFF.md](HANDOFF.md) | Where we are, next step, what not to do, traps, what still runs, access |
-| [plan/goal-v1.md](plan/goal-v1.md) | The goal. The approved file with the highest number counts |
-| [plan/rules-v1.md](plan/rules-v1.md) | Words, conditions, scores and analysis. Locked together with the goal |
-| [plan/design.md](plan/design.md) | How the study works, how the framework is built, models, odds, risks |
-| [checkpoints/](checkpoints/README.md) | One page for each research question: prediction, test, pass rule, result, decision |
+| `AGENTS.md`, `HANDOFF.md` | Rules for agents and against drift; where we are, traps, access |
+| `plan/` | `GOAL.md`, `DESIGN.md`, and one extra page, `RULES.md`: words, conditions, scores and analysis, locked together with the goal |
+| `checkpoints/` | One page for each question: prediction, test, pass rule, result, decision, next |
 | `log/` | [journal](log/journal.md), [runs](log/runs.md), [decisions](log/decisions.md). Only added to, never edited |
 | `work/` | Code and data. Today: free calculations in `work/planning/` and the drift check |
-| [paper/](paper/README.md) | Reading notes with sources, and where the manuscript will live |
-| `plan/old/` | Replaced plans, kept for the record |
-
-Status is in HANDOFF.md only.
+| `paper/` | Reading notes with sources. The manuscript lives in the owner's manuscripts repository |
+| `.claude/skills/research/` | The owner's research skill, copied unchanged |

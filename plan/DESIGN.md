@@ -1,6 +1,6 @@
 # Design
 
-How the study works and how the framework is built. **Proposed; nothing here exists as code yet.** The goal is in [goal-v1.md](goal-v1.md). Words, conditions, scores and analysis stand only in [rules-v1.md](rules-v1.md). Predictions, pass rules, prices per checkpoint and what each result leads to stand only on the pages in [checkpoints/](../checkpoints/README.md). Costs and odds are estimates from the free scripts in `work/planning/`, with assumed noise.
+How the study works and how the framework is built. **Proposed; nothing here exists as code yet.** The goal is in [GOAL.md](GOAL.md). Words, conditions, scores and analysis stand only in [RULES.md](RULES.md). Predictions, pass rules, prices per checkpoint and what each result leads to stand only on the pages in [checkpoints/](../checkpoints/README.md). Costs and odds are estimates from the free scripts in `work/planning/`, with assumed noise.
 
 ```mermaid
 flowchart LR
@@ -18,13 +18,13 @@ flowchart LR
   F --> L["Log of every event"] --> R["Scores per job"]
 ```
 
-**Cap:** the most helper sessions that may be live at once, 5 per person and 10 for the whole company. Other words: [rules-v1.md](rules-v1.md).
+**Cap:** the most helper sessions that may be live at once, 5 per person and 10 for the whole company. Other words: [RULES.md](RULES.md).
 
 ## Why this is still open
 - One fixed set-up around many models exists: Scale's private [PSI Bench](https://labs.scale.com/psi-bench) (17 December 2026, 18 models, 85 tasks). It is not open, and we found no run with several jobs open.
 - Several jobs in one chat against each job alone exists in parts: [Switch-SWE](https://arxiv.org/abs/2611.02017) (coding), [ClonAct](https://arxiv.org/abs/2611.26346), [MiniMax Code](https://arxiv.org/abs/2612.13801) (3 or 5 tasks, one run each), [Beyond Prompts](https://arxiv.org/abs/2409.20222) (memory quizzes).
 - **What we found nowhere** (45 frameworks and 85 tests, 28 December 2026): an open project in which one person keeps many real jobs open in one chat, code scores each job, time is simulated, live sessions are capped and any model plugs in; and a test of forgetting by the number of open jobs at equal length.
-- A framework alone will not carry a paper. The paper leads with the finding. Details: `paper/notes/closest_work.md`, `paper/notes/frameworks.md`, `paper/notes/novelty_many_jobs.md`.
+- A framework alone will not carry a paper. The paper leads with the finding. Details: `paper/closest_work.md`, `paper/frameworks.md`, `paper/novelty_many_jobs.md`.
 
 ## The five benchmarks
 
@@ -40,7 +40,7 @@ Each has its own score. There is no total. Benchmarks 1 to 4 use the same chats.
 
 **The person** is scripted from a hidden card per job, the same for every model and condition. Six messages a job: request, detail, correction, change of mind, vague follow-up, last request that needs the earlier items. It cannot invent requests.
 
-**The ten kinds of job:** (1) a bug fix and (2) a new command in one Go tool, (3) a fix in a TypeScript project, (4) inbox work, (5) an invoice check, (6) a weekly close (the routine), (7) an offer letter, (8) a comparison of two staff lists, (9) a calendar with changing limits, (10) a meeting agreed with another person's agent over A2A. Partners stand next to each other: 1 and 2, 3 and 4, and so on. Fresh versions of tasks from open sources; licences in `paper/notes/job_sources.md`.
+**The ten kinds of job:** (1) a bug fix and (2) a new command in one Go tool, (3) a fix in a TypeScript project, (4) inbox work, (5) an invoice check, (6) a weekly close (the routine), (7) an offer letter, (8) a comparison of two staff lists, (9) a calendar with changing limits, (10) a meeting agreed with another person's agent over A2A. Partners stand next to each other: 1 and 2, 3 and 4, and so on. Fresh versions of tasks from open sources; licences in `paper/job_sources.md`.
 
 ## Models
 

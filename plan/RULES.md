@@ -2,7 +2,7 @@
 
 **Status:** proposed
 
-*What counts, how it is counted and what is compared. All checkpoint pages use these words. Locked together with them when the owner approves the goal; a later change is a new file, `rules-v2.md`.*
+*What counts, how it is counted and what is compared. All checkpoint pages use these words. Locked together with them when the owner approves the goal; a later change needs the owner's yes, and this version is then kept as `plan/RULES-v1.md`.*
 
 <!-- locked part starts -->
 ## Words

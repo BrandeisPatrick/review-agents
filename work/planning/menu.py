@@ -1,6 +1,6 @@
 """Cost of each benchmark set per model. Estimates before any run; the first runs replace them.
 Token counts are the ones in budget.py: 30 calls a job, 1,500 new input tokens and 900 output tokens a call, shortening at 100,000 tokens.
-`miss`: share of re-read text that is not found in the provider's cache and is billed as new input. Prices (USD per million tokens) read 28 Dec 2026; sources in paper/notes/models.md."""
+`miss`: share of re-read text that is not found in the provider's cache and is billed as new input. Prices (USD per million tokens) read 28 Dec 2026; sources in paper/models.md."""
 import budget, cost
 from budget import CALLS, NEW_IN, COMPACT, HELPER, INSIDE, TURNS
 from cost import chat
