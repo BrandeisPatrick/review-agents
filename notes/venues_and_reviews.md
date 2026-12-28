@@ -153,3 +153,6 @@ Details
 - The NeurIPS text is in the main-track handbook. Whether it formally covers the Evaluations and Datasets track is not stated on that track's page.
 - ACM Computing Surveys: its own author page answered 403; only the general ACM policy is known.
 
+
+## Added 28 December 2026: the chairs' report on the 2026 Evaluations and Datasets track
+[Source](https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-evaluations-datasets-track/). Papers with one author: 7.5% of submissions, 7% accepted (5% in 2025), the lowest rate of any team size. Flagged as at least 80% AI-written: 18.6% of accepted papers (orals 6.7%), 32.0% to 39.6% of rejected, withdrawn and desk-rejected ones. Croissant metadata is required for datasets. ICLR 2027 Agents in the Wild: posters, with some spotlights; no other talks for accepted papers are named.

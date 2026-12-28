@@ -28,21 +28,30 @@ def cost_of(p, out=900, miss=0, alone=0, three=0, six=0, ten=0, pad=0, nights=0,
                 ten=ten*job(10, p, out, miss), pad=pad*(job(1, p, out, miss)+fill(1, p, out, miss)), nights=nights*night(p, out, miss), readers=msgs*READ+runs*PICK)
 CORE = dict(alone=30, ten=60, pad=30, nights=5)                                 # a frontier model: 30 jobs, ten-job chats twice
 FULL = dict(alone=60, three=30, six=30, ten=90, pad=60, nights=10)              # an open model: adds the curve at 3 and 6 jobs and more repeats
-PARTS = dict(ten=120)                                                           # framework checks on one open model: 30 jobs in ten-job chats without helpers, without notes, without the line on last messages, shortened at 200,000
+def bare(p, out=900, miss=0, ten=30, pad=30):
+    """Ten-job chats and padded jobs with no shortening at all: about 720,000 tokens, which fits in a window of a million."""
+    k = 10*INSIDE; big = 10**9; n = int(TURNS); extra = int(CALLS*k*(NEW_IN+out)//n)
+    return ten/10*usd(chat(CALLS*10, NEW_IN, out, compact_at=big), p, miss)*HELPER+pad*(job(1, p, out, miss)+usd(chat(n, extra, 60, compact_at=big, start=30_000), p, miss))
+# Framework checks, 30 jobs each: no shortening (ten open and padded, on two open models); no notes and no line on last messages (ten open and padded), no helpers (ten open), on DeepSeek. Readers only where last messages are the point.
+PARTS_RUNS = 2*60+60+60+30
+def parts(open_, out=900, miss=0):
+    p = PRICE[open_[0]]; f = lambda **k: sum(cost_of(p, out=out, miss=miss, **k).values())
+    return sum(bare(PRICE[n], out, miss) for n in open_[:2])+f(ten=30, pad=30, msgs=0)+f(ten=30, pad=30)+f(ten=30, msgs=0)
 TESTS = 3; OUTSIDE = 15                                                         # stage 1: readers and card picker on written messages; stage 2: rough guess for AssistantEval's 34 tasks and one open agent, both on the cheapest models
-S1_OPEN = dict(alone=30, three=6, ten=30, pad=10, nights=2); S1_FRONT = dict(alone=10, ten=10, nights=1)
+# Stage 1 is bought in this order: ten jobs alone on all six models, one repair round, ten-job chats and padded jobs, one night for each open model.
+S1_OPEN = dict(alone=20, ten=20, pad=5, nights=1); S1_FRONT = dict(alone=10, ten=10, pad=1); FEE = 1.055
 def total(name, plan, **k): return sum(cost_of(PRICE[name], **plan, **k).values())
 
 F = ["Claude Sonnet 5.6", "GPT-6.2 Sol", "Gemini Helium, slow lane"]; O = ["DeepSeek V4.1 Flash", "Qwen4-35B-A3B", "Mistral 5 Flash"]
 def study(front=F, open_=O, **k):
     s1o = sum(total(n, S1_OPEN, **k) for n in open_); s1f = sum(total(n, S1_FRONT, **k) for n in front)
-    so = sum(total(n, FULL, **k) for n in open_)+total(open_[0], PARTS, **k); sf = [total(n, CORE, **k) for n in front]
+    so = sum(total(n, FULL, **k) for n in open_)+parts(open_, **k); sf = [total(n, CORE, **k) for n in front]
     return s1o+TESTS, s1f, so+OUTSIDE, sf, s1o+s1f+so+sum(sf)+TESTS+OUTSIDE
 def runs(plan): return sum(v for a, v in plan.items() if a != "nights")
 
 if __name__ == "__main__":
     grid = [(600, 0), (900, 0), (900, .1), (1250, 0), (1250, .1), (1800, .1)]
-    print("job runs: stage 1", len(O)*runs(S1_OPEN)+len(F)*runs(S1_FRONT), "nights", len(O)*S1_OPEN["nights"]+len(F)*S1_FRONT["nights"], "| stage 2", len(O)*runs(FULL)+runs(PARTS)+len(F)*runs(CORE), "nights", len(O)*FULL["nights"]+len(F)*CORE["nights"])
+    print("job runs: stage 1", len(O)*runs(S1_OPEN)+len(F)*runs(S1_FRONT), "nights", len(O)*S1_OPEN["nights"]+len(F)*S1_FRONT.get("nights", 0), "| stage 2", len(O)*runs(FULL)+PARTS_RUNS+len(F)*runs(CORE), "nights", len(O)*FULL["nights"]+len(F)*CORE["nights"])
     for title, plan in (("CORE set, one model", CORE), ("FULL set, one model", FULL), ("STAGE 1 open", S1_OPEN), ("STAGE 1 frontier", S1_FRONT)):
         print("\n"+title, plan, grid)
         for n in PRICE: print(f"  {n:26s}", " ".join(f"${total(n, plan, out=o, miss=m):7.1f}" for o, m in grid), {k: round(v, 1) for k, v in cost_of(PRICE[n], **plan).items() if v} if n in ("GPT-6.2 Sol", "DeepSeek V4.1 Flash") else "")
@@ -57,5 +66,7 @@ if __name__ == "__main__":
     from scipy.stats import t
     sd = 2.5; n = dict(front=5, open=10); se = (3*sd**2/5+3*sd**2/10)**.5/6
     print("nights, gain over the parking rule known to within: average over six models %.1f jobs, one open model %.1f, one frontier model %.1f (spread 2.5 jobs assumed, every model has its own nights)" % (2.05*se, t.ppf(.975, 9)*sd/10**.5, t.ppf(.975, 4)*sd/5**.5))
-    print("least useful stage 1 if money runs short (frontier: one ten-job chat and 5 jobs alone, no night):")
-    for o, m in grid: print(f"   out {o}, miss {m:.0%}: ${sum(total(n, S1_OPEN, out=o, miss=m) for n in O)+TESTS+sum(total(n, dict(alone=5, ten=10), out=o, miss=m) for n in F):.0f}")
+    print("stage 1 with card fee | the ten jobs alone once more on all six models (a full repair) | both")
+    for o, m in grid:
+        a, b, *_ = study(out=o, miss=m); again = sum(total(n, dict(alone=10), out=o, miss=m) for n in F+O); print(f"   out {o}, miss {m:.0%}: ${FEE*(a+b):.0f} | ${FEE*again:.0f} | ${FEE*(a+b+again):.0f}")
+    print("framework checks:", [round(parts(O, out=o, miss=m), 1) for o, m in grid])

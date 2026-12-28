@@ -88,3 +88,10 @@ Read 27 December 2026. AOS-Bench, CorpGen, Switch-SWE and ClonAct: main text in 
 - Expect a small gap in finished work at ten jobs for a strong model (0 to 15 points), so a small first stage cannot measure it.
 - Score finished files with code. Do not judge from logs alone.
 - Compare with a simple fixed rule, not only with the agent's own management.
+
+## Added 28 December 2026
+- [MiniMax Code](https://arxiv.org/abs/2612.13801) (8 Dec 2026; section 4.3 and table 9 read). 24 coding and office tasks in separate sessions, through one coordinator chat, or batched in one shared chat, at 3 and 5 tasks at a time, with a fixed simulated user. Shared chat against own sessions on the same model: 15 and 15 of 16 pass-or-fail tasks at three, 13 and 15 at five. Also turns what the person must read into minutes. One run per setting. No equal-length control, no planted items, nothing on forgetting.
+- [Trainee-Bench](https://arxiv.org/abs/2601.08173) (Jan 2026; load section read). Two to six office tasks at once. Gemini 3 Flash passed 50% with two and 36% with six; Claude Sonnet 4 and GPT-5.1 showed no clear link with load. Tasks are not also run alone.
+- [JarvisBench](https://arxiv.org/abs/2608.14870) (Aug 2026; abstract and set-up read). An assistant above working agents, with one stream of work or two to three linked ones: can it answer the user about ongoing work, and does it ask when the user's judgment is needed? Unrelated jobs are not grouped.
+- [Claw-Anything](https://arxiv.org/abs/2605.26086) (May 2026), [ClawMark](https://arxiv.org/abs/2604.23781) (Apr 2026) and [LifeArcBench](https://arxiv.org/abs/2612.26010) (Dec 2026; 12 models, 600 episodes, one shared set-up): many models in one fixed set-up, one task at a time. Abstracts and parts only.
+- [PSI Bench](https://labs.scale.com/psi-bench), read again: shortens at 75% of each model's window (806,904, 744,445 and 845,416 tokens for Claude, GPT and Gemini), and all three recalled every planted fact afterwards. Set-up and model interact: GPT-6.3 Astra 52% in Codex and 67% in theirs, GPT-6.1 Terra 27% and 23%, Opus 5.5 28% in Claude Code and 36% in theirs.
