@@ -6,13 +6,14 @@ Dates are New York time.
 
 - 20:36 Start. Nothing built yet. Allowed before approval: reading, searching and checks that a tool starts. No model runs, benchmarks or new data.
 - 20:37 Checks: Docker 29.10.2 starts and runs `hello-world`. Python 3.13.18, 4 CPUs, 15 GB memory, about 60 GB free disk. arXiv, OpenReview and Hugging Face answer. The Runpod REST address answered 502 twice (to retry).
-- 20:45 Literature search starts. Notes go to `notes/`, one file per topic. Search date for all notes: 27 to 28 December 2026.
-- 20:50 Read AOS-Bench and CorpGen in full (`notes/closest_work.md`). At ten jobs, two of AOS-Bench's five systems show no clear loss.
-- 20:55 Claude prices checked on the live pricing page: Sonnet 5.6 $2 in, $10 out, $0.10 cache read; Opus 5.6 $4, $20, $0.20 per million tokens.
-- 21:00 `planning/cost.py`: the first guess of $40 (Sonnet) and $85 (Opus) for 10 jobs, 2 sides, 2 repeats, 50 calls a job is about right ($38 and $75 at middle settings).
-- 21:00 `planning/power.py`: 10 jobs with 2 repeats is two long chats and cannot support a general statement about the gap.
-- 21:10 The starting belief "no test compares real jobs in one conversation with one session each" is FALSE as worded. Switch-SWE (Nov 2026) does it for coding with fixed requests; MURMUR does it for many users with short tasks. The claim must be narrowed (`notes/closest_work.md`, `notes/forgetting.md`).
-- 21:15 Five reading notes finished: forgetting, simulated people and judges, products and A2A, sessions over time, job sources. Second close test found: ClonAct (19 Nov 2026), which starts from the same idea of one window for all jobs.
-- 21:20 Venue rules read. The AgentWild workshop requires papers to be "primarily human-authored". TMLR stopped taking surveys on 1 September 2026; arXiv wants reviews accepted elsewhere first.
-- 21:25 Cost and power recalculated for the likely design (`planning/budget.py`, `power.py`, `power_items.py`). About $49 for a first stage of 10 jobs on Sonnet; about $233 to $345 for 20 jobs with 4 to 6 repeats. All noise values are assumptions until a first stage is run.
-- 21:30 Runpod retried: login refused (401) on one address, server error (502) on the other. Not usable yet.
+- 20:39 Literature search starts. Notes go to `notes/`, one file per topic. Search date for all notes: 27 to 28 December 2026.
+- 20:41 Read AOS-Bench and CorpGen in full (`notes/closest_work.md`). At ten jobs, two of AOS-Bench's five systems show no clear loss.
+- 20:41 Claude prices checked on the live pricing page: Sonnet 5.6 $2 in, $10 out, $0.10 cache read; Opus 5.6 $4, $20, $0.20 per million tokens.
+- 20:41 `planning/cost.py`: the first guess of $40 (Sonnet) and $85 (Opus) for 10 jobs, 2 sides, 2 repeats, 50 calls a job is about right ($38 and $75 at middle settings).
+- 20:41 `planning/power.py`: 10 jobs with 2 repeats is two long chats and cannot support a general statement about the gap.
+- 20:47 The starting belief "no test compares real jobs in one conversation with one session each" is FALSE as worded. Switch-SWE (Nov 2026) does it for coding with fixed requests; MURMUR does it for many users with short tasks. The claim must be narrowed (`notes/closest_work.md`, `notes/forgetting.md`).
+- 20:54 Five reading notes finished: forgetting, simulated people and judges, products and A2A, sessions over time, job sources. Second close test found: ClonAct (19 Nov 2026), which starts from the same idea of one window for all jobs.
+- 20:58 Venue rules read. The AgentWild workshop requires papers to be "primarily human-authored". TMLR stopped taking surveys on 1 September 2026; arXiv wants reviews accepted elsewhere first.
+- 20:58 Cost and power recalculated for the likely design (`planning/budget.py`, `power.py`, `power_items.py`). About $49 for a first stage of 10 jobs on Sonnet; about $233 to $345 for 20 jobs with 4 to 6 repeats. All noise values are assumptions until a first stage is run.
+- 20:58 Runpod retried: login refused (401) on one address, server error (502) on the other. Not usable yet.
+- 21:01 Correction: the times first written in this log were guesses and ran up to 30 minutes fast. They now follow the commit and file times.
