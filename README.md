@@ -2,7 +2,7 @@
 
 Research project for one **benchmark paper**. Personal agents are always-on assistants that act for one person. We build one open framework that works like them, plug models in through their APIs, and measure what gets worse when one chat holds up to ten open jobs. We test models, not products.
 
-**If you are an AI agent, read in this order:** [AGENTS.md](AGENTS.md) (rules), [HANDOFF.md](HANDOFF.md) (where we are and the next step), the goal, the design, then the page of the current checkpoint.
+**If you are an AI agent, read in this order:** [AGENTS.md](AGENTS.md) (rules), [HANDOFF.md](HANDOFF.md) (where we are and the next step), the goal, the rules of scoring, the design, the page of the current checkpoint, then the last ten lines of the journal.
 
 | Where | What |
 |---|---|

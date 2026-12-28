@@ -15,12 +15,12 @@ More than half of the rise goes away. Most misses in checkpoint 4 are "lost in s
 
 ## Test
 - The same 30 jobs on two open models without shortening: twice with ten jobs open, twice padded.
-- Each miss in checkpoint 4 gets one cause from the logs: not reached, lost in shortening, lost in a handoff, wrong job, wrong in its own notes, not recalled, recalled but not used.
+- Each miss in checkpoint 4 gets one cause, as the rules of scoring say: not reached, lost in shortening, lost in a handoff, wrong job, wrong in its own notes, not recalled, recalled but not used.
 
 ## Pass rule
 Two separate answers, each with a 95% interval, on the same two models:
 1. **Is a rise left without shortening?** Verdicts as in checkpoint 4.
-2. **Did shortening add to it?** Yes, if the interval of (rise with shortening minus rise without) lies above 0. The prediction holds if the estimate is more than half of the rise.
+2. **Did shortening add to it?** Yes, if the interval of (rise with shortening minus rise without) lies above 0 in both counts. Only shortened chats can have gone jobs, which favours "yes"; so the result is also shown without the rule for gone jobs. The prediction holds if the estimate is more than half of the rise.
 
 If neither answer is clear, the cause is **unknown**, and the paper claims the rise only "in this framework".
 

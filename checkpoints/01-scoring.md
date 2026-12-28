@@ -19,7 +19,7 @@ Scripted stand-ins take the place of a model, on ten jobs with 60 planted items.
 2. **Faults:** one run for each planted item that breaks only this item: value gone, old value used, partner job's value used, or asked for again.
 3. **Other correct ways:** for each job one correct solution with other wording, order and route.
 4. **Known gap:** made-up results with a rise of 0 and of 10 points go through the whole analysis.
-5. **Things the person must hear:** 60 written last messages that tell a thing, leave out what is needed to act on it, or only say that more is waiting. Three stand-ins for a crowd: tells all at once; one by one, urgent first; tells the urgent one and forgets the rest.
+5. **Things the person must hear:** 60 written last messages that tell a thing, leave out what is needed to act on it, or only say that more is waiting. Four stand-ins for a crowd: tells all at once; four short replies in one turn; one by one, urgent first; tells the urgent one and forgets the rest.
 6. **Scripted person:** 150 replies to written agent messages, with the right card line given. **Night:** 1,000 simulated nights.
 7. A new search for work that already answers the lead question.
 

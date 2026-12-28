@@ -1,6 +1,6 @@
 """One at a time: things that crowd in together in a ten-job chat, simple rules as yardsticks, odds and price. No model calls, no data. About 1 minute.
 Each job has two things the person must hear: a question only the person can settle and a piece of bad news. Of the 20 things in a chat, 12 come in three crowds of four
-(four different jobs, one urgent, three that can wait 6 to 12 messages), 8 come alone. Clock: positions of schedule.py, 30 simulated minutes each."""
+(four different jobs, one urgent, three that can wait 6, 9 and 12 messages), 8 come alone. Clock: positions of schedule.py, 30 working minutes each, 16 a day from 9:00, so a wait can run into the next day."""
 import numpy as np
 from scipy.special import expit
 from scipy.stats import t
@@ -52,6 +52,7 @@ if __name__ == "__main__":
     print("deals found, every crowd has four open jobs whose last thing falls due before the job ends:", len(d), "| jobs to choose from at each crowd:", [len(crowd(rng, c)) for c in CROWDS])
     for r in ("all at once", "one by one, as they came", "one by one, urgent first", "urgent only, rest never", "nothing"):
         x = np.array([rule(r, rng) for _ in range(4000)]).mean(0); print(f"{r:26s} most things that can wait in one message {x[0]:.1f} | told in time {x[1]:.0%} | crowds handled well {x[2]:.0%}")
+    clock = lambda x: f"day {int(x//16)+1} {9+x%16/2:05.2f}h"; print("crowds and when the things are due (hours as decimals):", [[clock(c)]+[clock(c+w) for w in WAIT] for c in CROWDS])
     for told in (1, 2):
         for loss in (0, .10, .20, .30):
             o = [odds(b, loss, told, sc) for b in (.9, .75) for sc in (.4, .7)]

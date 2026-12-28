@@ -15,7 +15,7 @@ Each checkpoint settles one question that later ones take for granted, and ends 
 
 1 to 3 are Stage 1. 4 to 8 are the study on open models. The two independent reviewers read the work at 3, after 5 (after 4 if 5 is skipped) and at 10.
 
-**The owner is needed five times:** the goal and Stage 1 before checkpoint 1; about 4 hours of checking and the yes to the main study at 3; about 2.5 hours of checking at 6 and the choice of frontier models at 9; the finished text at 10 (about 3 hours). Otherwise only if a page says so.
+**The owner is needed five times:** the goal and Stage 1 before checkpoint 1; about 4 hours of checking and the yes to the main study at 3; about 2.5 hours of checking at 4 and 6, and the choice of frontier models at 9 (one yes before the first look, one before the full runs); the finished text at 10 (about 3 hours). Otherwise only if a page says so.
 
 **Locking.** All ten pages and the rules of scoring are locked together when the owner approves the goal, so that no later rule can be fitted to an earlier result. After that only the sections below the locked part are filled in.
 

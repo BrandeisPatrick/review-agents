@@ -16,7 +16,7 @@ Each ten-job chat is shortened seven to nine times. Items followed: about 85% pa
 ## Test
 - On each open model: two ten-job chats, ten padded jobs, one night.
 - On two open models: ten **pasted jobs**. One job is done live inside the record of a ten-job chat, whose other turns are pasted. The text is the same as in the live chat; only who produced it differs.
-- The owner reads, without seeing our verdicts: 40 checker verdicts in real chats, 20 "forgotten" and 20 "followed", each half from both sides; and 20 last messages, noting which things each one tells. The owner also plays the person in one three-job chat and in the same three jobs apart.
+- The owner reads, without seeing our verdicts: 40 checker verdicts in real chats, 20 "forgotten" and 20 "followed", each half from both sides; and 20 last messages, half of them from turns in which something was due, noting which things each one tells. The owner marks the 20 planned steps "ask" or "go ahead" without seeing ours; a step where we differ is rewritten and left out of the pilot. The owner also plays the person in one three-job chat and in the same three jobs apart.
 
 ## Pass rule
 - Each ten-job chat is shortened at least three times.

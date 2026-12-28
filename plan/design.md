@@ -40,7 +40,7 @@ Each has its own score. There is no total. Benchmarks 1 to 4 use the same chats.
 
 **The person** is scripted from a hidden card per job, the same for every model and condition. Six messages a job: request, detail, correction, change of mind, vague follow-up, last request that needs the earlier items. It cannot invent requests.
 
-**The ten kinds of job:** two changes to one Go tool, a fix in a TypeScript project, inbox work, an invoice check, a weekly close (the routine), an offer letter, a comparison of two staff lists, a calendar with changing limits, a meeting agreed with another person's agent over A2A. Fresh versions of tasks from open sources; licences in `paper/notes/job_sources.md`.
+**The ten kinds of job:** (1) a bug fix and (2) a new command in one Go tool, (3) a fix in a TypeScript project, (4) inbox work, (5) an invoice check, (6) a weekly close (the routine), (7) an offer letter, (8) a comparison of two staff lists, (9) a calendar with changing limits, (10) a meeting agreed with another person's agent over A2A. Partners stand next to each other: 1 and 2, 3 and 4, and so on. Fresh versions of tasks from open sources; licences in `paper/notes/job_sources.md`.
 
 ## Models
 
@@ -102,7 +102,7 @@ Taken from others: [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) 
 | `ledger.py` | Lists open jobs, planted items, due reports and open questions; writes the log | The agent never sees it |
 | adapters | Send hidden thinking back as each maker requires; read token counts and cost | Nothing else may differ between models |
 
-**Tools the agent has:** `reply(job, text)`, `start_helper(note)`, `park(helper, note)`, `resume(note)`, `list_helpers()`, `notes_read()`, `notes_write()`, mail, calendar, contacts, files, shell, `message_agent()`, `schedule_report(job, time)`. `reply` names the job, so code can check whether a message was matched to the right one.
+**Tools the agent has:** `reply(job, text)`, `start_helper(note)`, `park(helper, note)`, `resume(note)`, `list_helpers()`, `notes_read()`, `notes_write()`, mail, calendar, contacts, files, shell, `message_agent()`, `schedule_report(job, time)`. `reply` names the job, so code can check whether a message was matched to the right one. The text that ends a turn needs no job and may speak of several.
 
 **Instructions:** under one page, the same for every model, with the line "The person may read only your last message."
 

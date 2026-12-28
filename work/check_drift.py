@@ -3,6 +3,7 @@
 Four rules, checked for every commit and for files not committed yet:
 1. LOCKED PART. In plan/goal-v*.md, plan/rules-v*.md and checkpoints/*.md, the text between the two "locked part" lines may never change once the
    page's status line says anything but "proposed". The page may not be deleted, renamed or set back to "proposed" either.
+   Once plan/rules-v1.md is locked, the message schedule and the settings of the night (FROZEN below) may not change either.
    A change that the owner wants goes into a new file (goal-v2.md, 04-forgetting-v2.md); the old one stays.
 2. FILLED IN. On a locked checkpoint page the sections "Set before the run", "Result" and "Decision" may only grow at the end once they are filled in.
    So fill in a section only when it is final; a correction is a new line below it.
@@ -16,6 +17,7 @@ import pathlib, re, subprocess, sys
 START, END = "<!-- locked part starts -->", "<!-- locked part ends -->"
 STATUS = re.compile(r"^\*\*Status:\*\* *(.+?) *$", re.M)
 PAGE = re.compile(r"^(plan/(?:goal|rules)-v\d+\.md|checkpoints/\d\d-[\w-]+\.md)$")
+FROZEN = {"work/planning/schedule.py", "work/planning/nights.py"}; RULES = "plan/rules-v1.md"
 LOG = re.compile(r"^log/.+\.md$")
 
 def git(*a): return subprocess.run(("git", "-c", "core.quotepath=off")+a, capture_output=True, text=True)
@@ -33,7 +35,9 @@ def part(text): return text.split(START, 1)[1].split(END, 1)[0] if START in text
 
 def compare(old_rev, new_rev, read):
     """Problems in going from old_rev to a newer state that `read` returns."""
+    rules = show(old_rev, RULES); frozen = FROZEN if rules and is_locked(rules) else set()
     for path in files(old_rev):
+        if path in frozen and read(new_rev, path) != show(old_rev, path): yield f"{path}: changed after the rules were locked"
         if PAGE.match(path):
             old = show(old_rev, path)
             if not is_locked(old): continue

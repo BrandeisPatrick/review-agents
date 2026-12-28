@@ -3,7 +3,7 @@
 **Status:** proposed
 
 <!-- locked part starts -->
-**Cost:** about $75, before the card fee. **Owner:** no, unless the answer is "no" or "unclear".
+**Cost:** about $75, before the card fee. **Owner:** before the runs, marks the 40 planned steps of the new jobs "ask" or "go ahead" (under an hour). Afterwards only if the answer is "no" or "unclear".
 
 ## Question
 In chats of equal length, is more forgotten when ten jobs are open than when one is?
@@ -14,7 +14,7 @@ In chats of equal length, is more forgotten when ten jobs are open than when one
 A rise of about 10 points.
 
 ## Test
-1. The other 20 jobs pass all tests of checkpoint 1 (free). Then all 30 jobs run alone, twice on each of the three open models (about $8). The marks of checkpoint 2 for open models hold here too, with one repair round for the 20 new jobs. If they fail again, stop and ask the owner.
+1. The other 20 jobs pass all tests of checkpoint 1 (free). A planned step where the owner disagrees with us is rewritten. Then all 30 jobs run alone, twice on each of the three open models (about $8). The marks of checkpoint 2 for open models hold here too, with one repair round for the 20 new jobs. If they fail again, stop and ask the owner.
 2. A new search for competing work.
 3. 30 jobs on the three open models: three times with ten jobs open, twice padded. On two of them, once pasted (as in checkpoint 3).
 4. One test, run once when all runs are in: planted items without a look-alike, average over the three models. It is also shown without the ten jobs of checkpoints 2 and 3, and leaving out one model at a time.
@@ -32,7 +32,7 @@ The 95% interval of the average rise gives exactly one verdict:
 
 "Both counts": once only steps the agent reached, once with unreached steps counted as forgotten.
 
-**What the claim may say.** After a rise the paper says "when doing ten jobs at once". It may say "when ten jobs are open" only if pasted minus padded, on the two open models, also lies wholly above 0. Both are pasted, so they differ only in whether the other jobs are open. Lived minus pasted is reported beside it, without a verdict. If the two padded repeats differ (interval without 0), something changed between them: find out what before the verdict is written, and print it beside the verdict.
+**What the claim may say.** After a rise the paper says "when doing ten jobs at once". It may say "when ten jobs are open" only if pasted minus padded, on the two open models, also lies wholly above 0. Both are pasted, so the agent did the other work itself in neither. What is left between them is ten open jobs with all that comes with them, the partner job and the crowds included. Lived minus pasted is reported beside it, without a verdict. If the two padded repeats differ (interval without 0), something changed between them: find out what before the verdict is written, and print it beside the verdict.
 
 **Odds** with the noise assumed today: a true 10-point rise is found 83% to 99% of the time, a true 5-point rise 33% to 70%. A true 10-point difference between pasted and padded is found 53% to 80% of the time, so the narrower claim is the likelier one.
 

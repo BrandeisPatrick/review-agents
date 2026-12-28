@@ -44,6 +44,7 @@ if __name__ == "__main__":
         for r in (0, .05, .10, .15):
             v = np.array([verdicts(mix, r, *s) for s in SET]); print(f"{name}, true rise {r:.0%}: found {span(v[:, 0])}, no 10-point rise {span(v[:, 1])}, unclear {span(abs(v[:, 2]))}", flush=True)
     print("4. Pasted against lived, two models once, true gap 10 and 20:", [span([mm.sim([(1, 1)]*2, d, pa, sc=sc, sims=1000)[0] for pa, sc in SET]) for d in (.10, .20)])
+    print("4. Pasted against padded, two models, once and twice, true gap 10 and 20:", [span([mm.sim([(1, 2)]*2, d, pa, sc=sc, sims=1000)[0] for pa, sc in SET]) for d in (.10, .20)])
     for a, b in ((.20, .05), (.10, 0), (.10, .05)): print(f"5. Rise falls from {a:.0%} to {b:.0%} without shortening: seen", span([change(pa, sc, a, b) for pa, sc in SET]))
     for name, cut in (("handoffs", 1), ("last messages (reader errors counted)", .87)): print(f"6. Loss of 5 and 10 points, {name}:", [span([mm.sim(OPEN, d*cut, pa, items=2, sims=1000, sc=sc)[0] for pa, sc in SET]) for d in (.05, .10)])
     for loss in (0, .05, .10): print(f"7. Finished work, true loss {loss:.0%}: as good, worse, cannot tell", [f"{x:.0%}" for x in mm.work([(2, 3)]*3, loss)[0]])

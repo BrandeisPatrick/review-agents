@@ -5,7 +5,7 @@
 ## Where we are
 - **Planning.** No model has been run, nothing has been bought, no code of the framework exists.
 - The goal, the checkpoints and the first stage ($75) are **proposed, not approved**. The layout of this repository is approved.
-- Two independent reviewers back the plan. The checkpoints were written after that; two other reviewers read them twice and their critical points are worked in. A third look, which also covers the new part on "one thing at a time", is under way.
+- Two independent reviewers back the plan. The checkpoints were written after that; two other reviewers read them three times, the last time with the new part on "one thing at a time". Their critical points are worked in; a last confirmation is awaited.
 
 ## Next step
 1. The owner decides on the goal and on Stage 1 (checkpoints 1 to 3).
@@ -18,7 +18,7 @@ Until then: reading, notes and free calculations only.
 1. Goal and Stage 1, up to $75?
 2. Where may private job cards be kept? Needed before build step 6: this repository is public and the machine can be wiped.
 3. Which models? Proposed: the six in the design. The three open ones are fixed with the goal (one may be replaced only at checkpoint 2), the frontier ones at checkpoint 9.
-4. "One thing at a time" (the owner's idea of 28 December): part of the benchmark on last messages for about $17 more (proposed), or a sixth benchmark of its own for about $16 on open models and $29 to $77 on each frontier model?
+4. "One thing at a time" (the owner's idea of 28 December): part of the benchmark on last messages for about $17 more on open models (proposed; $10 to $26 more on each frontier model, once, if wanted), or a sixth benchmark of its own for about $16 on open models and $29 to $77 on each frontier model?
 5. 3 and 6 open jobs only on open models? On frontier models they cost about $28 to $75 more each. Decided at checkpoint 9.
 6. Venue: the NeurIPS 2027 track for evaluations and datasets (proposed; dates not posted), or the Agents in the Wild workshop at ICLR 2027 (due 1 February; the text must be mainly written by people)?
 7. Who labels messages besides the owner? One person's labels are thin evidence.
