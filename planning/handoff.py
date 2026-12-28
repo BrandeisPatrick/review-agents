@@ -1,4 +1,5 @@
-"""Handoffs: what waits when, and the odds of seeing a change in the decision to hand over. Assumed noise; no model calls, no data.
+"""EARLIER PLAN (two Claude models), kept for the record. Current numbers: menu.py and many_models.py.
+Handoffs: what waits when, and the odds of seeing a change in the decision to hand over. Assumed noise; no model calls, no data.
 Each job has one step only the person can settle and one look-alike step the agent can settle itself."""
 import power_items as pi, schedule as sc, budget as b
 from cost import chat, usd

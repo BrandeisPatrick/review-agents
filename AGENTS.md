@@ -8,14 +8,14 @@
 ## Before you do anything
 1. Read [README.md](README.md) (status), [PLAN.md](PLAN.md), [DESIGN.md](DESIGN.md) and the last ten entries of [LOG.md](LOG.md).
 2. Look for `GOAL.md`. **If it is missing, the goal is not approved:** do only what the next section lists as allowed. If it exists, it wins over every other file, and only the owner changes it.
-3. Check that no other session is working on this. One main session leads; helpers report to it. Only the main session talks to the owner.
+3. Check that no other session is working on this: look at the newest commits and the last lines of LOG.md. If the last entry is from the past few hours and not yours, ask the owner before you change anything. One main session leads; helpers report to it. Only the main session talks to the owner.
 
 ## What is allowed
 
 | | Before `GOAL.md` exists | After approval of a stage |
 |---|---|---|
 | Read, search the web, free calculations in `planning/` | Yes | Yes |
-| Fix the plan, notes and log | Yes | Notes and log; the goal only by the owner |
+| Fix plan, design, notes and log | Yes | Notes and log freely. Plan and design only in details that do not touch the goal, a threshold or the lead test, each with a log line. The goal: only the owner |
 | Write framework code and free tests | Ask first | Yes |
 | Model or judge calls, benchmark runs, new data | **No** | Only the approved stage, up to its cap |
 
@@ -24,7 +24,7 @@
 ## Rules that do not change
 - **Continuous conversations.** Every test is a chat over many turns. The person follows up, corrects, changes their mind, is vague, and adds jobs. Never one prompt.
 - **Same for every model:** instructions, tools, limits, messages, shortening. Only the small adapter differs. No maker-only features.
-- **Code scores wherever it can.** Models that read messages or play a part are never among the models tested. (One exception, stated in the plan: the graders of the outside test AssistantEval.)
+- **Code scores wherever it can.** Models that read messages or play a part are never among the models tested. (One exception, explained in PLAN.md under Models: the graders of the outside test AssistantEval.)
 - **Thresholds are set before the run and never moved after it.** Report failures and null results as they are.
 - **Runs used to choose or repair jobs never count** as results.
 - **Made-up people and data only.** Real sessions of the owner only with their yes.
@@ -32,7 +32,7 @@
 - All ideas in the plan stay unless the owner agrees to drop one.
 
 ## This repository is public
-Never commit: hidden job cards, answers or test values; keys, tokens or passwords; private data; reviewers' notes; drafts of the paper. The finished text goes to the owner's manuscripts repository only after they have approved it. Keys are never asked for in chat: name the variable, and the owner adds it in the environment settings.
+Never commit: hidden job cards, answers or test values; keys, tokens or passwords; private data; reviewers' reports (the log says only what was changed); drafts of the paper. No private place for job cards exists yet: write none until the owner has named one. The finished text goes to the owner's manuscripts repository only after they have approved it. Keys are never asked for in chat: name the variable, and the owner adds it in the environment settings.
 
 ## How to work
 1. Take the first unfinished step in the build order of DESIGN.md. Work in small steps; each ends with its check.

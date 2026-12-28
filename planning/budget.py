@@ -1,4 +1,5 @@
-"""Budget by stage, from cost.py. All numbers are estimates before any run; the first job runs replace them.
+"""EARLIER PLAN when run on its own (two Claude models). Its token counts still feed menu.py, which has the current costs.
+Budget by stage, from cost.py. All numbers are estimates before any run; the first job runs replace them.
 Output per call is the main unknown: 600 (light), 900 (used), 1,250 (mean of the four Sonnet 5 set-ups in arXiv 2612.11030), 1,800 (their highest)."""
 from cost import chat, usd, P
 CALLS, NEW_IN, COMPACT = 30, 1500, 100_000    # calls a job; new input tokens a call; the chat is shortened above COMPACT

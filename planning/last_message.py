@@ -1,4 +1,5 @@
-"""Cost and power of the last-message check. Assumed noise and token counts; no model calls, no data.
+"""EARLIER PLAN (two Claude models), kept for the record. Current numbers: menu.py and many_models.py.
+Cost and power of the last-message check. Assumed noise and token counts; no model calls, no data.
 Count 1 (hidden): code stops the chat at three fixed points; which open questions and bad news can a reader find in the last message alone?
 Count 2 (stands alone): each job's own reply at two moments, four questions, ten jobs against the padded control."""
 import numpy as np

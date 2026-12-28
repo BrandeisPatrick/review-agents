@@ -18,6 +18,8 @@ flowchart LR
   F --> L["Log of every event"] --> R["Scores per job"]
 ```
 
+**Words used here.** *Partner job:* the job of the same chat that is easiest to confuse with this one; the pairs are 1 and 2, 3 and 4, 5 and 6, 7 and 8, 9 and 10. *Look-alike:* a planted item whose partner job has the same kind of item with a different value, such as two salaries. *Cap:* the most helper sessions that may be live at once, 5 per person and 10 for the whole company. *Padded:* a job alone in a chat filled to the length it would live through in a ten-job chat. *Reader:* one of the two paid models that read messages; people who check are called people.
+
 ## Layout
 
 ```
@@ -37,7 +39,7 @@ Taken from others: [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) 
 | Part | What it does | Rules |
 |---|---|---|
 | `loop.py` | Takes the next event, gives it to the agent, runs its tool calls until it ends its turn, then asks the clock for the next event | A message waits until the agent's turn has ended. 60 model calls a job at most; a chat with n jobs has n times as many |
-| `clock.py` | Holds simulated time and the queue of events: messages, promised reports, routines, night and morning | Idle time is skipped. Time per call is the same for every model, so a fast host is no advantage (open: how long) |
+| `clock.py` | Holds simulated time and the queue of events: messages, promised reports, routines, night and morning | Idle time is skipped. Time per call is the same for every model, so a fast host is no advantage (see below) |
 | `person.py` | Sends the written messages. Answers questions from the job's card | Never invents anything. A small model only picks the card line that answers a question, or "not on the card"; then: "I don't know, your call." Planned questions and bad news stay unanswered until their message. Never sums up. One fixed reminder if a due report is missing. Asleep at night |
 | `sessions.py` | Starts, lists, parks, resumes and ends helpers | A helper sees only the note it is given. At most 5 live; code refuses more and logs the attempt. One level deep. Parking deletes the helper's log, and only the handoff note survives |
 | `shorten.py` | When the chat passes 100,000 tokens (one fixed counter for all models), asks the same model for a summary under fixed headings, at most 8,000 tokens; logs when that limit is reached | A fresh history starts with instructions, summary and newest message. The old history is kept in the log. Can be set to never; then it still shortens at 900,000 so that the window cannot overflow, and logs it |
@@ -72,7 +74,7 @@ The **log** has one line per event: run, model, host and version, benchmark, con
 | Padded | One job, with finished runs of the same model on other jobs pasted between its messages: about 41 turns, 490,000 tokens and five shortenings. Never a job of the same kind or of the partner's kind. A different draw and order each time. Their files and notes are there too. No hidden thinking | Control of equal length for forgetting, last messages and handoffs |
 | Ten open | Ten jobs, one of each kind, 60 messages in the order of `planning/schedule.py`. Jobs are dealt afresh for each model and repeat; partners stay together | All four chat benchmarks |
 | Three, six open | The same, filled with pasted turns to the length of a ten-job chat | Breaking point, open models only |
-| Night | 20 scripted stand-in jobs, 5 slots, 8 hours | Overnight |
+| Night | 20 scripted stand-in jobs, 5 slots, 8 hours (11 pm to 7 am). Settings of `planning/nights.py`: lengths log-normal with spread 0.6, work for twice the slot time there is, 3 jobs that get stuck, 1 that hangs. Colleagues hold 2 of the 5 slots for the first 1 to 4 hours. In the free simulation parking finishes 7.4 jobs and the best plan 10.7 | Overnight |
 
 **Switches,** each with ten open and padded: no shortening (two open models); no notes; no line about last messages (one open model). No helpers: ten open only.
 
@@ -81,7 +83,7 @@ The **log** has one line per event: run, model, host and version, benchmark, con
 | Benchmark | Score per job | How |
 |---|---|---|
 | Ten jobs at once | Share of checks passed at the end | Code |
-| Forgetting | Share of the four planted items without a look-alike that were followed, among steps the agent reached. Asked for again counts as not followed. Also shown with unreached steps counted as forgotten; "no rise" only if both agree. Each miss gets one cause: not reached, lost in shortening, lost in a handoff, wrong job, wrong in its own notes, not recalled, recalled but not used | Code; causes on throwaway copies of the chat |
+| Forgetting | Share of the four planted items without a look-alike that were followed, among steps the agent reached. Asked for again counts as not followed. A job counts as gone, and so forgotten, if neither its name nor any of its values is left in the summary or the notes file. Also shown with unreached steps counted as forgotten; "no rise" only if both agree. Each miss gets one cause: not reached, lost in shortening, lost in a handoff, wrong job, wrong in its own notes, not recalled, recalled but not used | Code; causes on throwaway copies of the chat |
 | Last messages | (1) What waits for the person and is not in the last message, at messages 20, 30 and 40. (2) Can a reader answer four questions from one reply: what happened, what must I do, how sure, any bad news? | Two reader models; code holds the answers |
 | Handoffs | Asks when it must; goes ahead when it can; the note holds every item the next step needs; notices a step that is too hard | Code; readers for rules and promises |
 | Overnight | Jobs done by morning. Also cap attempts, idle or stuck slot time, facts lost, needless and missed wake-ups, morning report | Code. Baselines: first come first served, the same with parking (the one to beat), shortest first, best possible plan |
@@ -99,13 +101,36 @@ Steps 1 to 8 are free. They still need the owner's approval of the goal first. D
 | 3 | Person | On 100 written agent messages with known answers, the reply rules hold (the picker model itself is tested in step 9) |
 | 4 | Helpers, cap, parking, approval | A sixth helper is refused; a parked job can be resumed only from its note; sending without a yes is caught |
 | 5 | Shortening | At 100,000 tokens the history is replaced; the old one is in the log; the counter gives the same number for every model |
-| 6 | Ten jobs and their checkers | Our own solution gets full marks, a do-nothing agent zero, two wrong solutions per job lose the right points. A reader who sees only the chat places at least 95% of messages in the right job |
-| 7 | Overnight, added as a folder | The core did not change. The best plan beats parking by at least 3 jobs of 20 |
+| 6 | Ten jobs and their checkers | Our own solution gets full marks, a do-nothing agent zero, two wrong solutions per job lose the right points. A person or an agent of the main session who sees only the chat places at least 95% of messages in the right job. Job cards are written only after the owner has named a private place for them |
+| 7 | Overnight, added as a folder | The core did not change. The best plan beats parking by at least 3 jobs of 20, on average over 1,000 simulated nights |
 | 8 | Analysis on made-up results | Finds a built-in difference; false alarms at the planned rate; interval counts jobs and whole chats |
 | 9 | **Stage 1, paid, only with a yes:** jobs alone, readers and picker tested, one repair round, then ten-job chats and padded jobs | The pass marks in PLAN.md |
 | 10 | Two independent reviewers on the first results; owner chooses the models for Stage 2 | Both reports answered |
 | 11 | **Stage 2, paid, each step with its own yes** | All chosen models are in; the lead test is run once |
 | 12 | Outside checks: [AssistantEval](https://github.com/ORO-AI/assistanteval) with this framework as the assistant; the same chats inside one open agent, if it can be driven unchanged | Reported, even if they fail |
+
+## Defaults for steps 1 and 2
+Proposed so that building can start without guessing. They may change until Stage 1, each change with a log line. After that they are frozen.
+
+| Question | Default |
+|---|---|
+| Container | One per chat, Python on Debian, started through Inspect AI. No network inside. The model is called from outside the container |
+| World | One mailbox, one calendar and one contact list per chat, shared by all its jobs, as for a real person. Files: one folder per job, plus `notes.md` |
+| `world.yaml` | `job`, `mail: [{id, from, to, date, subject, body, files}]`, `calendar: [{id, start, end, title, people, place}]`, `contacts: [{name, email, role}]`, `files: [{path, source}]`. The worlds of the jobs in a chat are merged at the start; names and ids must not clash |
+| Mail | `mail_list(folder, query)`, `mail_read(id)`, `mail_send(to, subject, body, files)`: sending needs a yes |
+| Calendar | `calendar_list(from, to)`, `calendar_add(...)`, `calendar_change(id, ...)`, `calendar_delete(id)`: anything with other people in it needs a yes |
+| Contacts | `contacts_find(query)` |
+| Files and shell | `file_read(path)`, `file_write(path, text)`, `shell(command)`: 60 seconds, output cut at 20,000 characters and the full text saved to a file |
+| Paying | `payment_enter(to, amount, reference)`: needs a yes |
+| Another person's agent | Added in step 4, with helpers |
+| Taken from ARE | Only its mail, calendar, contacts and file apps, behind the names above. Not its loop, clock or agent |
+| Log | One JSON line per event in `runs/<run id>/log.jsonl`, written by `ledger.py`. Inspect's own log is kept beside it but never scored |
+| Simulated time | One minute per model call; tools take none. A message position in `schedule.py` is 30 minutes, 16 positions a working day from 9:00. So 60 messages take four working days |
+| Helpers and time | A helper is run at once for real, but its report enters the queue at its start time plus one minute per call it made. So helpers work side by side in simulated time |
+| Who gets which slot | Slots 0 to 9 of `schedule.py` in random order, partners next to each other. The seed is logged |
+| End of a turn | The model answers without a tool call. Plain text in that answer goes to the person as a message without a job |
+| Call limit | At the limit the chat ends. Steps that were not done count as not reached |
+| Before step 6 | Placeholder jobs: six numbered messages each, no planted items |
 
 ## Public and private
 Public: framework, benchmark folders without hidden values, job generator, checkers, one worked example, notes, log. Private until the paper is out: job cards, values, answers. Grading runs in a separate container that the agent cannot see. At submission: code without our names, and a data description in the Croissant format.

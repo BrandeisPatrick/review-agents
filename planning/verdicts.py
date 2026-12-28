@@ -1,4 +1,5 @@
-"""Odds of each verdict on finished work, and power for the lead forgetting test. Simulation with assumed noise: no model calls, no data.
+"""EARLIER PLAN (two Claude models), kept for the record. Current numbers: menu.py and many_models.py.
+Odds of each verdict on finished work, and power for the lead forgetting test. Simulation with assumed noise: no model calls, no data.
 Unequal repeats: side A `ra`, side B `rb` ten-job chats per job. Jobs are reshuffled into chats at every repeat.
 Per-job means are compared; two-way cluster standard error (job, chat); t with min(jobs, chats)-1 degrees of freedom."""
 import numpy as np

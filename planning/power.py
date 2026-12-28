@@ -1,4 +1,5 @@
-"""Smallest gap a design can show. Pure simulation with made-up effect sizes: no model calls, no data.
+"""EARLIER PLAN (two Claude models), kept for the record. Current numbers: menu.py and many_models.py.
+Smallest gap a design can show. Pure simulation with made-up effect sizes: no model calls, no data.
 
 Finished-work score per job run is in [0, 1] (share of code checks passed).
 Side A: every job alone. Side B: chats that each hold `load` jobs from a pool of `n_jobs`.

@@ -1,4 +1,5 @@
-"""Smallest drop in 'planted item followed' that a design can show. Simulation with assumed effects: no model calls, no data.
+"""EARLIER PLAN (two Claude models), kept for the record. Current numbers: menu.py and many_models.py.
+Smallest drop in 'planted item followed' that a design can show. Simulation with assumed effects: no model calls, no data.
 Items sit in job runs, job runs sit in chats. Logit model with job, job-run and chat effects.
 Control = same job alone, padded, possibly with fewer repeats. Per-job means are compared; two-way cluster standard error (job, chat)."""
 import numpy as np
