@@ -16,6 +16,10 @@ if __name__ == "__main__":
         for items, w in ((2, "right decision, both steps"), (1, "one kind of step only")):
             for pa in (.8, .6):
                 print(f"  {name}, {w}, {pa:.0%} right when padded:", " ".join(f"-{int(d*100)}: {pi.run(20, 10, rb, rc, items, pa, pa-d)[0]:.0%}" for d in (0, .1, .15, .2)))
+    print("the same when the matching model finds 91% of real matches and 3% false ones (rates of HiL-Bench's judge), 80% right when padded")
+    ask = lambda p: (p*.91 + p*.97+(1-p)*.09)/2                        # share that looks right, mean of the two kinds of step
+    for name, rb, rc in (("Sonnet x6, control x2", 6, 2), ("Haiku x12, control x6", 12, 6)):
+        print(f"  {name}:", " ".join(f"-{int(d*100)}: {pi.run(20, 10, rb, rc, 2, ask(.8), ask(.8-d))[0]:.0%}" for d in (0, .1, .15, .2)))
     step = lambda m: usd(chat(6, 1500, 900, compact_at=100_000), m)
     n = 40
     print(f"left out: passing hard steps to a stronger model. One step ${step('haiku'):.3f} on Haiku, ${step('sonnet'):.3f} on Sonnet; {n} steps, 5 runs alone on each, 5 with the choice at 1, 3, 10 open jobs, half passed on: "
