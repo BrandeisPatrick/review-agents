@@ -157,3 +157,15 @@ Checks by code: final time in the right job's file; private marker strings absen
 - Limits on simultaneous tasks in the products (no figures found).
 - Grok Bot, Instinct and Poke beyond press or comparison pages.
 - PrincipalBench ([2606.30383](https://arxiv.org/abs/2606.30383)), PAC-Bench, AgentLeak, PrivacyBench, AgentPrivArena: seen in summaries or citations only.
+
+## 4. Added 28 December 2026: Grok Bot (xAI)
+
+Sources: [how it works](https://docs.grok.com/grok-bot/how-grok-bot-works.md) SECTIONS; [create and manage Bots](https://docs.grok.com/grok-bot/bots.md), [message and collaborate](https://docs.grok.com/grok-bot/chat-and-collaboration.md), [initiative](https://docs.grok.com/grok-bot/initiative.md), [skills and routines](https://docs.grok.com/grok-bot/skills-routines-and-automations.md) SECTIONS. Launch date (11 August 2026, beta) from a search SUMMARY.
+
+- Several jobs: one or more Bots, each with its own chat and role; group chats of two to six Bots.
+- Helpers and handoffs: a Bot can send another Bot an asynchronous message; it "wakes, handles the request, and can reply later". Coding work can go to cloud agents. The docs advise one owner per stage, because "Parallel handoffs create duplicate work".
+- Memory: each Bot keeps preferences, rules and "a dated log of its work"; a few facts are shared by all Bots. "Memories can go out of date."
+- Schedules: routines on a schedule or an event; the main Bot also checks in on its own.
+- Approval: an automatic review checks actions; own rules can say "ask first".
+- One cloud computer shared by all of a person's Bots.
+- Not found: a limit on Bots at work at once, how the chat is shortened, an API to drive it. The keyword search was short.
