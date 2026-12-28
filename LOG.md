@@ -23,3 +23,4 @@ Dates are New York time.
 - 21:06 All eight reading tasks are done. Plan drafting starts; the plan and review notes stay outside this public repository.
 - 21:15 Study sizes recalculated after review (`planning/budget.py`, `planning/verdicts.py`): stage 1 about $49 on Sonnet (range $42 to $76); the equal-length control costs more than first thought.
 - 21:21 Schedule fixed so that all ten jobs are open for half of the messages (`planning/schedule.py`); costs recalculated: stage 1 about $51 on Sonnet, stage 2 about $315 on Sonnet and $70 on Haiku. Added how costs grow if jobs take 40 or 50 calls.
+- 21:23 Overnight test: a free simulation (`planning/nights.py`) shows perfect scheduling gains about 3 jobs of 20 over first come, first served with parking. The planned pass mark of 5 could not be reached, so it is now 3, set before any run. Paid stages now go one model at a time.
