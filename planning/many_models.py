@@ -18,14 +18,22 @@ def width(y, a, ch, jobs):
                 z = e[ch[m][:, r] == g, r]; vc += ((z.sum())**2-(z**2).sum())*w*w*n/(n-1)
     return est, t.ppf(.975, jobs-1)*np.sqrt(vj), t.ppf(.975, jobs-1)*np.sqrt(vj+max(0, vc))
 
+X, W = np.polynomial.hermite_e.hermegauss(41); W = W/W.sum()
+def level(share, sd):
+    """Log-odds whose average share is exactly `share` when it varies with spread `sd`."""
+    lo, hi = -12., 12.
+    for _ in range(60):
+        c = (lo+hi)/2; lo, hi = (c, hi) if (W*expit(c+sd*X)).sum() < share else (lo, c)
+    return c
+
 def sim(mix, drop, pa=.85, jobs=30, items=4, sims=2000, seed=4, sj=.6, sr=.5, sc=.4, sjc=.3, smc=.3, spread=.6, plain=False):
-    """sj job, sr job run, sc chat, sjc how much more some jobs suffer than others, smc the same between models, spread: how good models are (log-odds). plain: ignore chats in the interval."""
-    rng = np.random.default_rng(seed); k = 1/np.sqrt(1+.346*(sj**2+sr**2+sc**2+spread**2)); eff = (logit(pa-drop)-logit(pa))/k
+    """sj job, sr job run, sc chat, sjc how much more some jobs suffer than others, smc the same between models, spread: how good models are (log-odds). `pa` and `drop` are the true average shares; the models tested have this drop on average. plain: ignore chats in the interval."""
+    rng = np.random.default_rng(seed); s0 = np.sqrt(sj**2+sr**2+sc**2+spread**2); base = level(pa, s0); eff = level(pa-drop, np.sqrt(s0**2+(sjc**2+smc**2)*(drop > 0)))-base
     hit = 0; hw = []; one = {}; pair = []; M = len(mix)
     for _ in range(sims):
-        u = rng.normal(0, sj, jobs); jx = rng.normal(0, sjc, jobs)*(drop > 0); ys, as_, cs = [], [], []
+        u = rng.normal(0, sj, jobs); jx = rng.normal(0, sjc, jobs)*(drop > 0); mx = rng.normal(0, smc, M)*(drop > 0); mx = mx-mx.mean() if M > 1 else mx; ys, as_, cs = [], [], []
         for m, (rb, rc) in enumerate(mix):
-            v = logit(pa)/k+u+rng.normal(0, spread); e = eff+jx+rng.normal(0, smc)*(drop > 0)
+            v = base+u+rng.normal(0, spread); e = eff+jx+mx[m]
             as_.append(rng.binomial(items, expit(v[:, None]+rng.normal(0, np.hypot(sr, sc), (jobs, rc)))).mean(1)/items)
             chat = np.stack([rng.permutation(jobs)//10 for r in range(rb)], 1); c = rng.normal(0, sc, (jobs//10, rb)); cs.append(chat)
             ys.append(rng.binomial(items, expit((v+e)[:, None]+rng.normal(0, sr, (jobs, rb))+np.take_along_axis(c, chat, 0)))/items)
