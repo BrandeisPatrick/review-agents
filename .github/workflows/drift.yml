@@ -1,0 +1,14 @@
+# Flags edits to locked pages after every push. Free: standard runner, public repository, no secrets, no model calls.
+name: drift check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 work/check_drift.py

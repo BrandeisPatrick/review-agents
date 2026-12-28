@@ -1,0 +1,19 @@
+# Goal, version 1
+
+**Status:** proposed
+
+*Proposed on 28 December 2026. Only the owner approves it, in their own words. Then the status line becomes "approved" with the date, and the locked part never changes again. A later change is a new file, `goal-v2.md`, and this one stays. The approved file with the highest number counts.*
+
+<!-- locked part starts -->
+- **Question.** When one agent in one chat holds up to ten open jobs for one person, what gets worse, by how much and why: finished work, memory, last messages, handoffs? And can it share a capped number of sessions among 20 scripted jobs overnight? Answered on average over the models, and for each model with its uncertainty.
+- **Paper.** One benchmark paper for an academic audience (researchers who build or test agents): an open, generic framework, five benchmarks inside it, results for frontier and open models, and a short coded review of existing tests. The bar is a conference paper, or a workshop talk or spotlight. The five benchmarks stay unless the owner agrees to drop one.
+- **Framework.** It works like an always-on personal assistant: one main chat, helpers, notes, shortening, a simulated clock, a session limit, approval, work tools and another person's agent. It is the same for every model, and the chat is shortened at 100,000 tokens, with summaries of at most 8,000. Two open models also run without shortening. Results speak of a model in this framework. A new benchmark or model can be added without changing the core. Existing open parts are used where they fit.
+- **Benchmarks.** (1) Ten jobs in one chat against one chat per job. (2) Forgetting across jobs. (3) Last messages that make sense alone. (4) Proper handoffs. (5) Overnight sessions under a cap. Each has its own score; there is no total.
+- **Fixed rule.** Every chat is a continuous conversation over many turns, with a person who follows up, corrects, changes their mind, is vague and adds jobs.
+- **Scope.** Models through their APIs. Frontier models from several makers and open models; three open models, named on the page of checkpoint 4 before its first run, and frontier models that the owner picks at checkpoint 9 from the candidates named there. No product is evaluated, and no app name stands beside a score. No help desks. Made-up people and data. The models that judge or play a part are not among those tested, except the graders of the one outside test.
+- **Success.** One lead test (is more forgotten with ten jobs open than with one, at equal length?) is run and reported by rules fixed in advance, whatever the result. The three open models carry it, on average; frontier models get a verdict of their own, which never changes the first. The other four benchmarks give estimates. "As good" means the 95% interval rules out a loss of more than 10 points in finished work, corrections included. The same core runs every model and one outside test unchanged.
+- **Stop.** A checkpoint ends in "stop" by its own page; a spending cap is reached; a new paper or open project already answers the question.
+- **Budget.** Stage 1 (checkpoints 1 to 3) up to $75 in API costs, card fee included. Rented GPUs $0. It is expected to cost about $36, or $52 with a full repair round. Two later steps each need a new yes with its own cap: the study on open models (checkpoints 4 to 8 and the outside test, about $139) and the frontier models (checkpoint 9). Expected for the whole study, before the card fee of 5.5%: about $158 with open models only, about $576 with all six, up to about $957 if models write more and caching works less well, and more if jobs take 50 calls instead of 30.
+- **Review.** Two independent critics at the plan, first results, main claims and final text.
+- **Venue.** The NeurIPS 2027 track for evaluations and datasets, or the Agents in the Wild workshop at ICLR 2027 if the owner writes and analyses the paper personally.
+<!-- locked part ends -->

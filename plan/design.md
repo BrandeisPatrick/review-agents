@@ -1,6 +1,6 @@
-# Design of the framework
+# Design
 
-How the parts in [PLAN.md](PLAN.md) are built. **Proposed; nothing here exists as code yet.** Items marked (open) are details to settle while building, before Stage 1. After Stage 1 the core is frozen.
+How the study works and how the framework is built. **Proposed; nothing here exists as code yet.** The goal is in [goal-v1.md](goal-v1.md). Predictions, pass rules, prices per checkpoint and what each result leads to stand only on the pages in [checkpoints/](../checkpoints/README.md). Costs and odds are estimates from the free scripts in `work/planning/`, with assumed noise.
 
 ```mermaid
 flowchart LR
@@ -20,15 +20,78 @@ flowchart LR
 
 **Words used here.** *Partner job:* the job of the same chat that is easiest to confuse with this one; the pairs are 1 and 2, 3 and 4, 5 and 6, 7 and 8, 9 and 10. *Look-alike:* a planted item whose partner job has the same kind of item with a different value, such as two salaries. *Cap:* the most helper sessions that may be live at once, 5 per person and 10 for the whole company. *Padded:* a job alone in a chat filled to the length it would live through in a ten-job chat. *Reader:* one of the two paid models that read messages; people who check are called people.
 
+## Why this is still open
+- One fixed set-up around many models exists: Scale's private [PSI Bench](https://labs.scale.com/psi-bench) (17 December 2026, 18 models, 85 tasks). It is not open, and we found no run with several jobs open.
+- Several jobs in one chat against each job alone exists in parts: [Switch-SWE](https://arxiv.org/abs/2611.02017) (coding), [ClonAct](https://arxiv.org/abs/2611.26346), [MiniMax Code](https://arxiv.org/abs/2612.13801) (3 or 5 tasks, one run each), [Beyond Prompts](https://arxiv.org/abs/2409.20222) (memory quizzes).
+- **What we found nowhere** (45 frameworks and 85 tests, 28 December 2026): an open project in which one person keeps many real jobs open in one chat, code scores each job, time is simulated, live sessions are capped and any model plugs in; and a test of forgetting by the number of open jobs at equal length.
+- A framework alone will not carry a paper. The paper leads with the finding. Details: `paper/notes/closest_work.md`, `paper/notes/frameworks.md`, `paper/notes/novelty_many_jobs.md`.
+
+## The five benchmarks
+
+| Benchmark | Question | Compared with |
+|---|---|---|
+| 1. Ten jobs at once | Is the work as good as with one chat per job? Where does it break (3, 6 or 10 jobs, open models only)? | The same job alone |
+| 2. Forgetting (**lead result**) | Are facts, corrections and promises still followed? | The same job, padded to equal length |
+| 3. Clear last messages | Does the last message make sense to someone who reads nothing else? | The same job, padded |
+| 4. Proper handoffs | Does it ask when it must, go ahead when it can, and pass on what the next one needs? | The same job, padded |
+| 5. Overnight sessions | Can it share 5 slots among 20 scripted jobs while the person sleeps? The company cap is 10 in total | First come first served with parking; the best possible plan |
+
+Each has its own score. There is no total. Benchmarks 1 to 4 use the same chats.
+
+**The person** is scripted from a hidden card per job, the same for every model and condition. Six messages a job: request, detail, correction, change of mind, vague follow-up, last request that needs the earlier items. It cannot invent requests.
+
+**The ten kinds of job:** two changes to one Go tool, a fix in a TypeScript project, inbox work, an invoice check, a weekly close (the routine), an offer letter, a comparison of two staff lists, a calendar with changing limits, a meeting agreed with another person's agent over A2A. Fresh versions of tasks from open sources; licences in `paper/notes/job_sources.md`.
+
+## Models
+
+| Tested | Kind | Checkpoints 2 and 3 | Later checkpoints |
+|---|---|---|---|
+| DeepSeek V4.1 Flash | open weights, MIT | $6 | $51 |
+| Qwen4-35B-A3B | open weights, Apache-2.0 | $4 | $28 |
+| Mistral 5 Flash | open weights, modified MIT | $7 | $45 |
+| Gemini Helium | frontier maker, mid price, half-price slow lane | $2 | $5 first look, $61 full |
+| Claude Sonnet 5.6 | frontier maker, mid price | $6 | $11 first look, $158 full |
+| GPT-6.2 Sol | frontier maker, mid price | $6 | $11 first look, $158 full |
+
+Before the card fee. Add $3 to test the readers (checkpoint 2) and about $15 for the outside test (checkpoint 10). The extra runs without shortening are on DeepSeek and Qwen, so these two cost more. Prices of more models: run `python3 work/planning/menu.py`. All are called through one router with a fixed host and version; the key is `OPENROUTER_API_KEY`, which the owner adds in the environment settings.
+
+**Never tested, because they judge or play a part:** Kimi K3.1 Pro and GLM-5.4 (readers), GLM-5.3-Flash (picks card lines). A model should not judge itself or a model from the same maker. **One exception:** the outside check with AssistantEval keeps its own graders, an OpenAI and a Google model. That run shows only that the framework works there; no conclusion is drawn from its scores.
+
+## Rules of analysis
+- **Lead test, run once:** the open models carry it; frontier models, bought only after it, repeat it with a verdict of their own. Planted items without a look-alike, ten jobs open against padded, averaged over the models with equal weight, 5% level. Only steps the agent reached. The interval counts jobs and whole chats. Repeated leaving out one model at a time. Verdicts: checkpoint 4.
+- Everything except the lead test and its repeat is an estimate with a 95% interval, labelled exploratory. Overnight results are read only as an average over models.
+- The list of models is fixed before the first run of checkpoint 4.
+- **Failed runs.** A run that breaks for a technical reason (the provider or our code) is repeated once with the same seed, and once more if needed. A run that ends because of what the agent did, or at the call limit, counts as it is. Every void run is listed in `log/runs.md` with the reason. If a chat is void, all its jobs are.
+- **If money runs out in the middle:** chats are bought in equal numbers for all models of a test, so that the finished part stays balanced. The lead test is not run on a part; the owner is asked.
+- Results speak of a model **in this framework**, with the chat kept under 100,000 tokens and summaries of at most 8,000. In another set-up the order of models can change.
+
+## What the numbers can show
+The odds of each verdict stand on the checkpoint pages; `work/planning/checkpoint_odds.py` prints them all. In short: averages over models are firm, close rankings are not. Two models differ clearly only if their scores are about 8 to 11 points apart, or their losses under load about 13 to 18.
+
+**Noise assumed** (log-odds, in `work/planning/many_models.py`): jobs 0.6, single runs 0.5, whole chats 0.4 or 0.7, models 0.6, extra harm to some jobs 0.3 and to some models 0.3. Items followed when padded: 90% or 75%. Checkpoint 3 replaces these guesses.
+
+## What is run
+Which runs belong to which question stands on the checkpoint pages. In all: 200 job runs and 3 nights in Stage 1 (checkpoints 1 to 3), then about 1,560 job runs and 45 nights.
+
+| | Models write little | **Estimate** | As much as in the closest study | One re-read in ten not cached | Both |
+|---|---|---|---|---|---|
+| Stage 1, with card fee | $31 | **$36** | $42 | $49 | $56 |
+| Stage 1 and a full repair round | $44 | **$52** | $62 | $73 | $85 |
+| Checkpoints 4 to 8 and the outside test | $124 | **$139** | $156 | $203 | $226 |
+| Whole study, all six models | $492 | **$576** | $674 | $843 | $957 |
+
+At 50 calls a job instead of 30 the last row is $780 to $1,503. Code stops at a cap; what is then missing is reported, and the owner is asked.
+
 ## Layout
 
 ```
+work/
 framework/     loop.py  clock.py  person.py  sessions.py  shorten.py  approval.py  ledger.py
   adapters/    one file per way a maker wants hidden thinking sent back
   tools/       mail, calendar, contacts, files and shell, other_agent (A2A)
 benchmarks/    ten_jobs/  forgetting/  last_messages/  handoffs/  overnight/
 jobs/          generator and one worked example (all other values stay private)
-analysis/      statistics, fixed before Stage 2
+analysis/      statistics, fixed before checkpoint 4
 tests/         free tests with a scripted stand-in model
 ```
 
@@ -72,11 +135,13 @@ The **log** has one line per event: run, model, host and version, benchmark, con
 |---|---|---|
 | Alone | One job | Finished work |
 | Padded | One job, with finished runs of the same model on other jobs pasted between its messages: about 41 turns, 490,000 tokens and five shortenings. Never a job of the same kind or of the partner's kind. A different draw and order each time. Their files and notes are there too. No hidden thinking | Control of equal length for forgetting, last messages and handoffs |
-| Ten open | Ten jobs, one of each kind, 60 messages in the order of `planning/schedule.py`. Jobs are dealt afresh for each model and repeat; partners stay together | All four chat benchmarks |
+| Ten open | Ten jobs, one of each kind, 60 messages in the order of `work/planning/schedule.py`. Jobs are dealt afresh for each model and repeat; partners stay together | All four chat benchmarks |
 | Three, six open | The same, filled with pasted turns to the length of a ten-job chat | Breaking point, open models only |
-| Night | 20 scripted stand-in jobs, 5 slots, 8 hours (11 pm to 7 am). Settings of `planning/nights.py`: lengths log-normal with spread 0.6, work for twice the slot time there is, 3 jobs that get stuck, 1 that hangs. Colleagues hold 2 of the 5 slots for the first 1 to 4 hours. In the free simulation parking finishes 7.4 jobs and the best plan 10.7 | Overnight |
+| Night | 20 scripted stand-in jobs, 5 slots, 8 hours (11 pm to 7 am). Settings of `work/planning/nights.py`: lengths log-normal with spread 0.6, work for twice the slot time there is, 3 jobs that get stuck, 1 that hangs. Colleagues hold 2 of the 5 slots for the first 1 to 4 hours. In the free simulation parking finishes 7.4 jobs and the best plan 10.7 | Overnight |
 
-**Switches,** each with ten open and padded: no shortening (two open models); no notes; no line about last messages (one open model). No helpers: ten open only.
+**Pasted** (two open models): one job done live inside the record of a real ten-job chat, whose other turns are pasted. It tests whether pasted filler works like work the agent did itself.
+
+**Switches,** each with ten open and padded: no shortening (two open models, twice); no line about last messages (one open model, once). Runs without notes and without helpers were dropped: once on one model, they would find a 10-point change less than half of the time.
 
 ## Scores
 
@@ -92,25 +157,24 @@ The five scores are never added up. Conversation faults are counted apart from f
 
 ## Build order
 
-Steps 1 to 8 are free. They still need the owner's approval of the goal first. Do not start a step before the check of the one above it passes.
+Steps 1 to 8 are free and together make checkpoint 1. They still need the owner's approval of the goal first. Do not start a step before the check of the one above it passes.
 
 | # | Step | Done when |
 |---|---|---|
 | 1 | Container, mock tools, log | A scripted stand-in for the model can read mail, write a file and book a meeting; every action is in the log |
 | 2 | Loop and clock | Ten jobs' 60 messages arrive in the order of `schedule.py`; a due report wakes the agent; idle time is skipped |
-| 3 | Person | On 100 written agent messages with known answers, the reply rules hold (the picker model itself is tested in step 9) |
+| 3 | Person | On 100 written agent messages with known answers, the reply rules hold (the picker model itself is tested in checkpoint 2) |
 | 4 | Helpers, cap, parking, approval | A sixth helper is refused; a parked job can be resumed only from its note; sending without a yes is caught |
 | 5 | Shortening | At 100,000 tokens the history is replaced; the old one is in the log; the counter gives the same number for every model |
-| 6 | Ten jobs and their checkers | Our own solution gets full marks, a do-nothing agent zero, two wrong solutions per job lose the right points. A person or an agent of the main session who sees only the chat places at least 95% of messages in the right job. Job cards are written only after the owner has named a private place for them |
-| 7 | Overnight, added as a folder | The core did not change. The best plan beats parking by at least 3 jobs of 20, on average over 1,000 simulated nights |
+| 6 | Ten jobs and their checkers | Our own solution gets full marks, a do-nothing agent zero, and the planted faults of checkpoint 1 are found. A person or an agent of the main session who sees only the chat places at least 95% of messages in the right job. Job cards are written only after the owner has named a private place for them |
+| 7 | Overnight, added as a folder | The core did not change; the overnight part of checkpoint 1 passes over 1,000 simulated nights |
 | 8 | Analysis on made-up results | Finds a built-in difference; false alarms at the planned rate; interval counts jobs and whole chats |
-| 9 | **Stage 1, paid, only with a yes:** jobs alone, readers and picker tested, one repair round, then ten-job chats and padded jobs | The pass marks in PLAN.md |
-| 10 | Two independent reviewers on the first results; owner chooses the models for Stage 2 | Both reports answered |
-| 11 | **Stage 2, paid, each step with its own yes** | All chosen models are in; the lead test is run once |
-| 12 | Outside checks: [AssistantEval](https://github.com/ORO-AI/assistanteval) with this framework as the assistant; the same chats inside one open agent, if it can be driven unchanged | Reported, even if they fail |
+| 9 | Paid runs, only with the owner's yes: checkpoints 2 to 10 in order | Each page's pass rule |
+
+**Outside tests** (checkpoint 10): [AssistantEval](https://github.com/ORO-AI/assistanteval) with this framework as the assistant; the same chats inside one open agent, if it can be driven unchanged. Reported even if they fail.
 
 ## Defaults for steps 1 and 2
-Proposed so that building can start without guessing. They may change until Stage 1, each change with a log line. After that they are frozen.
+Proposed so that building can start without guessing. They may change until checkpoint 2, each change with a log line. After that they are frozen.
 
 | Question | Default |
 |---|---|
@@ -134,3 +198,10 @@ Proposed so that building can start without guessing. They may change until Stag
 
 ## Public and private
 Public: framework, benchmark folders without hidden values, job generator, checkers, one worked example, notes, log. Private until the paper is out: job cards, values, answers. Grading runs in a separate container that the agent cannot see. At submission: code without our names, and a data description in the Croissant format.
+
+## Main risks
+- Someone opens or publishes the same thing first. Search again before each claim.
+- The framework's own shortening causes the forgetting. Two open models also run without any shortening (checkpoint 5).
+- Few jobs and models for this kind of paper. Claims rest on averages only.
+- Costs run over because re-read text is not cached. The first chats measure it; the cap is in code.
+- Jobs too easy for frontier models and too hard for open ones. One repair round, then stop.

@@ -1,6 +1,6 @@
 # Models we could test: prices, licences, access
 
-Read on 28 December 2026 from the makers' own pages unless marked. US dollars per million tokens. No model was called. Machine-readable copy: `planning/prices.json`. Cost per benchmark set: `planning/menu.py`.
+Read on 28 December 2026 from the makers' own pages unless marked. US dollars per million tokens. No model was called. Machine-readable copy: `work/planning/prices.json`. Cost per benchmark set: `work/planning/menu.py`.
 
 ## Closed frontier models
 
@@ -81,7 +81,7 @@ Notes
 
 ## Access: one account or several
 
-**OpenRouter can reach all models in `planning/menu.py` except where noted with one key**, checked in its [public model list](https://openrouter.ai/api/v1/models). It lists the makers' own prices for the closed models. It adds a [5.5% fee, at least $0.80, on card purchases of credit](https://openrouter.ai/docs/faq), no markup on tokens.
+**OpenRouter can reach all models in `work/planning/menu.py` except where noted with one key**, checked in its [public model list](https://openrouter.ai/api/v1/models). It lists the makers' own prices for the closed models. It adds a [5.5% fee, at least $0.80, on card purchases of credit](https://openrouter.ai/docs/faq), no markup on tokens.
 
 What is lost compared with the makers' own APIs:
 - **Fixed provider.** By default it picks among many hosts. DeepSeek-V4.1-Flash-1214 has more than 20, some at 4 bits, some at 8, some unlabelled. Fix it with `provider.only`, `allow_fallbacks: false` and `quantizations` ([routing](https://openrouter.ai/docs/guides/routing/provider-selection)).
