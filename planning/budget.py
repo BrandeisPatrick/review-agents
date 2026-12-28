@@ -1,5 +1,5 @@
 """Budget by stage, from cost.py. All numbers are estimates before any run; the pilot replaces them."""
-from cost import chat, usd
+from cost import chat, usd, P
 CALLS, NEW_IN, OUT, COMPACT = 35, 1500, 600, 100_000   # per job: model calls; tokens of new input and output per call
 HELPER = 1.2                                           # assumed extra tokens on side B for briefs to helpers and their reports
 SPARE = 1.3
@@ -15,7 +15,7 @@ def padded(job_runs, m, pad=200_000):
 def person(messages): return usd(dict(write=3000, read=0, out=200), "haiku")*messages    # small model only picks the card item
 def judges(items, tin=6000, tout=500):                     # Opus 5.6 in batch ($2/$10) plus GPT-6.1 Terra ($1/$5)
     return items*((tin*2+tout*10)+(tin*1+tout*5))/1e6
-def probes(n, m): return n*(100_000*(.1 if m == "sonnet" else .2)+300*(10 if m == "sonnet" else 20))/1e6   # throwaway copies, cached
+def probes(n, m): return n*(100_000*P[m]["read"]+300*P[m]["out"])/1e6   # throwaway copies, cached
 def night(m, calls=120): return usd(chat(calls, 700, 450, compact_at=COMPACT), m)
 
 def stage(name, m, a, b3, b10, plain10, pad, nights, judged, asked):
@@ -27,8 +27,10 @@ def stage(name, m, a, b3, b10, plain10, pad, nights, judged, asked):
     print(f"  {'sum':28s} ${t:7.1f}   with 30% spare ${SPARE*t:7.1f}"); return t
 
 if __name__ == "__main__":
-    for m in ("sonnet", "opus"):
-        print(f"\nper job run [{m}]: alone {arm(1,1,m):.2f}, chat of 3 {arm(3,1,m):.2f}, chat of 10 {arm(10,1,m):.2f}, padded {padded(1,m):.2f}, one night {night(m):.2f}")
+    for m in ("sonnet", "opus", "haiku"):
+        print(f"\nper job run [{m}]: alone {arm(1,1,m):.3f}, chat of 3 {arm(3,1,m):.3f}, chat of 10 {arm(10,1,m):.3f}, padded {padded(1,m):.3f}, one night {night(m):.3f}")
         stage("Stage 1: 10 jobs", m, 20, 9, 20, 0, 5, 3, 100, 60)
-        stage("Stage 2 small: 20 jobs", m, 80, 36, 80, 0, 40, 20, 300, 300)
-        stage("Stage 2 full: 20 jobs", m, 120, 54, 120, 20, 60, 20, 400, 400)
+        stage("Stage 2: 20 jobs, 4 repeats", m, 80, 36, 80, 0, 40, 25, 300, 300)
+        stage("Stage 2 larger: 20 jobs, 6 repeats", m, 120, 36, 120, 0, 40, 25, 300, 300)
+    c = chat(CALLS*10, NEW_IN, OUT, compact_at=COMPACT); print("\nten-job chat:", c, "| total new tokens", CALLS*10*(NEW_IN+OUT))
+    print("one job alone:", chat(CALLS, NEW_IN, OUT, compact_at=COMPACT))

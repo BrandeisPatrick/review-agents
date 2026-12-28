@@ -49,6 +49,26 @@ Read 27 December 2026. AOS-Bench, CorpGen, Switch-SWE and ClonAct: main text in 
 - Control with a job on its own: only for ten coding pairs. No control for office, mixed or stream sets.
 - Differs: no quality curve by number of open jobs, no planted facts with a length control, scripted messages with no person who reacts, no count of the person's messages, no session cap or night. Mostly one run each.
 
+## VendorOnboarding (arXiv 2612.11030 v1, 7 Dec 2026): closest to the forgetting question
+
+- Link: https://arxiv.org/abs/2612.11030. Code: https://github.com/R0k1e/vendor-onboarding (MIT, as reported in `novelty_many_jobs.md`). Read: main text in full, appendix not read.
+- One agent, one session, 14 simulated business days of supplier, payment and risk cases by email under one written policy; about 100 cases open by day 14.
+- Sets two loads separately: "depth" (how much of a case's history an action needs) and "breadth" (how many cases are open). The incoming mail is fixed in advance, so every run sees the same events and each required action has an exact reference.
+- Table 1: Claude Sonnet 5 is right on 69.5 to 80.5 percent of required actions and Claude Opus 5 on 80.7 to 99.2 percent, depending on the harness; $18.84 to $36.19 a run on Sonnet 5, with 543,000 to 937,000 output tokens.
+- Table 2: for one model (GPT-5.6 Terra, one harness, one run a cell) required actions never sent rise from 3.6 to 84.4 percent with load.
+- Failures are traced to four links: keep, carry, decide, emit. 12.8 percent of the failures of the other three models sit in records or programs the agents wrote themselves.
+- Shortening the chat daily ended the missed actions but left wrong values (Section 4.1).
+- Easy steps: given one case and one event, the weakest model gets 119 of 120 rules right. This is a check of single steps, not a run of each case in its own chat.
+- Differs: one kind of job; no matched run of each case alone; no equal-length control; values taken from another case are not reported as a category in the main text; mail does not react to the agent.
+- Lesson for us: keep each job's history constant while the number of open jobs changes, and add "wrong in the agent's own notes" as a cause.
+
+## ORGWorld (arXiv 2612.04464 v1, 2 Dec 2026)
+
+- Link: https://arxiv.org/abs/2612.04464. Read: abstract, Section 1, Table 6 and its text, conclusion.
+- 56 simulated office days with 15 scripted colleagues and two tracks of work at once. On 10 of the days, six models also ran each track alone, three times.
+- Table 6: the routine track passes 42.2 percent alone and 30.6 percent together; the coordination track 48.9 and 48.3 percent. The largest drop is one model (MiniMax-M3); the authors say a drop remains without it.
+- Differs: two tracks, not a growing number of jobs; colleagues follow fixed scripts; nobody corrects or changes their mind; forgetting is not measured.
+
 ## MURMUR (arXiv 2511.17671 v2, 26 Oct 2026, NeurIPS 2026)
 
 - Link: https://arxiv.org/abs/2511.17671.

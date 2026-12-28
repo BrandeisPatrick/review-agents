@@ -17,3 +17,5 @@ Dates are New York time.
 - 20:58 Cost and power recalculated for the likely design (`planning/budget.py`, `power.py`, `power_items.py`). About $49 for a first stage of 10 jobs on Sonnet; about $233 to $345 for 20 jobs with 4 to 6 repeats. All noise values are assumptions until a first stage is run.
 - 20:58 Runpod retried: login refused (401) on one address, server error (502) on the other. Not usable yet.
 - 21:01 Correction: the times first written in this log were guesses and ran up to 30 minutes fast. They now follow the commit and file times.
+- 21:20 Novelty search finished (47 queries). Two late finds read: VendorOnboarding (7 Dec 2026) already links errors to the number of open cases for one kind of email job, and ORGWorld (2 Dec 2026) runs two tracks alone and together. Only the combination of our conditions was not found.
+- 21:20 Budget range widened: at the output per call seen in VendorOnboarding, stage 1 would cost about $84 instead of $49 and stage 2 about $394 instead of $241.
