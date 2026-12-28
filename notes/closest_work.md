@@ -1,6 +1,6 @@
-# Closest work on many jobs at once: AOS-Bench and CorpGen
+# Closest work on many jobs at once
 
-Read 27 December 2026, both in FULL (AOS-Bench main text and limits, selected appendix parts; CorpGen main text and appendix A.1).
+Read 27 December 2026. AOS-Bench, CorpGen and Switch-SWE: main text in FULL, appendices in part. MURMUR and No Reset: SECTIONS (setting, method, main results).
 
 ## AOS-Bench (arXiv 2610.33178 v2, 27 Oct 2026)
 
@@ -29,7 +29,31 @@ Read 27 December 2026, both in FULL (AOS-Bench main text and limits, selected ap
 - The check of the judge used 11 task runs (Appendix A.1): judging the finished files agreed with people far more (about 90 percent) than judging the run log (about 40 percent).
 - Names "memory interference" between tasks as a cause, with an example, but does not measure it on its own.
 
-## What we take from both
+## Switch-SWE (arXiv 2611.02017 v1, 1 Nov 2026): the closest test found
+
+- Link: https://arxiv.org/abs/2611.02017. Code: https://github.com/Miraclecsc/Switch-SWE.
+- Jobs: 200 real coding tasks from 19 Python repositories, each in stages taken from issues and review comments.
+- Two matched sessions per task: alone, or in ONE continuous chat with stages of four other unfinished tasks from the same repository in between. Same requests, same checker. Only the one focus task is scored.
+- Result (Table 1): alone minus switched is 11.5 points on average over seven agents, from 6.0 (GLM-5.3) to 15.0 (DeepSeek-V4.1-Flash); Claude Opus 5 at medium effort 53.5 -> 41.5 (-12.0).
+- One run per task and condition. The far group (other directories) loses more (14.9) than the near group (8.1).
+- A router that keeps only the active task's history, plus a short state note per task, closes most of the gap (Table 3).
+- Switching used 4.5 to 11.1 times the tokens of the task alone (Table 2), work on the other tasks included.
+- Differs from our question: requests are fixed in advance; every request carries the repository name and folder, so there is no message to match; nobody changes their mind, is vague or asks for a promise; coding only; no helpers, no report timing, no count of the person's messages, no equal-length control, wrong-task errors described but not counted.
+
+## MURMUR (arXiv 2511.17671 v2, 26 Oct 2026, NeurIPS 2026)
+
+- Link: https://arxiv.org/abs/2511.17671.
+- One to five airline, chat or office tasks interleaved in one transcript, with simulated users (GPT-4.1-mini). The agent must infer which task a message belongs to. Checked by final state.
+- Main topic is security: one user's instruction applied to another user's task. Success without an attack "remains stable through moderate concurrency but drops slightly" for GPT-4.1 (Section 5.2).
+- Differs: many people, one job each, short tasks; not one person with many jobs.
+
+## No Reset (arXiv 2611.41417 v1, 30 Nov 2026)
+
+- Link: https://arxiv.org/abs/2611.41417.
+- Up to 20 GAIA2 tasks or 40 SWE-Bench Pro tasks one AFTER another in one session, compared with a fresh session for each. Opus 4.6 and GPT-5.4 stay within 1.7 and 0.3 points of the fresh sessions on average; DeepSeek v4 Pro loses 5.9.
+- Differs: tasks are never open at the same time and nobody follows up.
+
+## What we take from these
 
 - Keep the same-job control, cluster the statistics by conversation, and use more conversations than five to ten.
 - Expect a small gap in finished work at ten jobs for a strong model (0 to 15 points), so a small first stage cannot measure it.

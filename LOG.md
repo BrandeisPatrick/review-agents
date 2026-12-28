@@ -11,3 +11,4 @@ Dates are New York time.
 - 20:55 Claude prices checked on the live pricing page: Sonnet 5.6 $2 in, $10 out, $0.10 cache read; Opus 5.6 $4, $20, $0.20 per million tokens.
 - 21:00 `planning/cost.py`: the first guess of $40 (Sonnet) and $85 (Opus) for 10 jobs, 2 sides, 2 repeats, 50 calls a job is about right ($38 and $75 at middle settings).
 - 21:00 `planning/power.py`: 10 jobs with 2 repeats is two long chats and cannot support a general statement about the gap.
+- 21:10 The starting belief "no test compares real jobs in one conversation with one session each" is FALSE as worded. Switch-SWE (Nov 2026) does it for coding with fixed requests; MURMUR does it for many users with short tasks. The claim must be narrowed (`notes/closest_work.md`, `notes/forgetting.md`).
