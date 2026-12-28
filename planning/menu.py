@@ -57,3 +57,5 @@ if __name__ == "__main__":
     from scipy.stats import t
     sd = 2.5; n = dict(front=5, open=10); se = (3*sd**2/5+3*sd**2/10)**.5/6
     print("nights, gain over the parking rule known to within: average over six models %.1f jobs, one open model %.1f, one frontier model %.1f (spread 2.5 jobs assumed, every model has its own nights)" % (2.05*se, t.ppf(.975, 9)*sd/10**.5, t.ppf(.975, 4)*sd/5**.5))
+    print("least useful stage 1 if money runs short (frontier: one ten-job chat and 5 jobs alone, no night):")
+    for o, m in grid: print(f"   out {o}, miss {m:.0%}: ${sum(total(n, S1_OPEN, out=o, miss=m) for n in O)+TESTS+sum(total(n, dict(alone=5, ten=10), out=o, miss=m) for n in F):.0f}")

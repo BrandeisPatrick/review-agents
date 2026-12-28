@@ -43,3 +43,8 @@ if __name__ == "__main__":
     for name, mix in (("one frontier model", [(1, 2)]), ("one open model", [(2, 3)]), ("2 + 2", [(1, 2)]*2+[(2, 3)]*2), ("3 + 3", [(1, 2)]*3+[(2, 3)]*3)):
         for loss in (0, .05, .10, .15):
             o, h = work(mix, loss); print(f"  {name:20s} true loss {100*loss:3.0f}: " + " / ".join(f"{x:.0%}" for x in o) + f" | ±{h:.0f}")
+    six = [F]*3+[O]*3
+    print("Two checks a job, average of six models, drop of 5 and 10 points. Handoffs: ask or go ahead. Last messages: two replies, effect cut by the reader errors we would accept (10% missed, 3% wrongly flagged)")
+    for name, cut in (("handoffs", 1), ("last messages", .87)):
+        print(f"  {name:14s}", {pa: [f"{sim(six, d*cut, pa, items=2, sims=1500)[0]:.0%}" for d in (.05, .10)] for pa in (.9, .75)})
+    print("3 or 6 open jobs once, padded twice, average of three open models:", {pa: [f"{sim([(1, 2)]*3, d, pa, sims=1500)[0]:.0%}" for d in (.05, .10)] for pa in (.9, .75)})
