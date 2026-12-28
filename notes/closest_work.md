@@ -1,6 +1,6 @@
 # Closest work on many jobs at once
 
-Read 27 December 2026. AOS-Bench, CorpGen and Switch-SWE: main text in FULL, appendices in part. MURMUR and No Reset: SECTIONS (setting, method, main results).
+Read 27 December 2026. AOS-Bench, CorpGen, Switch-SWE and ClonAct: main text in FULL, appendices in part. MURMUR and No Reset: SECTIONS (setting, method, main results).
 
 ## AOS-Bench (arXiv 2610.33178 v2, 27 Oct 2026)
 
@@ -39,6 +39,15 @@ Read 27 December 2026. AOS-Bench, CorpGen and Switch-SWE: main text in FULL, app
 - A router that keeps only the active task's history, plus a short state note per task, closes most of the gap (Table 3).
 - Switching used 4.5 to 11.1 times the tokens of the task alone (Table 2), work on the other tasks included.
 - Differs from our question: requests are fixed in advance; every request carries the repository name and folder, so there is no message to match; nobody changes their mind, is vague or asks for a promise; coding only; no helpers, no report timing, no count of the person's messages, no equal-length control, wrong-task errors described but not counted.
+
+## ClonAct, "Context as a Resource" (arXiv 2611.26346 v1, 19 Nov 2026): as close as Switch-SWE
+
+- Link: https://arxiv.org/abs/2611.26346. Read in full; details in `novelty_many_jobs.md`.
+- Same starting point as ours: people open sessions by hand, so an always-on personal agent should hold the work behind one window.
+- Jobs: 150 short episodes (45 office, 55 coding, 50 mixed), 30 pairs of small app errands, and three streams of 20 jobs. Checked by code. Messages carry no job label, and some change the request.
+- Compares ways to run ONE window (Table 1, DeepSeek-V4.1-Flash): one flat chat 66.0 percent, with helpers 68.7, agent team 60.0, router 72.0, the authors' own 74.7.
+- Control with a job on its own: only for ten coding pairs. No control for office, mixed or stream sets.
+- Differs: no quality curve by number of open jobs, no planted facts with a length control, scripted messages with no person who reacts, no count of the person's messages, no session cap or night. Mostly one run each.
 
 ## MURMUR (arXiv 2511.17671 v2, 26 Oct 2026, NeurIPS 2026)
 

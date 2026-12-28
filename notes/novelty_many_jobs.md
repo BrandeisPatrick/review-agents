@@ -46,3 +46,20 @@ Question: does any existing test take several real jobs (checked by code or file
 
 ## 4. ChainWorld (read: search summary and the description in No Reset only)
 - https://arxiv.org/abs/2606.21654 , June 2026 (Scale AI and others). 347 chains of 2 to 4 OSWorld desktop jobs with original graders; all in one prompt, or revealed one at a time. Best chain completion 31% (summary). Jobs are sequential; no person who corrects.
+
+## 5. LTM benchmark, "Beyond Prompts" (read: main text to Sec. 5 start, not the appendix)
+- https://arxiv.org/abs/2409.20222 , NeurIPS 2024. Code and data open: https://github.com/GoodAI/goodai-ltm-benchmark
+- Oldest design of this shape: one long chat, several tasks interleaved, a scheduler that prefers resuming a waiting task, and an isolated run of the same tasks as control.
+- Jobs are memory quizzes (favourite colour, shopping list, jokes), 11 scenarios with 3 repeats. No tools, files or code. Messages mostly scripted, some generated from the agent's replies.
+- Table 1 (out of 11), isolated vs 32k span: GPT-4 turbo 7.9 vs 5.2; Claude 3 Opus 8.3 vs 6.7; Gemini 1.5 Pro 7.4 vs 6.4. Cost about $7,200 for all runs.
+
+## 6. AsyncTool (read: main text FULL)
+- https://arxiv.org/abs/2605.27995 , v3 31 Aug 2026. 712 instances made of 2 or 3 tool-use tasks given together at the start; tool results come back late. 19 models, best 38.06 (GPT-4.1, Table 1). One-shot, no person. Going from 2 to 3 tasks drops Gemini 2.5 Pro from 42.56 to 32.44. No one-session-per-task control on the same tasks; the comparison is delayed vs immediate tools.
+
+## 7. JarvisBench (read: FULL)
+- https://arxiv.org/abs/2608.14870 , 14 Aug 2026 (NVIDIA). An always-on layer between a simulated user and 1 to 3 working agents. 20 single tasks and 10 projects of 2 or 3 linked workstreams. Asks whether the layer answers "how is it going" correctly and asks the user at the right time.
+- Unrelated jobs were left out on purpose (App. A.3). No one-window vs one-session comparison. Useful measures: score gained per question asked; status answers graded 0/1/2 against the true state at 25% and 75% of the run.
+
+## 8. ParallelPilot (read: study design and result table)
+- https://arxiv.org/abs/2609.33113 . Human side: 16 developers, 6 tickets per project, 20 minutes, own multi-session workflow vs a supervision tool. Baseline: 4.19 of 6 tickets done, peak 2.31 agents at once, 0.272 tickets per minute (Table 1). 14 of 16 found switching sessions taxing.
+- Shows what a real person with parallel sessions does; does not test one agent holding all jobs.

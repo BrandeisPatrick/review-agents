@@ -48,7 +48,7 @@ if __name__ == "__main__":
     noises = {"pass/fail score": dict(sd_job_side=.15, sd_chat=.08, sd_run=.42),
               "share-of-checks score": dict(sd_job_side=.10, sd_chat=.06, sd_run=.25)}
     designs = {"10 jobs x2, load 10": dict(n_jobs=10, load=10, reps=2), "10 jobs x4, load 10": dict(n_jobs=10, load=10, reps=4),
-               "20 jobs x3, load 10": dict(n_jobs=20, load=10, reps=3), "20 jobs x6, load 10": dict(n_jobs=20, load=10, reps=6),
+               "20 jobs x4, load 10": dict(n_jobs=20, load=10, reps=4), "20 jobs x6, load 10": dict(n_jobs=20, load=10, reps=6),
                "30 jobs x2, load 10": dict(n_jobs=30, load=10, reps=2), "30 jobs x4, load 10": dict(n_jobs=30, load=10, reps=4),
                "30 jobs x6, load 10": dict(n_jobs=30, load=10, reps=6), "30 jobs x4, load 3": dict(n_jobs=30, load=3, reps=4),
                "40 jobs x4, load 10": dict(n_jobs=40, load=10, reps=4)}

@@ -1,29 +1,34 @@
 """Budget by stage, from cost.py. All numbers are estimates before any run; the pilot replaces them."""
 from cost import chat, usd
-import argparse
 CALLS, NEW_IN, OUT, COMPACT = 35, 1500, 600, 100_000   # per job: model calls; tokens of new input and output per call
+HELPER = 1.2                                           # assumed extra tokens on side B for briefs to helpers and their reports
+SPARE = 1.3
 
 def arm(load, job_runs, m, calls=CALLS):
-    c = chat(calls*load, NEW_IN, OUT, compact_at=COMPACT); return usd(c, m)/load*job_runs, c["compactions"]
+    extra = HELPER if load > 1 else 1.0
+    return usd(chat(calls*load, NEW_IN, OUT, compact_at=COMPACT), m)/load*job_runs*extra
 def padded(job_runs, m, pad=200_000):
-    """Job alone; after the facts are planted, `pad` tokens of prewritten filler are added in 10 pieces; same shortening rule."""
+    """Job alone; after the items are planted, `pad` tokens of prewritten filler are added in 10 pieces; same shortening rule."""
     base = chat(CALLS, NEW_IN, OUT, compact_at=COMPACT)
     fill = chat(10, pad//10, 100, compact_at=COMPACT, start=30_000)
     return (usd(base, m)+usd(fill, m))*job_runs
-def person(messages, m="haiku"):  # one small choice per agent question or delivery
-    return usd(dict(write=3000, read=0, out=200), m)*messages
-def judge(items, inp, out, tokens_in=6000, tokens_out=500):
-    return items*(tokens_in*inp+tokens_out*out)/1e6
-def night(m, calls=200): return usd(chat(calls, 700, 450, compact_at=COMPACT), m)
+def person(messages): return usd(dict(write=3000, read=0, out=200), "haiku")*messages    # small model only picks the card item
+def judges(items, tin=6000, tout=500):                     # Opus 5.6 in batch ($2/$10) plus GPT-6.1 Terra ($1/$5)
+    return items*((tin*2+tout*10)+(tin*1+tout*5))/1e6
+def probes(n, m): return n*(100_000*(.1 if m == "sonnet" else .2)+300*(10 if m == "sonnet" else 20))/1e6   # throwaway copies, cached
+def night(m, calls=120): return usd(chat(calls, 700, 450, compact_at=COMPACT), m)
 
-def stage(name, m, a, b3, b10, pad, nights, judged):
-    rows = {"side A, one chat per job": arm(1, a, m)[0], "side B, 3 jobs": arm(3, b3, m)[0], "side B, 10 jobs": arm(10, b10, m)[0],
-            "same job alone, padded": padded(pad, m), "nights (idea 3)": nights*night(m),
-            "simulated person": person(12*(a+b3+b10+pad)), "two judges": judge(judged, 2, 10)+judge(judged, 1, 5)}
+def stage(name, m, a, b3, b10, plain10, pad, nights, judged, asked):
+    rows = {"side A, one chat per job": arm(1, a, m), "side B, 3 jobs": arm(3, b3, m), "side B, 10 jobs": arm(10, b10, m),
+            "side B, 10 jobs, no helpers": arm(10, plain10, m)/HELPER, "same job alone, padded": padded(pad, m),
+            "memory questions on copies": probes(asked, m), "nights (idea 3)": nights*night(m),
+            "simulated person": person(12*(a+b3+b10+plain10+pad)), "two judges": judges(judged)}
     t = sum(rows.values()); print(f"\n{name} [{m}]"); [print(f"  {k:28s} ${v:7.1f}") for k, v in rows.items()]
-    print(f"  {'sum':28s} ${t:7.1f}   with 30% spare ${1.3*t:7.1f}")
+    print(f"  {'sum':28s} ${t:7.1f}   with 30% spare ${SPARE*t:7.1f}"); return t
+
 if __name__ == "__main__":
     for m in ("sonnet", "opus"):
-        stage("Pilot: 10 jobs", m, 20, 9, 20, 5, 3, 100)
-        stage("Main: 30 jobs x4", m, 120, 120, 120, 30, 20, 400)
-        stage("Lean main: 20 jobs x4, load 10 first", m, 80, 0, 80, 20, 20, 300)
+        print(f"\nper job run [{m}]: alone {arm(1,1,m):.2f}, chat of 3 {arm(3,1,m):.2f}, chat of 10 {arm(10,1,m):.2f}, padded {padded(1,m):.2f}, one night {night(m):.2f}")
+        stage("Stage 1: 10 jobs", m, 20, 9, 20, 0, 5, 3, 100, 60)
+        stage("Stage 2 small: 20 jobs", m, 80, 36, 80, 0, 40, 20, 300, 300)
+        stage("Stage 2 full: 20 jobs", m, 120, 54, 120, 20, 60, 20, 400, 400)
