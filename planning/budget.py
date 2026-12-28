@@ -1,36 +1,34 @@
-"""Budget by stage, from cost.py. All numbers are estimates before any run; the pilot replaces them."""
+"""Budget by stage, from cost.py. All numbers are estimates before any run; the first job runs replace them.
+Output per call is the main unknown: 600 (light), 900 (used), 1,250 (mean of the four Sonnet 5 set-ups in arXiv 2612.11030), 1,800 (their highest)."""
 from cost import chat, usd, P
-CALLS, NEW_IN, OUT, COMPACT = 35, 1500, 600, 100_000   # per job: model calls; tokens of new input and output per call
-HELPER = 1.2                                           # assumed extra tokens on side B for briefs to helpers and their reports
-SPARE = 1.3
+CALLS, NEW_IN, COMPACT = 30, 1500, 100_000    # calls a job; new input tokens a call; the chat is shortened above COMPACT
+HELPER = 1.2                                  # assumed extra tokens on side B for briefs to helpers and their reports
+INSIDE = 0.58                                 # share of the ten-job chat that falls inside one job's life, from the staggered schedule
 
-def arm(load, job_runs, m, calls=CALLS):
-    extra = HELPER if load > 1 else 1.0
-    return usd(chat(calls*load, NEW_IN, OUT, compact_at=COMPACT), m)/load*job_runs*extra
-def padded(job_runs, m, pad=200_000):
-    """Job alone; after the items are planted, `pad` tokens of prewritten filler are added in 10 pieces; same shortening rule."""
-    base = chat(CALLS, NEW_IN, OUT, compact_at=COMPACT)
-    fill = chat(10, pad//10, 100, compact_at=COMPACT, start=30_000)
-    return (usd(base, m)+usd(fill, m))*job_runs
-def person(messages): return usd(dict(write=3000, read=0, out=200), "haiku")*messages    # small model only picks the card item
-def judges(items, tin=6000, tout=500):                     # Opus 5.6 in batch ($2/$10) plus GPT-6.1 Terra ($1/$5)
-    return items*((tin*2+tout*10)+(tin*1+tout*5))/1e6
-def probes(n, m): return n*(100_000*P[m]["read"]+300*P[m]["out"])/1e6   # throwaway copies, cached
-def night(m, calls=120): return usd(chat(calls, 700, 450, compact_at=COMPACT), m)
+def arm(load, m, out): return usd(chat(CALLS*load, NEW_IN, out, compact_at=COMPACT), m)/load*(HELPER if load > 1 else 1)
+def padded(m, out, turns=35):
+    """Job alone; recorded turns from finished, unrelated tasks are pasted between its messages, as many tokens as other jobs would add."""
+    pad = int(CALLS*10*(NEW_IN+out)*INSIDE); fill = chat(turns, pad//turns, 60, compact_at=COMPACT, start=30_000)
+    return usd(chat(CALLS, NEW_IN, out, compact_at=COMPACT), m)+usd(fill, m), pad, fill["compactions"]
+def night(m, out, calls=120): return usd(chat(calls, 700, int(out*.75), compact_at=COMPACT), m)
+def person(job_runs): return usd(dict(write=3000, read=0, out=200), "haiku")*12*job_runs
+def judges(n, tin=6000, tout=500): return n*((tin*2+tout*10)+(tin*1+tout*5))/1e6        # Opus 5.6 in batch, GPT-6.1 Terra
+def probes(n, m): return n*(100_000*P[m]["read"]+300*P[m]["out"])/1e6                   # memory questions on throwaway copies
 
-def stage(name, m, a, b3, b10, plain10, pad, nights, judged, asked):
-    rows = {"side A, one chat per job": arm(1, a, m), "side B, 3 jobs": arm(3, b3, m), "side B, 10 jobs": arm(10, b10, m),
-            "side B, 10 jobs, no helpers": arm(10, plain10, m)/HELPER, "same job alone, padded": padded(pad, m),
-            "memory questions on copies": probes(asked, m), "nights (idea 3)": nights*night(m),
-            "simulated person": person(12*(a+b3+b10+plain10+pad)), "two judges": judges(judged)}
-    t = sum(rows.values()); print(f"\n{name} [{m}]"); [print(f"  {k:28s} ${v:7.1f}") for k, v in rows.items()]
-    print(f"  {'sum':28s} ${t:7.1f}   with 30% spare ${SPARE*t:7.1f}"); return t
+def stage(name, m, out, a, b3, b10, pad, nights, judged, asked, b6=0):
+    rows = {"Side A": arm(1, m, out)*a, "Side B, 3 jobs": arm(3, m, out)*b3, "Side B, 6 jobs": arm(6, m, out)*b6, "Side B, 10 jobs": arm(10, m, out)*b10,
+            "Alone, padded": padded(m, out)[0]*pad, "Nights": night(m, out)*nights,
+            "Person, judges, copies": person(a+b3+b6+b10+pad)+judges(judged)+probes(asked, m)}
+    return sum(rows.values()), rows
 
 if __name__ == "__main__":
-    for m in ("sonnet", "opus", "haiku"):
-        print(f"\nper job run [{m}]: alone {arm(1,1,m):.3f}, chat of 3 {arm(3,1,m):.3f}, chat of 10 {arm(10,1,m):.3f}, padded {padded(1,m):.3f}, one night {night(m):.3f}")
-        stage("Stage 1: 10 jobs", m, 20, 9, 20, 0, 5, 3, 100, 60)
-        stage("Stage 2: 20 jobs, 4 repeats", m, 80, 36, 80, 0, 40, 25, 300, 300)
-        stage("Stage 2 larger: 20 jobs, 6 repeats", m, 120, 36, 120, 0, 40, 25, 300, 300)
-    c = chat(CALLS*10, NEW_IN, OUT, compact_at=COMPACT); print("\nten-job chat:", c, "| total new tokens", CALLS*10*(NEW_IN+OUT))
-    print("one job alone:", chat(CALLS, NEW_IN, OUT, compact_at=COMPACT))
+    plans = {"Stage 1 rehearsal": ("haiku", 20, 6, 20, 4, 2, 0, 60), "Stage 1": ("sonnet", 20, 6, 20, 4, 2, 100, 60),
+             "Stage 2 Sonnet": ("sonnet", 80, 18, 80, 40, 20, 300, 300), "Stage 2 Sonnet, more repeats": ("sonnet", 80, 18, 120, 40, 20, 300, 300),
+             "Stage 2 Haiku": ("haiku", 240, 108, 240, 120, 20, 300, 300, 108), "Opus, sides A and B at ten jobs": ("opus", 80, 0, 80, 0, 0, 0, 0)}
+    for name, (m, *n) in plans.items():
+        print(f"\n{name} [{m}] " + "  ".join(f"out {o}: ${stage(name, m, o, *n)[0]:.0f}" for o in (600, 900, 1250, 1800)))
+        print("   ", {k: round(v, 1) for k, v in stage(name, m, 900, *n)[1].items() if v})
+    for o in (600, 900, 1250):
+        c = chat(CALLS*10, NEW_IN, o, compact_at=COMPACT); p = padded("sonnet", o)
+        print(f"out {o}: job alone {6000+CALLS*(NEW_IN+o):,} tokens ${arm(1,'sonnet',o):.2f}; in ten-job chat ${arm(10,'sonnet',o):.2f}; ten-job chat {CALLS*10*(NEW_IN+o):,} tokens, {c['compactions']} shortenings; "
+              f"padded ${p[0]:.2f}, {p[1]:,} tokens, {p[2]} shortenings; night ${night('sonnet',o):.2f}")
