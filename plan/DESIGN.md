@@ -53,7 +53,7 @@ Each has its own score. There is no total. Benchmarks 1 to 4 use the same chats.
 | Claude Sonnet 5.6 | frontier maker, mid price | $6 | $11 first look, $158 full |
 | GPT-6.2 Sol | frontier maker, mid price | $6 | $11 first look, $158 full |
 
-Before the card fee. Add $3 to test the readers (checkpoint 2) and about $15 for the outside test (checkpoint 10). The extra runs without shortening are on DeepSeek and Qwen, so these two cost more. The three open models are fixed with the goal; one may be replaced only at checkpoint 2, by its rule and with the owner's yes. Prices of more models: run `python3 work/planning/menu.py`. All are called through one router with a fixed host and version; the key is `OPENROUTER_API_KEY`, which the owner adds in the environment settings.
+All before the card fee, also the column for checkpoints 2 and 3. Add $3 to test the readers (checkpoint 2) and about $15 for the outside test (checkpoint 10). The extra runs without shortening are on DeepSeek and Qwen, so these two cost more. The three open models are fixed with the goal; one may be replaced only at checkpoint 2, by its rule and with the owner's yes. Prices of more models: run `python3 work/planning/menu.py`. All are called through one router with a fixed host and version; the key is `OPENROUTER_API_KEY`, which the owner adds in the environment settings.
 
 **Never tested, because they judge or play a part:** Kimi K3.1 Pro and GLM-5.4 (readers), GLM-5.3-Flash (picks card lines). A model should not judge itself or a model from the same maker. **One exception:** the outside check with AssistantEval keeps its own graders, an OpenAI and a Google model. That run shows only that the framework works there; no conclusion is drawn from its scores.
 
@@ -88,6 +88,7 @@ work/
  analysis/     statistics, fixed before checkpoint 4
  tests/        free tests with a scripted stand-in model
  runs/         logs of every run; never committed, see below
+ private/      hidden job cards; never committed
 ```
 
 Taken from others: [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) (MIT) for model connections, logs, limits and containers; mock mail, calendar, contacts and files of [ARE](https://github.com/facebookresearch/meta-agents-research-environments) (MIT); the [A2A](https://github.com/a2aproject/A2A) kit (Apache-2.0). Written here: about 1,100 to 2,100 lines plus tests.
@@ -171,7 +172,7 @@ Proposed so that building can start without guessing. They may change until chec
 | Before step 6 | Placeholder jobs: six numbered messages each, no planted items |
 
 ## Public and private
-Public: framework, benchmark folders without hidden values, job generator, checkers, one worked example, notes, log. Private until the paper is out: job cards, values, answers. Grading runs in a separate container that the agent cannot see. At submission: code without our names, and a data description in the Croissant format.
+Public: framework, benchmark folders without hidden values, job generator, checkers, one worked example, reading notes, and the project's own pages in `log/`. Private until the paper is out: job cards, values, answers, and the logs of runs, which hold them. On a machine, hidden job cards lie in `work/private/`, which git ignores; their home is `job-cards/` in the private store. Grading runs in a separate container that the agent cannot see. At submission: code without our names, and a data description in the Croissant format.
 
 ## Main risks
 - Someone opens or publishes the same thing first. Search again before each claim.

@@ -14,7 +14,7 @@ Checked on 28 December 2026. Bring this page up to date whenever a file is added
 Check: `sha256sum paper/*.csv work/planning/prices.json`. The git history holds every earlier version.
 
 ## Private, on Hugging Face
-One data set store, `review-agents-private`, in the owner's account. Nothing in it is needed to go on, except the name of the Claude key in decision 4 of [HANDOFF.md](../HANDOFF.md).
+One data set store, `review-agents-private`, in the owner's account. Nothing in it is needed to go on, except the name of the Claude key in decision 3 of [HANDOFF.md](../HANDOFF.md).
 
 | Where | What |
 |---|---|

@@ -5,7 +5,7 @@
 ## Where we are
 - **Planning is finished; the owner's decision is open.** No model has been run, nothing has been bought, no code of the framework exists.
 - The goal, the checkpoints and the first stage ($75) are **proposed, not approved**. The layout of this repository is approved, and it is public by the owner's choice.
-- Two independent reviewers back the plan. The checkpoints were written after that; two other reviewers read them four times, the last two times with the new part on "one thing at a time". Both back them. What was changed after each review stands in the [journal](log/journal.md).
+- Two independent reviewers back the plan. The checkpoints were written after that; two other reviewers read them four times, the last two times with the new part on "one thing at a time". Both back them. **They have not read the small corrections made on the afternoon of 28 December** (cost sums, contradictions, defaults for build step 1; see [decisions](log/decisions.md)); a fresh agent checked those. What was changed after each review stands in the [journal](log/journal.md).
 - The owner is handing the project to another agent, who will review it first. The session that wrote this stops here.
 
 ## Next step
@@ -21,11 +21,10 @@ Until then: reading, notes and free calculations only.
 |---|---|---|---|
 | 1 | Goal and Stage 1, up to $75? | Yes. Expected $36; $52 if the jobs need repair; $67 if the ten-job comparison must be run again too | Now |
 | 2 | "One thing at a time" (the owner's idea of 28 December): inside the benchmark on last messages, or a sixth benchmark? | Inside: about $17 more on open models. A sixth costs about $16 on open models and $29 to $77 on each frontier model. Both checkpoint reviewers agree | With 1 |
-| 3 | A `main` branch as the default? | Yes, so that all research repositories match. Until the owner says yes, `claude/plan-reading` is the only branch and the default | Now |
-| 4 | May a Claude key that already exists in the owner's environment be used if Claude does not work well through the router? | Yes, only for that case. It was never read. Its name stands in the `README.md` of the private store | Before checkpoint 2, which runs Claude Sonnet alone (about $6) |
-| 5 | Venue | The NeurIPS 2027 track for evaluations and datasets; its dates are not posted. The Agents in the Wild workshop at ICLR 2027 is due 1 February and wants text written mainly by people | Now, if the workshop is wanted; else after Stage 1 |
-| 6 | Who labels messages besides the owner? | One co-author who marks the same messages and steps as the owner, about 4 hours by our guess. One person's labels are thin evidence. No checkpoint page counts on it | Best before checkpoint 3, where the owner's first checks are |
-| 7 | Which frontier models get the full runs, and 3 and 6 open jobs too? | All three. Checkpoint 2 already runs them alone (about $14, part of Stage 1); 3 and 6 jobs only on open models (about $28 to $75 more for each frontier model) | Checkpoint 9 |
+| 3 | May a Claude key that already exists in the owner's environment be used if Claude does not work well through the router? | Yes, only for that case. It was never read. Its name stands in the `README.md` of the private store | Before checkpoint 2, which runs Claude Sonnet alone (about $6) |
+| 4 | Venue | The NeurIPS 2027 track for evaluations and datasets; its dates are not posted. The Agents in the Wild workshop at ICLR 2027 is due 1 February and wants text written mainly by people | Now, if the workshop is wanted; else after Stage 1 |
+| 5 | Who labels messages besides the owner? | One co-author who marks the same messages and steps as the owner, about 4 hours by our guess. One person's labels are thin evidence. No checkpoint page counts on it | Best before checkpoint 3, where the owner's first checks are |
+| 6 | Which frontier models get the full runs, and 3 and 6 open jobs too? | All three. Checkpoint 2 already runs them alone (about $15 with the card fee, part of Stage 1); 3 and 6 jobs only on open models (about $28 to $75 more for each frontier model) | Checkpoint 9 |
 
 The three open models are fixed with the goal; one may be replaced only at checkpoint 2.
 
@@ -37,7 +36,7 @@ The three open models are fixed with the goal; one may be replaced only at check
 - Use the gap seen in checkpoint 3 to choose jobs, models or thresholds.
 
 ## Traps
-- **Costs before and after the card fee.** Figures for Stage 1 include the 5.5% fee, all later ones do not. The tables in the design say which is which; `work/planning/menu.py` prints them all.
+- **Costs before and after the card fee.** Totals for Stage 1 include the 5.5% fee; prices for each model and everything after Stage 1 do not. The tables in the design say which is which; `work/planning/menu.py` prints them all.
 - **The odds rest on assumed noise.** Checkpoint 3 replaces it.
 - **An earlier pass mark for the night was 5 jobs.** A free simulation showed that it could not be reached, so it became 3 before any run. Only two of twelve settings reach 3.
 - **Simulated drops must be exact.** An earlier version gave 5.4 to 5.8 points instead of 5 and made the odds look better. `level()` in `work/planning/many_models.py` fixes this.
@@ -54,5 +53,5 @@ Nothing: no paid run, no rented machine, no scheduled task.
 |---|---|---|
 | Models, through one router | `OPENROUTER_API_KEY` | not set up; the owner opens the account and adds the key in the environment settings |
 | Private files | Hugging Face data set `review-agents-private` in the owner's account, which has the same name as on GitHub; if the machine does not sign in by itself, `HF_TOKEN` with write access | created 28 December, private; writing works |
-| This repository | working branch `claude/plan-reading` | push works |
+| This repository | `main`, the default branch, shows the current plan. Work on `claude/plan-reading` or a branch of your own | push works; `main` is brought up to date only on the owner's yes |
 | Manuscripts repository of the owner | `manuscripts` | read only until the owner approves the finished text |

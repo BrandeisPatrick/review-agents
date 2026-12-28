@@ -54,7 +54,7 @@ Never commit: hidden job cards, answers or test values; logs of runs, which hold
 ## Files
 - Each fact stands in one place only. Link to it, don't repeat it.
 - Files in `log/` only grow at the end. Times are New York time.
-- Commit and push to a working branch often: the machine can be wiped. Don't rewrite history. Name no AI model in commit messages except in the attribution line your tool requires.
+- `main` shows the current plan and changes only on the owner's yes. Commit and push to a working branch often: the machine can be wiped. Don't rewrite history. Name no AI model in commit messages except in the attribution line your tool requires.
 
 ## Writing to the owner
 Short, plain words, result first, then what you need from them. It must make sense to someone who reads only that message. No unexplained names, file names or shorthand.

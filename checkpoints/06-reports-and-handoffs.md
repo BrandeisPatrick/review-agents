@@ -31,7 +31,7 @@ All are **exploratory**.
 ## What each result leads to
 - **Go on** with any verdict.
 - **If it holds back but loses more,** the paper says so as a result of its own: asking for calm costs memory.
-- **Change:** none. The times of the crowds and the wording of the request stand in the rules. What arrives in a crowd and the four questions to the readers are written before checkpoint 2.
+- **Change:** none. The times of the crowds and the wording of the request stand in the rules. So do the four things the readers are asked. What arrives in a crowd, and the exact wording for the readers, are written before checkpoint 2.
 
 **Weak spot this exposes early:** both main numbers rest on two checks a job. The crowds are ours: real days may bring fewer or more things at once.
 <!-- locked part ends -->
