@@ -22,3 +22,4 @@ Dates are New York time.
 - 21:06 Map of existing tests finished: 85 tests in `notes/landscape.csv`, from 2,533 unique arXiv records and 24 web searches. 22 have two or more jobs open at once, 4 count the person's messages or effort, none caps the number of sessions. Most rows rest on the abstract and a keyword search.
 - 21:06 All eight reading tasks are done. Plan drafting starts; the plan and review notes stay outside this public repository.
 - 21:15 Study sizes recalculated after review (`planning/budget.py`, `planning/verdicts.py`): stage 1 about $49 on Sonnet (range $42 to $76); the equal-length control costs more than first thought.
+- 21:21 Schedule fixed so that all ten jobs are open for half of the messages (`planning/schedule.py`); costs recalculated: stage 1 about $51 on Sonnet, stage 2 about $315 on Sonnet and $70 on Haiku. Added how costs grow if jobs take 40 or 50 calls.
