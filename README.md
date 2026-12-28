@@ -38,6 +38,6 @@ If you are an agent, read in this order: [AGENTS.md](AGENTS.md) (rules), [HANDOF
 | `plan/` | `GOAL.md`, `DESIGN.md`, and one extra page, `RULES.md`: words, conditions, scores and analysis, locked together with the goal |
 | `checkpoints/` | One page for each question: prediction, test, pass rule, result, decision, next |
 | `log/` | [journal](log/journal.md), [runs](log/runs.md), [decisions](log/decisions.md). Only added to, never edited |
-| `work/` | Code and data. Today: free calculations in `work/planning/` and the drift check |
+| `work/` | Code and data. Today: free calculations in `work/planning/`, the drift check, and [DATA.md](work/DATA.md): every data file, where it lives, public or private |
 | `paper/` | Reading notes with sources. The manuscript lives in the owner's manuscripts repository |
 | `.claude/skills/research/` | The owner's research skill, copied unchanged |

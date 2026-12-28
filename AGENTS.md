@@ -49,7 +49,7 @@
 At the plan, the first results (checkpoint 3), the main claims (after checkpoint 5, or after 4 if 5 is skipped) and the final text (checkpoint 10), start two reviewers with no earlier context. Give them only the goal and the work, not your opinion and not each other's comments. They name the paper type, compare with strong papers of that type and the venue's rules, and mark what is critical. Fix what is valid, note why the rest was rejected, and review again after a large fix.
 
 ## This repository is public
-Never commit: hidden job cards, answers or test values; keys, tokens or passwords; private data; reviewers' reports (the log says only what was changed); drafts of the paper. Keys are never asked for in chat: name the variable, and the owner adds it in the environment settings.
+Never commit: hidden job cards, answers or test values; keys, tokens or passwords; private data; reviewers' reports (the log says only what was changed); drafts of the paper. **Private files go into the private Hugging Face data set `review-agents-private` in the owner's account, not into a second repository.** Before every upload, check that the store is still private; making it or anything in it public needs the owner's yes. List new files in [work/DATA.md](work/DATA.md). Keys are never asked for in chat: name the variable, and the owner adds it in the environment settings.
 
 ## Files
 - Each fact stands in one place only. Link to it, don't repeat it.

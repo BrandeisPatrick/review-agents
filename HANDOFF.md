@@ -3,30 +3,36 @@
 **Updated:** 28 December 2026, New York time. Replace this page at every checkpoint; its history is in git.
 
 ## Where we are
-- **Planning.** No model has been run, nothing has been bought, no code of the framework exists.
+- **Planning is finished; the owner's decision is open.** No model has been run, nothing has been bought, no code of the framework exists.
 - The goal, the checkpoints and the first stage ($75) are **proposed, not approved**. The layout of this repository is approved, and it is public by the owner's choice.
-- Two independent reviewers back the plan. The checkpoints were written after that; two other reviewers read them four times, the last two times with the new part on "one thing at a time". Both back them.
+- Two independent reviewers back the plan. The checkpoints were written after that; two other reviewers read them four times, the last two times with the new part on "one thing at a time". Both back them. What was changed after each review stands in the [journal](log/journal.md).
+- The owner is handing the project to another agent, who will review it first. The session that wrote this stops here.
 
 ## Next step
-1. The owner decides on the goal and on Stage 1 (checkpoints 1 to 3).
-2. After a yes in the owner's own words: set `plan/GOAL.md` to "approved", `plan/RULES.md` and all ten checkpoint pages to "locked", each with the date, add the decision to the log, push.
-3. Then build step 1 of the design. Steps 1 to 8 are free and lead to checkpoint 1.
+1. **New agent:** follow "Before you do anything" in [AGENTS.md](AGENTS.md). Then tell the owner in a few plain lines: the goal, the status, the next step and the limits. If the owner asks for a review of the plan, give your findings; change nothing in the goal, rules or checkpoint pages without a line in decisions.
+2. The owner decides on the goal and on Stage 1 (checkpoints 1 to 3).
+3. After a yes in the owner's own words: set `plan/GOAL.md` to "approved" and quote the words in it, set `plan/RULES.md` and all ten checkpoint pages to "locked", each with the date, add the decision to the log, push.
+4. Then build step 1 of the [design](plan/DESIGN.md#build-order). Steps 1 to 8 are free and lead to checkpoint 1.
 
 Until then: reading, notes and free calculations only.
 
-## Open questions for the owner
-1. Goal and Stage 1, up to $75?
-2. Where may private job cards be kept? Needed before build step 6: this repository is public and the machine can be wiped.
-3. Which models? Proposed: the six in the design. The three open ones are fixed with the goal (one may be replaced only at checkpoint 2), the frontier ones at checkpoint 9.
-4. "One thing at a time" (the owner's idea of 28 December): part of the benchmark on last messages for about $17 more on open models (proposed; $10 to $26 more on each frontier model, once, if wanted), or a sixth benchmark of its own for about $16 on open models and $29 to $77 on each frontier model?
-5. 3 and 6 open jobs only on open models? On frontier models they cost about $28 to $75 more each. Decided at checkpoint 9.
-6. Venue: the NeurIPS 2027 track for evaluations and datasets (proposed; dates not posted), or the Agents in the Wild workshop at ICLR 2027 (due 1 February; the text must be mainly written by people)?
-7. Who labels messages besides the owner? One person's labels are thin evidence.
-8. Should this repository get a `main` branch as its default, so that all research repositories match? Until the owner says yes, `claude/plan-reading` is the only branch and the default.
+## Open decisions of the owner, with our advice
+| # | Decision | Advice | Needed |
+|---|---|---|---|
+| 1 | Goal and Stage 1, up to $75? | Yes. Expected $36, or $52 with a full repair round | Now |
+| 2 | "One thing at a time" (the owner's idea of 28 December): inside the benchmark on last messages, or a sixth benchmark? | Inside: about $17 more on open models. A sixth costs about $16 on open models and $29 to $77 on each frontier model. Both checkpoint reviewers agree | With 1 |
+| 3 | A `main` branch as the default? | Yes, so that all research repositories match. Until the owner says yes, `claude/plan-reading` is the only branch and the default | Now |
+| 4 | May a Claude key that already exists in the owner's environment be used if Claude does not work well through the router? | Yes, only for that case. It was never read. Its name stands in the private store | Before checkpoint 2, which runs Claude Sonnet alone (about $6) |
+| 5 | Venue | The NeurIPS 2027 track for evaluations and datasets; its dates are not posted. The Agents in the Wild workshop at ICLR 2027 is due 1 February and wants text written mainly by people | Now, if the workshop is wanted; else after Stage 1 |
+| 6 | Who labels messages besides the owner? | One co-author, about 4 hours. One person's labels are thin evidence | Before checkpoint 6 |
+| 7 | Which frontier models, and 3 and 6 open jobs on them too? | The three in the design; 3 and 6 jobs only on open models (about $28 to $75 more for each frontier model) | Checkpoint 9 |
+
+The three open models are fixed with the goal; one may be replaced only at checkpoint 2.
 
 ## What not to do
 - Launch, buy, rent or call a model. "Looks good" about another project is not a yes for this one.
-- Write job cards or test values into this repository.
+- Write job cards or test values into this repository, or open a second repository for them. They go into the private store.
+- Show a reviewer the reports of an earlier reviewer.
 - Pool open and frontier models into one test after seeing the open result.
 - Use the gap seen in checkpoint 3 to choose jobs, models or thresholds.
 
@@ -46,5 +52,6 @@ Nothing: no paid run, no rented machine, no scheduled task.
 | What | Name | State |
 |---|---|---|
 | Models, through one router | `OPENROUTER_API_KEY` | not set up; the owner opens the account and adds the key in the environment settings |
+| Private files | Hugging Face data set `review-agents-private` in the owner's account; if the machine does not sign in by itself, `HF_TOKEN` with write access | created 28 December, private; writing works |
 | This repository | working branch `claude/plan-reading` | push works |
 | Manuscripts repository of the owner | | read only until the owner approves the finished text |

@@ -136,7 +136,7 @@ Steps 1 to 8 are free and together make checkpoint 1. They still need the owner'
 | 3 | Person | On the 150 written agent messages of checkpoint 1, the reply rules hold (the picker model itself is tested in checkpoint 2) |
 | 4 | Helpers, cap, parking, approval | A sixth helper is refused; a parked job can be resumed only from its note; sending without a yes is caught |
 | 5 | Shortening | At 100,000 tokens the history is replaced; the old one is in the log; the counter gives the same number for every model |
-| 6 | Ten jobs and their checkers | Our own solution gets full marks, a do-nothing agent zero, and the planted faults and written messages of checkpoint 1 are judged rightly. A person or an agent of the main session who sees only the chat places at least 95% of messages in the right job. Job cards are written only after the owner has named a private place for them |
+| 6 | Ten jobs and their checkers | Our own solution gets full marks, a do-nothing agent zero, and the planted faults and written messages of checkpoint 1 are judged rightly. A person or an agent of the main session who sees only the chat places at least 95% of messages in the right job. Job cards go only into the private store named in `AGENTS.md` |
 | 7 | Overnight, added as a folder | The core did not change; the overnight part of checkpoint 1 passes over 1,000 simulated nights |
 | 8 | Analysis on made-up results | Finds a built-in difference; false alarms at the planned rate; interval counts jobs and whole chats |
 | 9 | Paid runs, only with the owner's yes: checkpoints 2 to 10 in order | Each page's pass rule |
