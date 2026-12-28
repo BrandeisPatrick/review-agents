@@ -18,7 +18,7 @@ One data set store, `review-agents-private`, in the owner's account. Nothing in 
 
 | Where | What |
 |---|---|
-| `reviews/` | Full reports of the independent critics (8 files) and of two pick-up tests (2 files) |
+| `reviews/` | Full reports of the independent critics (8 files) and of three pick-up tests (3 files) |
 | `plan-page/` | The owner's plan page and its source |
 | `downloads.md` | List of the papers and code repositories read, with versions |
 | `README.md` | What is inside; the name of that key |

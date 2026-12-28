@@ -53,5 +53,5 @@ Nothing: no paid run, no rented machine, no scheduled task.
 |---|---|---|
 | Models, through one router | `OPENROUTER_API_KEY` | not set up; the owner opens the account and adds the key in the environment settings |
 | Private files | Hugging Face data set `review-agents-private` in the owner's account, which has the same name as on GitHub; if the machine does not sign in by itself, `HF_TOKEN` with write access | created 28 December, private; writing works |
-| This repository | `main`, the default branch, shows the current plan. Work on `claude/plan-reading` or a branch of your own | push works; `main` is brought up to date only on the owner's yes |
+| This repository | `main` shows the current plan. If GitHub still opens `claude/plan-reading` first, the owner has not switched the default branch yet; only they can, in the repository settings. Work on `claude/plan-reading` or a branch of your own | push works; `main` is brought up to date only on the owner's yes |
 | Manuscripts repository of the owner | `manuscripts` | read only until the owner approves the finished text |
