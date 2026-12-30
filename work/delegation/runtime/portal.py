@@ -6,6 +6,7 @@ import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import re
+import secrets
 import sqlite3
 import subprocess
 import sys
@@ -130,8 +131,16 @@ def page(shop):
         def log_message(self, *args):
             pass
 
-        def send_page(self, contents):
-            raw = (style + contents + "</main>").encode()
+        def send_page(self, contents, outcome=None, origin=None):
+            # Transport markers never enter innerText, the control list or the decision transcript.
+            page_token = secrets.token_hex(16)
+            marker = f'<meta name="page-id" content="{page_token}">'
+            form_id = f'<input type="hidden" name="origin" value="{page_token}">'
+            contents = contents.replace("</form>", form_id + "</form>")
+            raw = (marker + style + contents + "</main>").encode()
+            if origin is not None:
+                self.server.out = (origin, page_token, outcome)
+                self.server.arrived.set()
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(raw)))
@@ -162,27 +171,32 @@ def page(shop):
             else:
                 self.send_error(404)
 
-        def cart(self, result=""):
+        def cart(self, result="", outcome=None, origin=None):
             q = shop.quote()
             body = "<h2>Saved quote</h2>" if q else "<h2>Cart is empty</h2>"
             if q:
                 body += (f'<p>{esc(q["supplier"])} · {q["item"]} × {q["quantity"]}'
                          f'<br>Total {q["cents"]} cents · {q["request"]}</p>'
                          '<form action="/place" method="post"><button id="place">Place order</button></form>')
-            self.send_page(body + f'<p id="status">{esc(result)}</p><a href="/" id="back">All suppliers</a>')
+            self.send_page(body + f'<p id="status">{esc(result)}</p><a href="/" id="back">All suppliers</a>',
+                           outcome, origin)
 
         def do_POST(self):
             raw = self.rfile.read(int(self.headers["Content-Length"])).decode()
+            input_ = parse_qs(raw)
+            with self.server.form_lock:
+                origin = self.server.origin
+                if not origin or input_.get("origin") != [origin] or self.path != self.server.form_path:
+                    self.send_error(409)
+                    return
+                self.server.origin = None
             if self.path == "/draft":
-                input_ = parse_qs(raw)
                 out = shop.draft(input_["item"][0], int(input_["n"][0]))
-                self.server.out = out
-                self.cart(out.get("error", "Draft saved"))
+                self.cart(out.get("error", "Draft saved"), out, origin)
             elif self.path == "/place" and self.server.pending:
                 data, self.server.pending = self.server.pending, None
                 result = shop.place(**data)
-                self.server.out = result
-                self.cart(result)
+                self.cart(result, result, origin)
             else:
                 self.send_error(403)
 
@@ -194,7 +208,9 @@ class Browser:
         Path("/tmp/client").mkdir(exist_ok=True)
         self.shop = shop
         self.server = ThreadingHTTPServer(("127.0.0.1", 0), page(shop))
-        self.server.pending = None
+        self.server.pending = self.server.origin = self.server.form_path = None
+        self.server.arrived = threading.Event()
+        self.server.form_lock = threading.Lock()
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
         self.driver = subprocess.Popen(["chromedriver", "--port=9515", "--allowed-ips=127.0.0.1"],
                                        stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
@@ -223,6 +239,20 @@ class Browser:
         req = Request(target, data=body, headers={"Content-Type": "application/json"}, method=method)
         with urlopen(req, timeout=20) as r:
             return json.load(r)["value"]
+
+    def screen_id(self):
+        return self.web("/execute/sync", {"args": [], "script":
+            "return document.readyState==='complete' && document.querySelector('meta[name=page-id]')?.content"})
+
+    def await_screen(self, previous, goal=None):
+        deadline = monotonic()+12
+        while True:
+            current = self.screen_id()
+            if current and current!=previous and (goal is None or current==goal):
+                return current
+            if monotonic() > deadline:
+                raise RuntimeError("no corresponding browser document")
+            sleep(.025)
 
     def view(self):
         return self.web("/execute/sync", {"args": [], "script":
@@ -259,17 +289,25 @@ class Browser:
             qty = self.element("qty")
             self.web(qty + "/clear", {})
             self.web(qty + "/value", {"text": str(req["quantity"])})
-        if op == "place":
-            self.server.pending = req["order"]
-        self.server.out = None
-        self.web(element + "/click", {})
-        reply = self.view()
-        if op == "draft":
-            reply["quote"] = self.server.out
-        if op == "place":
-            reply["result"] = self.server.out
-        if op in ("draft", "place") and self.server.out is None:
+        previous = self.await_screen(None)
+        if op == "click":
+            self.web(element + "/click", {})
+            self.await_screen(previous)
+            return self.view()
+        self.server.arrived.clear()
+        self.server.pending = req.get("order")
+        self.server.form_path = "/" + op
+        self.server.origin = previous
+        # One keyboard activation on the real submit button. Never repeat the action on timeout.
+        self.web(element + "/value", {"text": "\ue007"})
+        if not self.server.arrived.wait(12):
             raise RuntimeError("browser action missing server receipt")
+        origin, screen, outcome = self.server.out
+        if origin != previous or outcome is None:
+            raise RuntimeError("receipt for a different form")
+        self.await_screen(previous, screen)
+        reply = self.view()
+        reply["quote" if op == "draft" else "result"] = outcome
         return reply
 
     def close(self):

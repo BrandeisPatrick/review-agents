@@ -30,3 +30,6 @@ If the clock is running, leave the active collector alone. When all episodes hav
 ## Interruption of version d1
 
 Collection d1 stopped on its ninth conversation. It is incomplete. Preserve the eight closed records and the ninth partial trace. There is no valid ninth result. Do not resume d1, consult the prediction key, combine partial cases with a later version, change study check 01 or claim the demonstration passed. The first 994.94 seconds count against the same four-hour development limit. The [development record](records/development.md) gives the latest status of any subsequent version.
+## Current development build
+
+The d2 browser-transport revision is a separate complete collection. Its [fixed conditions](../work/delegation/SETTINGS.md) require the same 37 inputs and predictions. It reuses zero d1 episodes. The elapsed time from d1 is charged to the same four-hour limit. Use the latest progress entry to identify its status. Preserve d1 in full alongside d2. The formal study remains on hold regardless of the engineering outcome.

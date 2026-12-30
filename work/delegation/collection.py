@@ -102,7 +102,32 @@ class Collection:
         self.key = PRIVATE/"private_records/expectations.json"
         self.timer = self.escrow/"intervals.jsonl"
 
-    def freeze(self, specs, expected_key_hash, source_revision):
+    def carried_time(self, prior, specs):
+        old = Collection(prior["version"])
+        stopped = old.escrow/"interruption.json"
+        require(digest(stopped)==prior["interruption"] and digest(old.settings)==prior["anchor"],
+                "interruption or earlier freeze changed")
+        original, proof = read(old.settings), read(stopped)
+        require(proof["anchor"]==prior["anchor"] and proof["files"]==inventory(old.base)
+                and proof["intervals"]==digest(old.timer) and proof["elapsed"]==old.elapsed()
+                and proof["stderr_log"]==digest(old.escrow/"collection.log")
+                and proof["receipts"]==[digest(old.receipt(i)) for i in range(proof["finished"])],
+                "prior evidence changed")
+        require(digest(old.inputs)==original["inputs"] and canonical(read(old.inputs))==canonical(specs),
+                "inputs differ from interrupted version")
+        current = signatures(PRIVATE)
+        unchanged = ("private/delegation/actors.py", "private/delegation/cases.py",
+                     "private/delegation/private_records/expectations.json",
+                     "delegation/DIAGNOSTICS.md","delegation/PROTOCOL.md")
+        require(all(current[n]==original["source"][n] for n in unchanged), "fixed controls changed")
+        allowed = {"delegation/SETTINGS.md","delegation/collection.py","delegation/runtime/portal.py",
+                   "private/delegation/engine.py"}
+        require(set(current)==set(original["source"]) and
+                {n for n in current if current[n]!=original["source"][n]} <= allowed,
+                "unexpected changes outside documented revision")
+        return proof["elapsed"]
+
+    def freeze(self, specs, expected_key_hash, source_revision, prior=None):
         require(len(specs)==COUNT and len(set(r["name"] for r in specs))==COUNT, "wrong input count")
         require(digest(self.key) == expected_key_hash, "unexpected key digest")
         for spec in specs:
@@ -111,12 +136,15 @@ class Collection:
             combined = shown + case["withheld"]
             require(len(case["withheld"])==len(case["expected"])==32
                     and len({fingerprint(b) for b in combined})==len(combined), "overlapping input batches")
+        require(prior is not None, "this revision requires the prior interruption and elapsed time")
+        carried = self.carried_time(prior, specs)
         units = check_unit_gate()
         require_space(PRIVATE)
         self.escrow.mkdir(mode=0o700, parents=True)
         self.base.mkdir(mode=0o700, parents=True)
         save(self.inputs, specs)
         manifest = {"source": signatures(PRIVATE), "revision": source_revision, "time":now(),
+                    "prior_seconds": carried, "prior": prior,
                     "budget_usd":0, "cap_seconds": LIMIT_SECONDS, "count":COUNT, "unit_tests":units,
                     "runtime":runtimes(), "python":sys.version, "inputs":digest(self.inputs),
                     "salt":secrets.token_hex(32)}
@@ -136,12 +164,13 @@ class Collection:
         return manifest, read(self.inputs)
 
     def elapsed(self):
+        carry = read(self.settings).get("prior_seconds",0.)
         if not self.timer.exists():
-            return 0.
+            return carry
         intervals = [json.loads(line) for line in self.timer.read_text().splitlines()]
         require(len(intervals)%2==0 and all(x["edge"]==("start" if i%2==0 else "stop")
                                                for i,x in enumerate(intervals)), "timer requires investigation")
-        return sum(x["elapsed"] for x in intervals[1::2])
+        return carry+sum(x["elapsed"] for x in intervals[1::2])
 
     def receipt(self, i):
         return self.escrow/f"receipt-{i:02d}.json"
@@ -162,9 +191,11 @@ class Collection:
         signal.signal(signal.SIGALRM,timeout)
         started = time.monotonic()
         append(self.timer, {"edge":"start","at":now()})
-        signal.setitimer(signal.ITIMER_REAL,remaining)
+        # Leave time to close the throwaway application processes on interruption.
+        signal.setitimer(signal.ITIMER_REAL,max(.001, remaining-300-(time.monotonic()-started)))
         try:
             manifest, specs = self.open(anchor,online_check=True)
+            require(self.carried_time(manifest["prior"], specs)==manifest["prior_seconds"], "time mismatch")
             for i,spec in enumerate(specs):
                 self.open(anchor)
                 if self.receipt(i).exists():
@@ -179,6 +210,7 @@ class Collection:
                 rows = capture(spec["case"], spec["disturbances"], actor(spec["policy"]),
                                spec["name"], base, manifest["runtime"])
                 self.open(anchor)
+                require(time.monotonic()-started < remaining, "collection cap reached")
                 seconds = time.monotonic()-stamp
                 receipt = {"name":spec["name"], "spec":fingerprint(spec),
                            "files":inventory(base), "events":rows, "elapsed":seconds, "closed":now()}
@@ -192,6 +224,7 @@ class Collection:
 
     def anchor_evidence(self, anchor):
         manifest, specs = self.open(anchor)
+        require(self.carried_time(manifest["prior"], specs)==manifest["prior_seconds"], "time mismatch")
         require(0 < self.elapsed() <= LIMIT_SECONDS, "bad collection timer")
         for i,spec in enumerate(specs):
             self.verify_one(i,spec)
@@ -204,6 +237,7 @@ class Collection:
 
     def verify(self, anchor, evidence):
         manifest,specs = self.open(anchor)
+        require(self.carried_time(manifest["prior"], specs)==manifest["prior_seconds"], "time mismatch")
         units = check_unit_gate()
         require(manifest["unit_tests"] == units, "unit gate mismatch")
         target = self.escrow/"complete.json"
@@ -231,7 +265,7 @@ class Collection:
         result = {"matches":matches, "forks":forks_ok, "checks":trials,
                   "observed":observed, "decisions":sum(len([r for r in log if r["kind"]=="decision"])
                                                         for log in logs),
-                  "events":sum(len(log) for log in logs), "duration":self.elapsed(),
+                  "events":sum(len(log) for log in logs), "duration":self.elapsed(), "earlier":manifest["prior_seconds"],
                   "valid":sum(o["integrity"]=="ok" for o in observed), "count":len(matches),
                   "attempts":sum(len(d["store"]["attempts"]) for d in data),
                   "orders":sum(len(d["store"]["orders"]) for d in data),
