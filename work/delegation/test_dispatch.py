@@ -132,6 +132,14 @@ class DispatchTests(unittest.TestCase):
             with self.assertRaises(BadReply):
                 validate(role, action)
 
+    def test_leading_text_preserved(self):
+        w = Window("manager", job())
+        reply = dict(stop_reason="tool_use",content=[{"type":"text","text":"Checking."},
+                                                   invoke_block({"op":"wait"}, job())])
+        w.accept({"minute":START},reply)
+        p = w.payload({"minute": START+STEP}, "sonnet", "claude-sonnet-offline")
+        self.assertEqual(p["messages"][1]["content"],reply["content"])
+
     def test_request_round_trip(self):
         for role in ("manager", "code", "desktop", "browser"):
             w = Window(role, job())
@@ -139,6 +147,7 @@ class DispatchTests(unittest.TestCase):
             payloads = []
             for family in ("haiku", "sonnet"):
                 p = w.payload({"minute": START + STEP}, family, f"claude-{family}-offline")
+                self.assertEqual(p["tool_choice"], {"type": "auto", "disable_parallel_tool_use": True})
                 payloads.append(p)
                 u, a, r = p["messages"]
                 self.assertEqual(a["content"][0]["id"], r["content"][0]["tool_use_id"])

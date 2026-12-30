@@ -149,28 +149,32 @@ class Window:
             messages.append({"role": "user", "content": [block]})
             if "action" in item:
                 previous = item["id"]
-                messages.append({"role": "assistant", "content": [invoke_block(item["action"], previous)]})
+                messages.append({"role": "assistant", "content": item.get("content", [invoke_block(item["action"], previous)])})
         return deepcopy({"model": exact_model, "max_tokens": limit,
                          "system": RULES[self.role] + " Your handle is " + self.handle + ". Use one tool each turn.",
                          "messages": messages,
                          "tools": [{"name": name, "description": desc, "input_schema": schema}
                                    for name, (desc, schema) in TOOLS[self.role].items()],
-                         "tool_choice": {"type": "any", "disable_parallel_tool_use": True}})
+                         "tool_choice": {"type": "auto", "disable_parallel_tool_use": True}})
 
     def accept(self, obs, reply):
         if type(reply) is not dict or reply.get("stop_reason") != "tool_use":
             raise BadReply("incomplete, refused or interrupted response")
         blocks = reply.get("content")
-        if type(blocks) is not list or len(blocks) != 1 or type(blocks[0]) is not dict:
-            raise BadReply("need exactly one block")
-        b = blocks[0]
+        if type(blocks) is not list or not blocks or any(type(v) is not dict for v in blocks):
+            raise BadReply("missing response blocks")
+        if any(set(v) != {"type", "text"} or v["type"]!="text" or not isinstance(v["text"], str)
+               for v in blocks[:-1]):
+            raise BadReply("only leading plain text and one tool call are supported")
+        b = blocks[-1]
         if (set(b) != {"type", "id", "name", "input"} or b["type"] != "tool_use"
                 or not conforms(b["id"], string(128, r"^[a-zA-Z0-9_-]+$")) or b["id"] in self.seen
                 or type(b["input"]) is not dict or "op" in b["input"]):
             raise BadReply("invalid, spoofed or repeated block")
         action = validate(self.role, {"op": b["name"], **b["input"]})
         self.seen.add(b["id"])
-        self.exchanges.append(deepcopy({"observation": obs, "action": action, "id": b["id"]}))
+        self.exchanges.append(deepcopy({"observation": obs, "action": action, "id": b["id"],
+                                        **({"content": blocks} if len(blocks)>1 else {})}))
         return action
 
     def offline(self, obs, policy):
