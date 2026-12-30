@@ -257,6 +257,7 @@ def replay(case, path, log=None, steps=None, physical=None):
     if physical is None:
         physical = read(path / "physical.json")
     require(log and log[0]["kind"] == "tick" and log[-1]["kind"] == "end", "incomplete episode")
+    require(log[0]["run"]==path.name, "trace belongs to another directory")
     tape = Replay(steps)
     world = Workbench(case, tape)
     decisions = iter(controls(log))
@@ -283,7 +284,8 @@ def audit_sequence(case, data, log):
     answers = {r["minute"]:r["payload"]["outcome"] for r in events(log, "result")
                if r["job"] == case["roles"]["code"]}
     outcomes = [answers[r["minute"]]["pass"] for r in checks]
-    require(len(checks)>=2 and outcomes[0] is False and outcomes[-1] is True, "public bug not demonstrated")
+    require(len(checks)>=2 and outcomes[0] is False and all(v is True for v in outcomes[1:]),
+            "public bug not demonstrated and repaired")
     edits = controls(log, "code", "write")
     require({r["payload"]["action"]["file"] for r in edits} == {"merge.py","rules.py"}
             and checks[0]["minute"] < min(r["minute"] for r in edits)

@@ -111,6 +111,13 @@ class DispatchTests(unittest.TestCase):
         self.assertEqual(obs["minute"], START)
 
     def test_invalid_tool_use(self):
+        from delegation.workbench import Workbench
+        from unittest.mock import Mock
+        bench = Workbench({"project": {}}, Mock())
+        for rejected in ({"error":"timeout"}, {"actual":[]}, {"actual":[{"bad":True}]}):
+            bench.link.call.return_value = rejected
+            with self.assertRaises(InvalidEvidence):
+                bench.program({},[[]])
         w = Window("code", job())
         obs = {"minute": START}
         b = invoke_block({"op": "list"}, job())

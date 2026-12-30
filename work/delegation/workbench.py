@@ -131,7 +131,12 @@ class Workbench:
         require(ack == {"recorded": True}, "withdrawal missing")
 
     def program(self, files, tests):
-        return self.link.call("run_code", {"files": files, "inputs": tests})
+        result = self.link.call("run_code", {"files": files, "inputs": tests})
+        require(set(result)=={"actual"} and type(result["actual"]) is list
+                and len(result["actual"])==len(tests)
+                and all(isinstance(group,dict) and all(type(v) is int for v in group.values())
+                        for group in result["actual"]), "incomplete or malformed program execution")
+        return result
 
     def coding(self, minute, action):
         op = action["op"]
