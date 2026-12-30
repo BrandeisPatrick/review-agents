@@ -59,3 +59,9 @@ All application sessions use disposable, non-root containers with a read-only ro
 A decision slot represents ten minutes of virtual time. All runnable workers may advance once after each manager decision. The demonstration uses three active workspaces, one of each kind. The ten-mailbox software check is a simpler test of the scheduler. Neither establishes what a model can manage.
 
 The engineering result cannot open a paid run. See the [current handoff](../../research/HANDOFF.md) for the formal hold and separation of the private and public records.
+
+## Check future message shapes without sending them
+
+The supplemental [message inspection](wire_review.py) reconstructs only a sealed conversation. For each actual decision it builds two in-memory request bodies with non-routable model markers. It checks the complete visible history, tool names, invocation IDs, results and handoff resets. The two forms must agree after removing the model marker. It reports counts and bytes. It creates no client and has no provider transport. Bytes cannot substitute for billed tokens.
+
+Live calibration would require exact supported versions, a separate budget decision, a tested cost cap, handling of version-specific reply formats and an approved study path. No secret is needed to run the public software checks.
