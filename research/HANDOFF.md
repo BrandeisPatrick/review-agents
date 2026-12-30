@@ -1,0 +1,19 @@
+# Handoff for the next researcher
+
+**30 December 2026 · Engineering development only.** The approved question concerns a single assistant serving one person. Keep the primary comparison of ten live jobs versus one active job in a similarly long conversation, plus separate work-quality, reporting, handoff and overnight measures. The frozen plan limits live helpers to five. Open jobs and live helpers are different quantities.
+
+## What can continue
+
+The current assignment permits an independent, offline harness and software verification. Use scripted stand-ins and local CPU only. The first future calibration candidates are the Haiku and Sonnet families. No API run, credential use, model version, paid budget, benchmark revision, training or rental is approved. An increase in cost or a different formal sample requires a new decision. Hard current limit and spend are both $0.
+
+## What is held
+
+The owner approved the question and revised rules on 29 December, covering only free study check 01. The private working tree contains lock c4bd6ba and the earlier development snapshot 2303036. The public planning snapshot predates approval. Do not use its historical status or simplified planning forecasts to start work. The independent engineering build does not change the lock.
+
+Seven scripted checks met their marks in the first 01 attempt. Every zero-effect simulation stayed within the 4% false-alarm ceiling. Two of eight ten-point scenarios missed the 80% detection minimum at 72.84% and 70.53%. All checks must pass together. Preserve the failed attempt. No new calibration, sampling change, use of the one repair or later study check is allowed. An approved repair would require a documented correction and all eight checks with fresh inputs. A second failed attempt or an existing answer to the lead question stops the study. The earlier one-calendar demonstration did not evaluate any model.
+
+## Recovery
+
+Read [the development log](records/development.md) for the latest safe restart point. Use only a verified project checkout. Obtain the private evidence from the authorized workspace if a replay needs it. It includes protected inputs and keys, raw transcripts and pre-run receipts. If unavailable, record that limitation. Never infer results from missing records. The original private package predates this work.
+
+The public branch is a curated recovery copy. Never merge it automatically, push to main, expose private data or change the original ten checkpoint IDs. Use the versioned local project procedure, two independent reviews and a separate drift check before advancement.

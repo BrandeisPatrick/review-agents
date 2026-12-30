@@ -1,0 +1,9 @@
+# Review Agents
+
+**Phase 1 · Implementation development. Formal study on hold.** Start with the [current handoff](HANDOFF.md) and [progress record](records/development.md).
+
+Can one personal assistant manage several demanding, independent jobs for one person while instructions change? The manager may be working with a programmer, a browser session and a desktop application at the same time. We need to tell whether a failure came from the manager, a worker, a tool or the measurement.
+
+The project keeps its original study numbers. Phase 1 design covers the question and controls. Implementation covers the harness. Evaluation includes the attempted scoring check (01) and any later pilots (02–03). Measurement includes the proposed lead test (04). Later investigations, optional comparisons and the claims audit retain 05–10. No phase transition has occurred.
+
+The public handoff branch starts from the original planning snapshot. Use this index for developments after that snapshot. Original project files remain in their existing locations. The private checkout retains the complete frozen protocol and evidence. No case-level data is published here.
