@@ -1,0 +1,8 @@
+#!/bin/sh
+# At repository root. Restore the exact packages separately before building.
+set -eu
+umask 077
+src=work/delegation/runtime
+dir=work/private/delegation/infrastructure/debs
+python3 -B "$src/packages.py" "$dir"
+docker build --pull=false --network=none -f "$src/Dockerfile" -t review-agents-native:dev1 "$dir"
