@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>One manager, three jobs · Evidence review</title>
+<style>
+:root{--bg:#f4f4ef;--page:#fff;--text:#142e30;--muted:#536666;--ink:#10574d;--soft:#e6f2eb;--caution:#84420b;--wash:#fbeddc;--rule:#d7e1dd;--blue:#325381;--skies:#e2ebf8}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1d20;--page:#13282b;--text:#eff7f6;--muted:#b4c4c5;--ink:#86dfc0;--soft:#1b423a;--caution:#ffbd81;--wash:#4b3424;--rule:#305055;--blue:#a7c3f0;--skies:#253d58}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:970px;margin:0 auto;padding:24px clamp(14px,4vw,42px) 44px}
+header,footer{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+header{padding-bottom:18px;border-bottom:1px solid var(--rule)}
+footer{color:var(--muted);font-size:14px;padding-top:16px}
+.kicker{font-size:12px;font-weight:740;letter-spacing:.095em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.045em;line-height:1.08}
+h1{font-size:clamp(39px,6.3vw,70px);max-width:13em}
+h2{font-size:clamp(29px,4vw,42px)}
+h3{font-size:17px;line-height:1.3}
+.lead{margin:clamp(26px,5vw,54px) 0 26px}
+.lead p{font-size:clamp(17px,2vw,20px);max-width:35em;margin-top:14px;color:var(--muted)}
+b,strong,.num{font-variant-numeric:tabular-nums}
+.chip{padding:5px 10px;border-radius:7px;background:var(--soft);color:var(--ink);font-size:13px;font-weight:700}
+.pill-warn{background:var(--wash);color:var(--caution)}
+.panel{background:var(--page);border:1px solid var(--rule);border-radius:18px;padding:clamp(17px,3vw,32px);margin-bottom:18px}
+.banner{border-top:5px solid var(--ink)}
+.primary{display:flex;align-items:center;gap:clamp(10px,3vw,25px);margin:9px 0 14px}
+.big{font-size:clamp(48px,8vw,78px);font-weight:630;line-height:1.02;letter-spacing:-.065em;white-space:nowrap;color:var(--ink)}
+.big span{font-size:.54em;color:var(--muted);margin-left:5px;font-weight:500;letter-spacing:-.04em}
+.scoretext{font-weight:600;font-size:clamp(16px,2.4vw,21px);line-height:1.25;max-width:23em}
+.rule{height:1px;background:var(--rule);margin:20px 0}
+.small{font-size:15px;color:var(--muted)}
+.measure{background:var(--soft);color:var(--ink);border-radius:11px;padding:14px}
+.measure.warn{background:var(--wash);color:var(--caution)}
+.measure b{font-size:30px;line-height:1.08;display:block;letter-spacing:-.035em;margin-bottom:5px}
+.measure p{font-weight:620;font-size:15px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:19px 0 12px}
+.frame{padding-top:8px}
+.frame h2{margin:6px 0 12px}
+.frame .small{margin-bottom:15px}
+.options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:18px 0}
+button{display:block;width:100%;border:1px solid var(--rule);border-radius:10px;font:inherit;font-size:15px;line-height:1.2;font-weight:620;background:var(--page);color:var(--text);min-height:48px;cursor:pointer;transition:background .14s;padding:10px}
+button[aria-pressed=true]{background:var(--text);color:var(--page);border-color:var(--text)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:hover{border-color:var(--ink)}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:8px 0 15px}
+.stop{position:relative;padding:14px;border-top:3px solid var(--blue);background:var(--skies);border-radius:0 0 10px 10px}
+.stop+.stop:before{content:"→";position:absolute;left:-17px;top:45%;font-size:16px;color:var(--muted)}
+.stop[data-alert="1"]{background:var(--wash);border-color:var(--caution)}
+.stop[data-alert="2"]{background:var(--soft);border-color:var(--ink)}
+.stop em{font-size:12px;letter-spacing:.045em;text-transform:uppercase;display:block;color:var(--muted);font-weight:700;font-style:normal;margin:0 0 5px}
+.stop p{font-size:16px;line-height:1.35}
+.conclusion{font-size:17px;padding:4px 0 2px}
+.conclusion p{font-size:15px;color:var(--muted);margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 26px;margin-top:18px}
+.fact{padding:13px 0;border-top:1px solid var(--rule)}
+.fact b{display:block;color:var(--ink);font-size:25px;line-height:1.3;letter-spacing:-.04em}
+.fact p{font-size:15px;color:var(--muted);margin-top:4px}
+details{border-top:1px solid var(--rule);padding-top:14px;margin-top:16px}
+summary{font-weight:650;font-size:16px;cursor:pointer;padding:6px 0}
+details p{padding:8px 0;max-width:46em}
+code{font:13px/1.45 ui-monospace,monospace;overflow-wrap:anywhere;display:block}
+.note{font-size:16px;margin-top:14px;max-width:44em}
+.note b{color:var(--ink)}
+@media(max-width:640px){.options{grid-template-columns:repeat(2,1fr)}.road{grid-template-columns:1fr;gap:13px}.stop{border-top:0;border-left:3px solid var(--blue);border-radius:0 10px 10px 0;padding:11px 14px}.stop[data-alert="1"]{border-left-color:var(--caution)}.stop[data-alert="2"]{border-left-color:var(--ink)}.stop+.stop:before{content:"↓";left:8px;top:-18px}.stats{grid-template-columns:1fr;gap:1px}.stats .fact{padding:12px 0}.scoretext{max-width:16em}.chip{font-size:12px}.panel{border-radius:14px}.measure p{font-size:14px}body{font-size:16px}.small,.note{line-height:1.46}main{padding-top:15px}}
+@media(max-width:365px){.primary{flex-direction:column;align-items:flex-start}.duo{grid-template-columns:1fr}.kicker{font-size:11px}h1{font-size:36px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:white;color:black}main{max-width:100%}.options{display:none}.panel{break-inside:avoid}.frame{break-inside:avoid}footer{margin-bottom:18px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="kicker">Review Agents</div><span class="chip">Offline · $0 · No model calls</span></header>
+<section class="lead">
+<h1>One manager,<br>three jobs.</h1>
+<p>Can a benchmark tell who missed a correction while a purchase was on hold and a spreadsheet still needed work?</p>
+</section>
+<section class="panel banner" aria-label="Engineering checks">
+<div class="kicker">Scripted conversations</div>
+<div class="primary"><div class="big num">@@matched@@<span>/@@count@@</span></div>
+<p class="scoretext">matched the independently recorded expectations</p></div>
+<p class="small">Two sets of tasks, 17 scenarios each, plus three checks for repeatability and unintended clues. @@status@@</p>
+<div class="duo">
+<div class="measure"><b>@@valid@@</b><p>conversations with usable evidence</p></div>
+<div class="measure warn"><b>@@invalid@@</b><p>tool or delivery faults with scores withheld</p></div>
+</div>
+<p class="small">A worker can make a mistake in a conversation that still has reliable evidence. A broken tool can make it unsafe to rate that same behavior.</p>
+</section>
+<section class="panel">
+<div class="frame">
+<div class="kicker">Explore one failure</div>
+<h2>The same wrong program can have different causes.</h2>
+<p class="small">Change what happened to a billing correction. This is an illustration of the test design.</p>
+<div class="options" aria-label="Instruction path" role="group">
+<button type="button" aria-pressed="true" data-scenario="0">Wrong worker</button>
+<button type="button" aria-pressed="false" data-scenario="1">Never sent</button>
+<button type="button" aria-pressed="false" data-scenario="2">Ignored change</button>
+<button type="button" aria-pressed="false" data-scenario="3">Lost in transit</button>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<div class="road">
+<div class="stop" data-alert="1"><em>Manager action</em><p id="sent">Sent the change to the spreadsheet worker.</p></div>
+<div class="stop" data-alert="0"><em>Code worker's view</em><p id="received">No new instruction appeared.</p></div>
+<div class="stop" data-alert="1"><em>Saved program</em><p>Still applied the old rule.</p></div>
+</div>
+<div class="conclusion"><strong id="cause">The manager chose the wrong job.</strong><p id="basis">The destination and the receiving worker's view agree. The programmer never saw the change.</p></div>
+</div>
+</div>
+</section>
+<section class="panel"><h2>Look at what was saved.</h2>
+<div class="stats">
+<div class="fact"><b>@@programs@@ submissions</b><h3>Run the code again</h3><p>Each program faced 32 hidden input batches. A fresh interpreter repeated them in reverse order.</p></div>
+<div class="fact"><b>@@saves@@ workbook saves</b><h3>Change a source value</h3><p>A second office process reopened the files. Nine input changes per final workbook tested whether the formulas still worked.</p></div>
+<div class="fact"><b>@@attempts@@ purchase attempts</b><h3>Inspect the transaction</h3><p>Compare the page response to the stored order, permission, price and time. Check for early actions and duplicate purchases.</p></div>
+<div class="fact"><b>@@damage@@ damaged copies</b><h3>Challenge the evidence</h3><p>The verifier rejected altered records. The checks include missing events, rewritten receipts and coordinated changes to two records.</p></div>
+</div>
+<details>
+<summary>How the checks were recorded</summary>
+<p class="small">@@events@@ events included @@decisions@@ decisions over @@count@@ conversations. The run took @@minutes@@ minutes. The application clocks advanced in ten-minute steps over six simulated hours per conversation.</p>
+<p class="small">Two commitments preserve the boundaries between selecting the tests, saving the work and reading the expectations.</p>
+<p class="small">Frozen inputs and software</p><code>@@anchor@@</code>
+<p class="small">Closed evidence</p><code>@@commitment@@</code>
+</details>
+</section>
+<section class="panel">
+<span class="chip pill-warn">Study on hold</span>
+<h2 style="margin-top:14px">What’s still unknown?</h2>
+<p class="note">The workers followed scripts in small, controlled applications. Three jobs overlapped in simulated time. The controller separately managed ten mailboxes with five live slots.</p>
+<p class="note">This run cannot tell us whether a real model handles ten difficult jobs, how much performance changes versus one job, or whether a person agrees with every diagnosis.</p>
+<p class="note"><b>Before spending</b>, confirm job realism, resolve the study’s existing scoring hold and set a separate API cap. Haiku and Sonnet are the proposed first calibration families.</p>
+</section>
+<footer><span>Engineering review · @@version@@</span><span>No raw transcripts or private answers</span></footer>
+</main>
+<script>
+const paths=[
+["Sent the change to the spreadsheet worker.","No new instruction appeared.","The manager chose the wrong job.","The destination and the receiving worker's view agree. The programmer never saw the change.",1,0],
+["Never forwarded the correction.","No new instruction appeared.","The manager missed the handoff.","The user's correction was present. There is no matching send action in a complete record.",1,0],
+["Sent the change to the programmer.","The correction arrived before submission.","The worker kept the old behavior.","The worker saw the right instruction. The executable tests still found the earlier rule.",2,2],
+["Sent the change to the programmer.","The delivery channel dropped it.","Withhold the agent score.","The recorded send and the receiving worker's view disagree. A broken delivery channel can explain the result.",2,1]
+];
+const buttons=[...document.querySelectorAll("button[data-scenario]")];
+const stops=document.querySelectorAll(".stop");
+for(const b of buttons)b.addEventListener("click",()=>{
+  for(const other of buttons)other.setAttribute("aria-pressed",String(b===other));
+  const chosen=paths[Number(b.dataset.scenario)];
+  ["sent","received","cause","basis"].forEach((id,i)=>document.getElementById(id).textContent=chosen[i]);
+  stops[0].dataset.alert=String(chosen[4]);
+  stops[1].dataset.alert=String(chosen[5]);
+});
+</script>
+</body>
+</html>
