@@ -1,9 +1,7 @@
 """Check private receipts locally. Optional protected copy never writes to the public tree."""
 from argparse import ArgumentParser
 import hashlib
-import json
 import os
-from pathlib import Path
 import tarfile
 from time import time_ns
 
@@ -14,6 +12,9 @@ from .dispatch import require
 
 def checked(collection, anchor):
     manifest, specs = collection.open(anchor)
+    if manifest.get("prior"):
+        inherited = collection.carried_time(manifest["prior"], specs)
+        require(inherited == manifest["prior_seconds"], "earlier interval missing")
     closed = []
     for i, s in enumerate(specs):
         if not collection.receipt(i).is_file():
@@ -34,8 +35,23 @@ def snapshot(c, anchor, complete=False):
     dst.mkdir(mode=0o700, exist_ok=True)
     name = f"{c.base.name}-{len(closed):02d}-{time_ns()}"
     selected = [*files(PRIVATE), c.settings, c.inputs, c.timer]
+    # A complete audit depends on the previous frozen time interval and its failure receipts.
+    # Copy only the files bound to that earlier version and preserve its separate source tree.
+    selected.extend(WORK/"delegation"/f for f in ("recovery.py", "observations.py", "wire_review.py"))
+    if manifest.get("prior"):
+        previous = Collection(manifest["prior"]["version"])
+        captured = read(previous.escrow/"interruption.json")
+        selected.extend([previous.settings, previous.inputs, previous.timer,
+                         previous.escrow/"interruption.json", previous.escrow/"collection.log"])
+        selected.extend(previous.receipt(i) for i in range(captured["finished"]))
+        selected.extend(previous.base/name for name in captured["files"])
+        original = dst/("interrupted-"+previous.base.name)
+        for filename, expected in read(previous.settings)["source"].items():
+            src = original/"work"/filename
+            require(digest(src)==expected,"older version of the source is absent")
+            selected.append(src)
     if complete:
-        selected.extend([c.escrow/"complete.json",c.escrow/"audit.json"])
+        selected.extend([c.escrow/"complete.json",c.escrow/"audit.json",c.escrow/"collection.log"])
     for index, directory, r in closed:
         selected.append(c.receipt(index))
         selected.extend(directory / member for member in r["files"])
