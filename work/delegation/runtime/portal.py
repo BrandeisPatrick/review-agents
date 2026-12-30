@@ -1,4 +1,5 @@
 """Loopback-only store. Chromium is the only path for editing or committing a cart."""
+import base64
 import html
 import json
 import os
@@ -237,7 +238,7 @@ class Browser:
     def act(self, req):
         op = req["op"]
         if op == "snapshot":
-            return self.shop.snapshot()
+            return {**self.shop.snapshot(), "database": base64.b64encode(self.shop.path.read_bytes()).decode()}
         if op == "screen":
             return {"png": self.web("/screenshot")}
         if op == "decision":
