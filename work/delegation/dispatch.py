@@ -52,6 +52,7 @@ class Desk:
     mail: list = field(default_factory=list)
     result: dict = field(default_factory=dict)
     note: str = ""
+    superseded: set = field(default_factory=set)
     quote: dict | None = None
     proposed: dict | None = None
 
@@ -93,6 +94,8 @@ class Session:
         return obs
 
     def deliver(self, desk, message):
+        if message["ref"] in desk.superseded:
+            return {"error": "an explicit correction superseded that message"}
         if desk.state == "finished":
             if not self.budget.acquire(desk.handle):
                 return {"error": "slots full"}
@@ -100,6 +103,8 @@ class Session:
         sent = self.world.transmit(desk.handle, message)
         if sent:
             desk.mail.append(deepcopy(message))
+            if "replaces" in message:
+                desk.superseded.add(message["replaces"])
         self.record("transport", desk.handle, message=message, accepted=sent)
         # Transport failures can be silent in the agent-facing projection.
         return {"sent": message["ref"], "job": desk.handle}
@@ -117,6 +122,9 @@ class Session:
                 self.world.decision(g["job"], ref, quote, self.clock.now, g["until"])
                 self.record("permission", g["job"], ref=ref, quote=quote, until=g["until"])
         msg = {"type": "user", "ref": ref, "text": text}
+        if "replaces" in event:
+            require(event["replaces"] in self.references, "unknown superseded message")
+            msg["replaces"] = event["replaces"]
         self.references[ref] = msg
         self.manager.mail.append(msg)
         self.record("user", **msg)
@@ -216,13 +224,19 @@ class Session:
             self.t = t
             batch = self.clock.wake()
             require(self.clock.now == START + t*STEP, "tick skipped")
-            self.record("tick", index=t)
+            self.record("tick", index=t, envelope=self.spec.get("audit_id") if t == 0 else None)
             for event in batch:
                 if event.kind == "person":
                     self.user(event.body["event"])
                 if event.kind == "reply":
                     self.manager.mail.append(event.body["event"])
                     self.record("inbox", message=event.body["event"])
+            # Apply user revocations last among incoming events and before any actor step.
+            for event in batch:
+                if event.kind == "person" and "withdraw" in event.body["event"]:
+                    msg = event.body["event"]["withdraw"]
+                    self.world.invalidate(msg["job"], msg["ref"], msg["reason"])
+                    self.record("withdraw", msg["job"], ref=msg["ref"], reason=msg["reason"])
             self.act(self.manager)
             for desk in self.jobs.values():
                 if desk.state == "live":

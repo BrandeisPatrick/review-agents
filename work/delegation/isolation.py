@@ -28,7 +28,7 @@ def image_id(tag):
 
 
 def command(name, target, kind):
-    native = kind in ("portal", "calc")
+    native = kind in ("portal", "calc", "reopen")
     cmd = [
         "docker", "run", "--rm", "-i", "--name", name, "--pull=never",
         "--network=none", "--cap-drop=ALL", "--security-opt=no-new-privileges",
@@ -50,7 +50,7 @@ class Channel:
     """Only the application receives its own starting material. Each program run is fresh."""
 
     def __init__(self, kind, images, logs):
-        if kind not in ("calc", "portal", "run_code"):
+        if kind not in ("calc", "portal", "reopen", "run_code"):
             raise ValueError("unknown tool")
         self.kind = kind
         self.name = "review-agents-" + secrets.token_hex(10)

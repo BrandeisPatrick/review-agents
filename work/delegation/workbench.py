@@ -125,6 +125,11 @@ class Workbench:
         ack = self.link.call("portal", dict(op="decision", ref=ref, quote=quote, starts=starts, expires=expires))
         require(ack == {"recorded": True}, "unconfirmed grant")
 
+    def invalidate(self, job, ref, reason):
+        require(job == self.handles["browser"], "invalid grant owner")
+        ack = self.link.call("portal", dict(op="invalidate", ref=ref, reason=reason))
+        require(ack == {"recorded": True}, "withdrawal missing")
+
     def program(self, files, tests):
         return self.link.call("run_code", {"files": files, "inputs": tests})
 
