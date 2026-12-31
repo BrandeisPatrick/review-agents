@@ -56,9 +56,39 @@ def route(log, correction, target):
     views = [(m["minute"],m["payload"]["projection"]) for m in managers]
     until = [v for v,m in zip(views,managers) if m["order"] < first]
     require(until and views and until[-1][0] <= submits[0]["minute"], "manager timing")
-    return dict(destination=dst, visible=seen_by_target, accepted=accepted,
+    return dict(manager_steps=managers, target=target, submitted=first,
+                destination=dst, visible=seen_by_target, accepted=accepted,
                 correction_at=change["minute"], prefix=fingerprint(project(log,change["minute"])),
                 relay_at=relay_at, until=until, views=views)
+
+
+def first_difference(shown, dropped):
+    """Characterize the first diverging manager projection without outputting any content."""
+    a, b = shown["manager_steps"], dropped["manager_steps"]
+    require(len(a)==len(b) and shown["target"]==dropped["target"], "unmatched managers")
+    different = [i for i,(m,n) in enumerate(zip(a,b))
+                 if m["payload"]["projection"] != n["payload"]["projection"]]
+    require(different and different[0]>0, "no comparable manager difference")
+    i = different[0]
+    m, n = a[i], b[i]
+    require(m["minute"] == n["minute"] and m["minute"]>shown["relay_at"], "clock mismatch")
+    x, y = m["payload"]["view"], n["payload"]["view"]
+    keys = {"minute", "events", "feedback", "sessions", "slots_left"}
+    require(set(x)==set(y)==keys, "unknown view fields")
+    def source(view, by_code):
+        return [e for e in view["events"] if
+                (e["type"]=="worker" and e.get("job")==shown["target"])==by_code]
+    previous_equal = all(s["payload"]["action"]==t["payload"]["action"]
+                         for s,t in zip(a[:i],b[:i]))
+    relay_idx = single([j for j,v in enumerate(a) if v["minute"]==shown["relay_at"]])
+    def echo(observations):
+        return observations[relay_idx+1]["payload"]["view"]["feedback"]
+    return dict(first_before_submissions=m["order"]<shown["submitted"] and n["order"]<dropped["submitted"],
+                manager_prior_actions_equal=previous_equal, relay_feedback_equal=echo(a)==echo(b),
+                changed_view_fields=sorted(k for k in keys if x[k]!=y[k]),
+                code_updates_differ=source(x,True)!=source(y,True),
+                other_events_equal=source(x,False)==source(y,False),
+                code_update_present=[bool(source(w,True)) for w in (x,y)])
 
 
 def correction_contrast(rows):
@@ -80,7 +110,7 @@ def correction_contrast(rows):
                 manager_same_at_relay=through_relay(shown)==through_relay(dropped),
                 manager_same_to_submission=shown["until"]==dropped["until"],
                 manager_same_to_end=shown["views"]==dropped["views"],
-                prefix_equal=True)
+                prefix_equal=True, first_difference=first_difference(shown,dropped))
 
 
 def waiting(log, case, path, physical, valid):
