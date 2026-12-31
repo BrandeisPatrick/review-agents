@@ -69,6 +69,8 @@ Review more difficult jobs with similar names, overlapping deadlines, longer his
 
 The frozen verifier checks that the scripted examples ran exactly as specified. A model might choose the wrong cart, miss a deadline, skip a submission or find a different valid workflow. Those outcomes can fail the script checks even when the recording is sound. A future live protocol must distinguish those outcomes from broken tools and specify how to handle refusals and truncated replies.
 
+[A separate reader](capture/README.md) passed 27 additional generated tests and agreed with the earlier integrity decisions on all 37 records. It can preserve a missed submission in a complete trace and withhold a result when the record is damaged. These checks used stand-ins for tool replies. They do not establish live reliability.
+
 Haiku and Sonnet are the proposed first calibration families. We made two offline copies of each decision with different model labels. All 8,386 request bodies passed the visible history check. Live compatibility, model quality and billing remain unknown. The original study's scoring check 01 is still on hold. Calibration needs a separate decision about that hold, exact versions and an explicit spending cap.
 
 [Source and public tests](README.md) · [Pass rules](SETTINGS.md) · [First interruption](../../research/records/development.md) · [Offline interactive file](review/evidence.html)

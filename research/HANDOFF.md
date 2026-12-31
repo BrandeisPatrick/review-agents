@@ -37,3 +37,9 @@ Collection d1 stopped on its ninth conversation. It is incomplete. Preserve the 
 ## Current development build
 
 The d2 browser-transport revision is a separate complete collection. Its [fixed conditions](../work/delegation/SETTINGS.md) require the same 37 inputs and predictions. It reuses zero d1 episodes. The elapsed time from d1 is charged to the same four-hour limit. It completed and was audited after the separate evidence commitment. All 37 scripted cases matched their expected patterns. The private restoration reproduced these results. Use the latest progress entry for subsequent development. Preserve d1 in full alongside d2. The formal study remains on hold regardless of the engineering outcome.
+
+## Recording checks and paper
+
+[Supplemental recording checks](../work/delegation/capture/README.md) passed with generated stand-ins. Run `PYTHONPATH=work python3 -B -m unittest delegation.capture.checks` separately from the original tests. The reader reproduced all 37 integrity and withholding decisions. This is not a new application run or a comparison of every recorded field. It has no live provider client.
+
+The next authorized task is a working paper about this controlled result in the owner's manuscript collection. Keep the reader and the original frozen verifier separate. Show the finished paper before any public upload. Use only aggregate public evidence and preserve both main branches. The remaining implementation questions include more difficult jobs, independent human verification, long real histories and live reply handling. Seek a decision on the held formal scoring design before calibration. No repair, API, research run or paid work is open.
