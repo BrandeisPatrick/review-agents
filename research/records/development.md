@@ -48,3 +48,5 @@ Times are New York time. Entries are append-only.
 - 19:08 · At 19:07:50 all 17 conversations in d2's first workload had closed. A protected local copy with 560 files was read back and its 17 receipts were verified after restoration. This confirms evidence retention only. Keep the answers sealed while the second workload and three additional controls run. Cost $0, formal hold intact.
 
 - 19:28 · At 19:27:37 the second occurrence of the repeated purchase control closed, bringing d2 to 26 of 37. Restored and verified a 733-file private recovery copy. Total collection time including d1 was approximately 73 minutes. The key stays sealed until the entire set closes. No model calls. $0. Formal study held.
+
+- 19:47 · Both full sets of 17 in d2 closed at 19:46:14 NY. A clean recovery restored all 34 available receipts from an 884-file private copy. Three reference controls remain. No verdict, and no predictions inspected. Next, preserve the complete evidence commitment before any comparison. $0, study held.
