@@ -7,7 +7,7 @@ import re
 
 HERE = Path(__file__).parent
 NUMBERS = {"count", "matched", "valid", "programs", "saves", "attempts",
-           "decisions", "events", "damage", "minutes"}
+           "decisions", "events", "damage", "minutes", "orders", "duplicates", "invalidgrants", "combined", "forms"}
 HASHES = {"anchor", "commitment"}
 
 
@@ -28,7 +28,7 @@ def render(data):
     fmt = {k:(f"{v:,}" if k in NUMBERS else escape(v)) for k,v in data.items()}
     fmt["invalid"]=str(data["count"]-data["valid"])
     misses = data["count"]-data["matched"]
-    fmt["status"] = ("All recorded predictions matched." if misses==0 else
+    fmt["status"] = ("These are repeated software checks." if misses==0 else
                      f"{misses} conversations differed from the predictions. Hold acceptance.")
     source = (HERE/"template.html").read_text()
     if set(re.findall(r"@@(\w+)@@",source))!=set(fmt):

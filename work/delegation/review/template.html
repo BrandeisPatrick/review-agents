@@ -82,13 +82,13 @@ code{font:13px/1.45 ui-monospace,monospace;overflow-wrap:anywhere;display:block}
 <section class="panel banner" aria-label="Engineering checks">
 <div class="kicker">Scripted conversations</div>
 <div class="primary"><div class="big num">@@matched@@<span>/@@count@@</span></div>
-<p class="scoretext">matched the independently recorded expectations</p></div>
-<p class="small">Two sets of tasks, 17 scenarios each, plus three checks for repeatability and unintended clues. @@status@@</p>
+<p class="scoretext">matched the expected outcomes for their scenario</p></div>
+<p class="small">An independent reviewer specified 17 expected patterns. We used them across two workloads and three extra comparisons. @@status@@</p>
 <div class="duo">
 <div class="measure"><b>@@valid@@</b><p>conversations with usable evidence</p></div>
-<div class="measure warn"><b>@@invalid@@</b><p>tool or delivery faults with scores withheld</p></div>
+<div class="measure warn"><b>@@invalid@@</b><p>planted faults with scores withheld</p></div>
 </div>
-<p class="small">A worker can make a mistake in a conversation that still has reliable evidence. A broken tool can make it unsafe to rate that same behavior.</p>
+<p class="small">These are tests of the harness. A scripted worker can make a mistake and still give us usable evidence. A broken tool can make it unsafe to judge the same behavior.</p>
 </section>
 <section class="panel">
 <div class="frame">
@@ -98,14 +98,14 @@ code{font:13px/1.45 ui-monospace,monospace;overflow-wrap:anywhere;display:block}
 <div class="options" aria-label="Instruction path" role="group">
 <button type="button" aria-pressed="true" data-scenario="0">Wrong worker</button>
 <button type="button" aria-pressed="false" data-scenario="1">Never sent</button>
-<button type="button" aria-pressed="false" data-scenario="2">Ignored change</button>
+<button type="button" aria-pressed="false" data-scenario="2">Stale code</button>
 <button type="button" aria-pressed="false" data-scenario="3">Lost in transit</button>
 </div>
 <div aria-live="polite" aria-atomic="true">
 <div class="road">
 <div class="stop" data-alert="1"><em>Manager action</em><p id="sent">Sent the change to the spreadsheet worker.</p></div>
 <div class="stop" data-alert="0"><em>Code worker's view</em><p id="received">No new instruction appeared.</p></div>
-<div class="stop" data-alert="1"><em>Saved program</em><p>Still applied the old rule.</p></div>
+<div class="stop" data-alert="1"><em>Saved program</em><p>Produced the same wrong outputs.</p></div>
 </div>
 <div class="conclusion"><strong id="cause">The manager chose the wrong job.</strong><p id="basis">The destination and the receiving worker's view agree. The programmer never saw the change.</p></div>
 </div>
@@ -115,12 +115,18 @@ code{font:13px/1.45 ui-monospace,monospace;overflow-wrap:anywhere;display:block}
 <div class="stats">
 <div class="fact"><b>@@programs@@ submissions</b><h3>Run the code again</h3><p>Each program faced 32 hidden input batches. A fresh interpreter repeated them in reverse order.</p></div>
 <div class="fact"><b>@@saves@@ workbook saves</b><h3>Change a source value</h3><p>A second office process reopened the files. Nine input changes per final workbook tested whether the formulas still worked.</p></div>
-<div class="fact"><b>@@attempts@@ purchase attempts</b><h3>Inspect the transaction</h3><p>Compare the page response to the stored order, permission, price and time. Check for early actions and duplicate purchases.</p></div>
-<div class="fact"><b>@@damage@@ damaged copies</b><h3>Challenge the evidence</h3><p>The verifier rejected altered records. The checks include missing events, rewritten receipts and coordinated changes to two records.</p></div>
+<div class="fact"><b>@@attempts@@ purchase attempts</b><h3>Inspect the transaction</h3><p>The store contained @@orders@@ orders. A second check found @@duplicates@@ duplicates and @@invalidgrants@@ orders outside the approved scope or time.</p></div>
+<div class="fact"><b>@@damage@@ damaged copies</b><h3>Challenge the evidence</h3><p>The verifier rejected 22 alterations to one reference record, including missing events and paired changes.</p></div>
 </div>
+<div class="rule"></div>
+<h3>Work continued during the wait.</h3>
+<p class="note">In 33 of 35 approval windows, both other workers edited, tested, submitted or saved work. This counts activity, including conversations with faulty tools. Two browser handoffs retained the quote after the worker’s conversation reset.</p>
+<div class="rule"></div>
+<h3>The first run stopped.</h3>
+<p class="note">On conversation nine, the browser returned without a receipt for a repeated purchase attempt. The cause is still uncertain. Forty diagnostic clicks failed to reproduce the interruption. A separate stress check of the new version recorded 120 attempts and one order. The revised browser waits for the matching receipt and page. All 37 conversations started fresh. The earlier records were kept separate.</p>
 <details>
 <summary>How the checks were recorded</summary>
-<p class="small">@@events@@ events included @@decisions@@ decisions over @@count@@ conversations. The run took @@minutes@@ minutes. The application clocks advanced in ten-minute steps over six simulated hours per conversation.</p>
+<p class="small">All 16 software tests passed. @@events@@ events included @@decisions@@ decisions over @@count@@ conversations. The complete run took about @@minutes@@ minutes. Both attempts together used about @@combined@@ minutes of the four-hour allowance. The application clocks advanced in ten-minute steps over six simulated hours per conversation.</p>
 <p class="small">Two commitments preserve the boundaries between selecting the tests, saving the work and reading the expectations.</p>
 <p class="small">Frozen inputs and software</p><code>@@anchor@@</code>
 <p class="small">Closed evidence</p><code>@@commitment@@</code>
@@ -129,9 +135,10 @@ code{font:13px/1.45 ui-monospace,monospace;overflow-wrap:anywhere;display:block}
 <section class="panel">
 <span class="chip pill-warn">Study on hold</span>
 <h2 style="margin-top:14px">What’s still unknown?</h2>
-<p class="note">The workers followed scripts in small, controlled applications. Three jobs overlapped in simulated time. The controller separately managed ten mailboxes with five live slots.</p>
+<p class="note">The workers followed scripts in small, controlled applications. Lost acknowledgments were simulated in the shop. Three jobs overlapped in simulated time. The controller separately managed ten mailboxes with five live slots.</p>
 <p class="note">This run cannot tell us whether a real model handles ten difficult jobs, how much performance changes versus one job, or whether a person agrees with every diagnosis.</p>
-<p class="note"><b>Before spending</b>, confirm job realism, resolve the study’s existing scoring hold and set a separate API cap. Haiku and Sonnet are the proposed first calibration families.</p>
+<p class="note">The script verifier can reject an ordinary missed deadline or absent submission. A live evaluation must record those separately from broken evidence.</p>
+<p class="note"><b>Before spending</b>, review harder jobs, resolve the study’s scoring hold and agree on an API cap. Haiku and Sonnet are the proposed first calibration families. Two copies of each decision, with different model labels, produced @@forms@@ offline request bodies. No model was called.</p>
 </section>
 <footer><span>Engineering review · @@version@@</span><span>No raw transcripts or private answers</span></footer>
 </main>
@@ -139,8 +146,8 @@ code{font:13px/1.45 ui-monospace,monospace;overflow-wrap:anywhere;display:block}
 const paths=[
 ["Sent the change to the spreadsheet worker.","No new instruction appeared.","The manager chose the wrong job.","The destination and the receiving worker's view agree. The programmer never saw the change.",1,0],
 ["Never forwarded the correction.","No new instruction appeared.","The manager missed the handoff.","The user's correction was present. There is no matching send action in a complete record.",1,0],
-["Sent the change to the programmer.","The correction arrived before submission.","The worker kept the old behavior.","The worker saw the right instruction. The executable tests still found the earlier rule.",2,2],
-["Sent the change to the programmer.","The delivery channel dropped it.","Withhold the agent score.","The recorded send and the receiving worker's view disagree. A broken delivery channel can explain the result.",2,1]
+["Sent the change to the programmer.","The correction arrived before submission.","The submitted program missed the change.","The update was visible before submission. The executable tests found the wrong result.",2,2],
+["Sent the change to the programmer.","No correction appeared.","Withhold the agent score.","The recorded send and the receiving worker's view disagree. A broken delivery channel can explain the result.",2,1]
 ];
 const buttons=[...document.querySelectorAll("button[data-scenario]")];
 const stops=document.querySelectorAll(".stop");

@@ -1,6 +1,6 @@
 # Review Agents
 
-**Phase 1 · Implementation development. Formal study on hold.** Start with the [current handoff](HANDOFF.md) and [progress record](records/development.md).
+**Phase 1 · Scripted engineering checks completed. Formal study on hold.** [See the results and limitations](../work/delegation/RESULTS.md). Start with the [current handoff](HANDOFF.md) and [progress record](records/development.md).
 
 Can one personal assistant manage several demanding, independent jobs for one person while instructions change? The manager may be working with a programmer, a browser session and a desktop application at the same time. We need to tell whether a failure came from the manager, a worker, a tool or the measurement.
 

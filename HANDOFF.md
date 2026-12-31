@@ -1,1 +1,3 @@
-# Engineering handoff\n\nRead the [current handoff](research/HANDOFF.md) and [development record](research/records/development.md). This public branch contains only the safe recovery subset. Keep the formal study on hold.\n
+# Engineering handoff
+
+Read the [current handoff](research/HANDOFF.md), [engineering result](work/delegation/RESULTS.md) and [development record](research/records/development.md). The formal study remains on hold. Private evidence is excluded from the branch.

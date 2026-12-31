@@ -1,6 +1,6 @@
 # Handoff for the next researcher
 
-**30 December 2026 · Engineering development only.** The approved question concerns a single assistant serving one person. Keep the primary comparison of ten live jobs versus one active job in a similarly long conversation, plus separate work-quality, reporting, handoff and overnight measures. The frozen plan limits live helpers to five. Open jobs and live helpers are different quantities.
+**30 December 2026 · Engineering development only.** [Read the result](../work/delegation/RESULTS.md). The approved question concerns a single assistant serving one person. Keep the primary comparison of ten live jobs versus one active job in a similarly long conversation, plus separate work-quality, reporting, handoff and overnight measures. The frozen plan limits live helpers to five. Open jobs and live helpers are different quantities.
 
 ## What can continue
 
@@ -17,19 +17,23 @@ Seven scripted checks met their marks in the first 01 attempt. Every zero-effect
 Read [the development log](records/development.md) for the latest safe restart point. Use only a verified project checkout. Obtain the private evidence from the authorized workspace if a replay needs it. It includes protected inputs and keys, raw transcripts and pre-run receipts. If unavailable, record that limitation. Never infer results from missing records. The original private package predates this work.
 
 The public branch is a curated recovery copy. Never merge it automatically, push to main, expose private data or change the original ten checkpoint IDs. Use the versioned local project procedure, two independent reviews and a separate drift check before advancement.
+
 ## How to resume the separate engineering check
 
 Start at [the settings](../work/delegation/SETTINGS.md) and [progress record](records/development.md). The engineering source lives under `work/delegation/`. The earlier approved study record remains in the private checkout. Use `PYTHONPATH=work python3 -B -m unittest discover -s work/delegation -p 'test_*.py'` for the public checks. A public copy alone has neither the development materials nor the independent predictions.
 
 Only an authorized private checkout can use the versioned driver under `work/private/delegation/`. The protected inputs, expectations and time records belong under `private_records/` there. The app evidence belongs under `proof/`. Preserve both directories. Check all hashes first. Never reconstruct missing evidence from a published summary, restart a closed case, run a paid pilot, or interpret an engineering demonstration as formal check 01. Any interruption requires inspecting the most recent receipt, budget timer and original files first.
+
 ## Private interruption checks
 
 The [record](records/development.md) identifies the version and public freeze commitment. From the private checkout root, check the local receipts with `PYTHONPATH=work python3 -B -m delegation.recovery VERSION FREEZE`. Substitute the values in that record. This command is read-only. The optional protected copies in the ignored `work/private/delegation/continuation/` directory have separate inventories. They are on the same machine. A partial copy covers only fully closed conversations and may include an open timer. It grants no restart, retroactive exclusion or extra time.
 
 If the clock is running, leave the active collector alone. When all episodes have closed and the timer has stopped normally, verify the receipt set and preserve the separate evidence commitment before consulting the private predictions. See [the implementation](../work/delegation/collection.py). A mismatch or missing receipt requires investigation and retention of the original evidence. Never use a later code version to relabel an earlier result.
+
 ## Interruption of version d1
 
-Collection d1 stopped on its ninth conversation. It is incomplete. Preserve the eight closed records and the ninth partial trace. There is no valid ninth result. Do not resume d1, consult the prediction key, combine partial cases with a later version, change study check 01 or claim the demonstration passed. The first 994.94 seconds count against the same four-hour development limit. The [development record](records/development.md) gives the latest status of any subsequent version.
+Collection d1 stopped on its ninth conversation. It is incomplete. Preserve the eight closed records and the ninth partial trace. There is no valid ninth result. Do not resume or score d1, combine partial cases with a later version, change study check 01 or claim d1 passed. The first 994.94 seconds count against the same four-hour development limit. The [development record](records/development.md) gives the latest status of any subsequent version.
+
 ## Current development build
 
-The d2 browser-transport revision is a separate complete collection. Its [fixed conditions](../work/delegation/SETTINGS.md) require the same 37 inputs and predictions. It reuses zero d1 episodes. The elapsed time from d1 is charged to the same four-hour limit. Use the latest progress entry to identify its status. Preserve d1 in full alongside d2. The formal study remains on hold regardless of the engineering outcome.
+The d2 browser-transport revision is a separate complete collection. Its [fixed conditions](../work/delegation/SETTINGS.md) require the same 37 inputs and predictions. It reuses zero d1 episodes. The elapsed time from d1 is charged to the same four-hour limit. It completed and was audited after the separate evidence commitment. All 37 scripted cases matched their expected patterns. The private restoration reproduced these results. Use the latest progress entry for subsequent development. Preserve d1 in full alongside d2. The formal study remains on hold regardless of the engineering outcome.

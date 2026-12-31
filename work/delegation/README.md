@@ -2,7 +2,7 @@
 
 This is a CPU-only engineering harness for an assistant that manages several jobs for one person. A single user can revise a software request while a purchase awaits permission and a separate spreadsheet still needs work. The manager handles the conversation. Each worker sees its own job, messages and application.
 
-[Design and references](RATIONALE.md) · [Validation protocol](PROTOCOL.md) · [Pass conditions](SETTINGS.md) · [Diagnostic fields](DIAGNOSTICS.md) · [Recovery](../../research/HANDOFF.md)
+[Read the findings](RESULTS.md) · [Design and references](RATIONALE.md) · [Validation protocol](PROTOCOL.md) · [Pass conditions](SETTINGS.md) · [Diagnostic fields](DIAGNOSTICS.md) · [Recovery](../../research/HANDOFF.md)
 
 ```text
 One user thread
