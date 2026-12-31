@@ -59,6 +59,20 @@ This tells us where the observable sequence went wrong. It cannot establish inte
 
 We injected the faults deliberately, including lost acknowledgments simulated at the application layer. The 17 scenarios ran on two workloads, followed by three reference comparisons. No cases were excluded from the revised run. These are constructed checks of measurement logic. They do not estimate an error rate in the wild.
 
+## Why matching order counts can be misleading
+
+The browser reported 33 new orders and the store contained 33 new orders. Only 31 attempts had both. Two false confirmations and two lost replies canceled in the totals.
+
+| Storefront response | New order | No new order |
+| --- | ---: | ---: |
+| Purchase confirmed | 31 | 2 |
+| Acknowledgment lost | 2 | 0 |
+| Existing receipt returned | 0 | 2 |
+| Denied | 0 | 4 |
+| **All 41 attempts** | **33** | **8** |
+
+This [descriptive check](receipt_table.py) pairs each recorded response with the corresponding new order row, if any, by local store, request, approval, quote and time. The two receipt lookups followed lost acknowledgments and retrieved existing orders. The four discrepancies were deliberately injected. This table reuses the revised records and adds no new test criterion.
+
 ## What failed first
 
 The first version stopped during conversation nine when the browser returned without a server receipt. The exact cause remains unknown. An initial 40-click diagnostic did not reproduce it. We preserved eight closed records and the interrupted trace separately. The revised form uses one keyboard activation and waits for a matching server receipt and a new page. A separate stress check recorded 120 attempts and one order. The full set then started fresh. Collection took 81 minutes for the revised run and about 98 minutes including the interruption, within four hours.
