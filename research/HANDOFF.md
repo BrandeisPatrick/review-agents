@@ -1,5 +1,7 @@
 # Handoff for the next researcher
 
+[Current decision on the proposed scoring repair](phases/phase-1/checkpoints/03-evaluation.md) · [Two separate history checks](components/baseline.md)
+
 **30 December 2026 · Engineering development only.** [Read the result](../work/delegation/RESULTS.md). The approved question concerns a single assistant serving one person. Keep the primary comparison of ten live jobs versus one active job in a similarly long conversation, plus separate work-quality, reporting, handoff and overnight measures. The frozen plan limits live helpers to five. Open jobs and live helpers are different quantities.
 
 ## What can continue
